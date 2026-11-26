@@ -1,11 +1,6 @@
-import { PricingView } from '@/app/_site/PageViews'
-import { dict } from '@/lib/content'
-import { pageMeta } from '@/lib/i18n'
+import { permanentRedirect } from 'next/navigation'
 
-const t = dict('ar')
-
-export const metadata = pageMeta({ locale: 'ar', path: '/pricing', title: t.pricingPage.metaTitle, description: t.pricingPage.metaDescription })
-
+/** Public prices were removed (Nov 2026): packages are sent as a PDF after a call. */
 export default function Page() {
-    return <PricingView locale="ar" />
+    permanentRedirect('/ar/contact')
 }

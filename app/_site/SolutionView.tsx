@@ -12,7 +12,7 @@ import { Breadcrumb, Checklist, CtaBand, Faq, faqSchema, JsonLd, ProcessSection,
 import Visual from './Visual'
 
 /** Solutions whose page links to the concept apartment as a worked example. */
-const SHOWS_CONCEPT = new Set(['off-plan-experiences', '3d-walkthroughs', 'interactive-showrooms'])
+const SHOWS_CONCEPT = new Set(['3d-walkthroughs'])
 
 export default function SolutionView({ locale, solution }: { locale: Locale; solution: Solution & { page: SolutionPage } }) {
     const t = dict(locale)
@@ -28,8 +28,8 @@ export default function SolutionView({ locale, solution }: { locale: Locale; sol
         description: p.metaDescription,
         url: absolute(href(locale, path)),
         provider: { '@id': `${SITE_URL}/#organization` },
-        areaServed: ['Egypt', 'Saudi Arabia', 'United Arab Emirates'].map((name) => ({ '@type': 'Country', name })),
-        audience: { '@type': 'BusinessAudience', audienceType: 'Real estate developers, property marketing agencies, architecture firms' },
+        areaServed: { '@type': 'Country', name: 'Egypt' },
+        audience: { '@type': 'BusinessAudience', audienceType: 'Real estate developers and real estate brokers in Egypt' },
     }
 
     return (
@@ -42,7 +42,7 @@ export default function SolutionView({ locale, solution }: { locale: Locale; sol
                     <Breadcrumb
                         locale={locale}
                         trail={[
-                            { name: t.solutionPage.breadcrumb, path: '/solutions' },
+                            { name: t.solutionPage.breadcrumb, path: '/#solutions' },
                             { name: solution.title, path },
                         ]}
                     />
@@ -64,7 +64,7 @@ export default function SolutionView({ locale, solution }: { locale: Locale; sol
                         </a>
                     </div>
                     <div className="page-hero__media">
-                        {solution.slug === 'off-plan-experiences' ? (
+                        {solution.slug === '3d-walkthroughs' ? (
                             <>
                                 <ExperienceViewer {...viewerProps(locale)} poster={IMAGES.conceptLiving} priority />
                                 <p className="xp-note">{t.viewer.note}</p>
@@ -133,16 +133,10 @@ export default function SolutionView({ locale, solution }: { locale: Locale; sol
                         <Checklist items={p.inputs} />
                         <div className="btn-row" style={{ marginTop: 32 }}>
                             {SHOWS_CONCEPT.has(solution.slug) && (
-                                <Link href={`${href(locale, '/portfolio')}#concept`} className="link-arrow">
+                                <a href="/tour/apartment-model" className="link-arrow" target="_blank" rel="noopener">
                                     {t.solutionPage.conceptCta}
                                     <ArrowIcon />
-                                </Link>
-                            )}
-                            {solution.slug === '360-virtual-tours' && (
-                                <Link href={href(locale, '/pricing')} className="link-arrow">
-                                    {t.solutionPage.entryCta}
-                                    <ArrowIcon />
-                                </Link>
+                                </a>
                             )}
                         </div>
                     </div>

@@ -8,9 +8,15 @@ import { switchLocale, type Locale } from '@/lib/i18n'
 import { CloseIcon, MenuIcon } from './Icons'
 
 /** A nav link that marks itself as the current page. */
-export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function NavLink({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) {
     const pathname = usePathname()
     const current = !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
+    if (external)
+        return (
+            <a href={href} target="_blank" rel="noopener">
+                {children}
+            </a>
+        )
     return (
         <Link href={href} aria-current={current ? 'page' : undefined}>
             {children}
@@ -36,7 +42,7 @@ export function MobileMenu({
     closeLabel,
     navLabel,
 }: {
-    items: { href: string; label: string }[]
+    items: { href: string; label: string; external?: boolean }[]
     cta: { href: string; label: string }
     openLabel: string
     closeLabel: string
@@ -73,11 +79,17 @@ export function MobileMenu({
             </button>
             {open && (
                 <nav id="mobile-menu" className="mobile-menu" aria-label={navLabel}>
-                    {items.map((i) => (
-                        <Link key={i.href} href={i.href} onClick={() => setOpen(false)}>
-                            {i.label}
-                        </Link>
-                    ))}
+                    {items.map((i) =>
+                        i.external ? (
+                            <a key={i.href} href={i.href} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+                                {i.label}
+                            </a>
+                        ) : (
+                            <Link key={i.href} href={i.href} onClick={() => setOpen(false)}>
+                                {i.label}
+                            </Link>
+                        ),
+                    )}
                     <Link href={cta.href} className="btn btn--primary" onClick={() => setOpen(false)}>
                         {cta.label}
                     </Link>

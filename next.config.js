@@ -75,6 +75,29 @@ const nextConfig = {
     // app/global-not-found.tsx, which brings its own <html>.
     experimental: { globalNotFound: true },
 
+    // Nov 2026: solutions reduced to two products; old pages point to the closest one.
+    async redirects() {
+        const moved = [
+            ['off-plan-experiences', '/solutions/3d-walkthroughs'],
+            ['interactive-showrooms', '/solutions/3d-walkthroughs'],
+            ['interactive-masterplans', '/contact'],
+            ['digital-presentations', '/contact'],
+        ]
+        const pages = moved.flatMap(([slug, to]) => [
+            { source: `/solutions/${slug}`, destination: to, permanent: true },
+            { source: `/ar/solutions/${slug}`, destination: `/ar${to}`, permanent: true },
+        ])
+        // The home page now carries the services, the demo and the developer pitch.
+        const merged = [
+            ['/solutions', '/#solutions'],
+            ['/developers', '/'],
+        ].flatMap(([from, to]) => [
+            { source: from, destination: to, permanent: false },
+            { source: `/ar${from}`, destination: `/ar${to === '/' ? '' : to}`, permanent: false },
+        ])
+        return [...pages, ...merged]
+    },
+
     async headers() {
         return [
             { source: '/:path*', headers: securityHeaders },

@@ -12,7 +12,7 @@ export function dict(locale: Locale): Dict {
 }
 
 /** Solutions that have their own page under /solutions/<slug>. */
-export const SOLUTION_SLUGS = ['360-virtual-tours', '3d-walkthroughs', 'off-plan-experiences', 'interactive-showrooms', 'interactive-masterplans'] as const
+export const SOLUTION_SLUGS = ['3d-walkthroughs', '360-virtual-tours'] as const
 export type SolutionSlug = (typeof SOLUTION_SLUGS)[number]
 
 /** Where a solution card links: its own page, or the inquiry form preset to that service. */

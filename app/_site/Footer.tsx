@@ -4,10 +4,10 @@ import { dict, solutionPath } from '@/lib/content'
 import { href, type Locale } from '@/lib/i18n'
 import { BRAND, EMAIL, SOCIAL_LINKS, TELEPHONE, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
 
-import { FacebookIcon, InstagramIcon, TikTokIcon } from './Icons'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon } from './Icons'
 import Wordmark from './Wordmark'
 
-const SOCIAL_ICON = { instagram: InstagramIcon, facebook: FacebookIcon, tiktok: TikTokIcon }
+const SOCIAL_ICON = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedInIcon, tiktok: TikTokIcon }
 const PHONE_DISPLAY = TELEPHONE.replace(/-/g, ' ')
 
 export default function Footer({ locale }: { locale: Locale }) {
@@ -56,7 +56,12 @@ export default function Footer({ locale }: { locale: Locale }) {
                         <h2>{t.footer.company}</h2>
                         <ul>
                             <li>
-                                <Link href={href(locale, '/portfolio')}>{t.nav.portfolio}</Link>
+                                <Link href={href(locale, '/portfolio')}>{locale === 'ar' ? 'أعمالنا' : 'Our Work'}</Link>
+                            </li>
+                            <li>
+                                <a href="/tour/apartment-model" target="_blank" rel="noopener">
+                                    {t.cta.secondary}
+                                </a>
                             </li>
                             <li>
                                 <Link href={href(locale, '/about')}>{t.nav.about}</Link>
@@ -66,9 +71,6 @@ export default function Footer({ locale }: { locale: Locale }) {
                             </li>
                             <li>
                                 <Link href={href(locale, '/contact')}>{t.nav.contact}</Link>
-                            </li>
-                            <li>
-                                <Link href={href(locale, '/pricing')}>{t.footer.entryPackages}</Link>
                             </li>
                         </ul>
                     </div>
@@ -101,6 +103,15 @@ export default function Footer({ locale }: { locale: Locale }) {
                     <p>{t.footer.credit}</p>
                 </div>
             </div>
+            <a
+                href={whatsappLink(WHATSAPP_MESSAGE[locale])}
+                className="wa-fab"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={locale === 'ar' ? 'كلمنا على واتساب' : 'Chat with us on WhatsApp'}
+            >
+                <WhatsAppIcon />
+            </a>
         </footer>
     )
 }

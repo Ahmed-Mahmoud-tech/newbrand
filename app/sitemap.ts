@@ -7,12 +7,10 @@ import { listTours } from '@/lib/tourImport'
 /** Marketing pages in both languages (with hreflang alternates), then one page per live tour. */
 const PAGES: { path: string; priority: number; changeFrequency: 'monthly' | 'yearly' }[] = [
     { path: '/', priority: 1, changeFrequency: 'monthly' },
-    { path: '/solutions', priority: 0.9, changeFrequency: 'monthly' },
     ...SOLUTION_SLUGS.map((s) => ({ path: `/solutions/${s}`, priority: 0.9, changeFrequency: 'monthly' as const })),
     { path: '/portfolio', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/contact', priority: 0.8, changeFrequency: 'yearly' },
     { path: '/about', priority: 0.6, changeFrequency: 'yearly' },
-    { path: '/pricing', priority: 0.5, changeFrequency: 'monthly' },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -49,6 +49,12 @@ export const SOCIAL_LINKS = [
     url: "https://www.facebook.com/people/Gateverse/61594652920757/",
   },
   {
+    id: "linkedin",
+    label: "LinkedIn",
+    labelAr: "لينكد إن",
+    url: "https://www.linkedin.com/company/gateverse/",
+  },
+  {
     id: "tiktok",
     label: "TikTok",
     labelAr: "تيك توك",

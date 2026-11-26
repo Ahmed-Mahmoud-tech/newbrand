@@ -73,6 +73,14 @@ function siteSchema(locale: Locale) {
                     contactType: 'sales',
                     availableLanguage: ['English', 'Arabic'],
                 },
+                address: { '@type': 'PostalAddress', addressLocality: 'Alexandria', addressCountry: 'EG' },
+                areaServed: { '@type': 'Country', name: 'Egypt' },
+                knowsAbout: [
+                    '3D walkthroughs for off-plan real estate',
+                    '360° virtual tours of ready units',
+                    'VR property tours',
+                    'Interactive real estate sales tools',
+                ],
                 sameAs: SAME_AS,
             },
             {

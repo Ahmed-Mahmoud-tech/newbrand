@@ -105,9 +105,6 @@ export function PricingNote({ locale }: { locale: Locale }) {
                         {t.cta}
                         <ArrowIcon />
                     </Link>
-                    <Link href={href(locale, '/pricing')} className="text-link">
-                        {t.entry}
-                    </Link>
                 </div>
             </div>
         </section>
@@ -131,9 +128,9 @@ export function CtaBand({ locale, title, text }: { locale: Locale; title?: strin
                         {t.cta.primary}
                         <ArrowIcon />
                     </Link>
-                    <Link href={href(locale, '/portfolio')} className="btn btn--ghost-light">
+                    <a href="/tour/apartment-model" className="btn btn--ghost-light" target="_blank" rel="noopener">
                         {t.cta.secondary}
-                    </Link>
+                    </a>
                 </div>
             </div>
         </section>

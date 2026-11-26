@@ -154,7 +154,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                 </div>
             </section>
 
-            <section className="section section--dark" aria-labelledby="where-heading">
+            {/* <section className="section section--dark" aria-labelledby="where-heading">
                 <div className="wrap two-col">
                     <h2 id="where-heading" className="h2">
                         {a.whereTitle}
@@ -163,7 +163,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                         <p>{a.whereText}</p>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             <CtaBand locale={locale} />
         </>
