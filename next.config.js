@@ -90,13 +90,14 @@ const nextConfig = {
         ])
         // Public prices were removed (Nov 2026): packages are sent as a PDF after a call.
         pages.push({ source: '/pricing', destination: '/contact', permanent: true }, { source: '/ar/pricing', destination: '/ar/contact', permanent: true })
-        // The home page now carries the services, the demo and the developer pitch.
+        // The home page now carries the services, the demo and the developer pitch. Permanent
+        // (308) so search engines drop the old URLs instead of keeping them with home content.
         const merged = [
             ['/solutions', '/#solutions'],
             ['/developers', '/'],
         ].flatMap(([from, to]) => [
-            { source: from, destination: to, permanent: false },
-            { source: `/ar${from}`, destination: `/ar${to === '/' ? '' : to}`, permanent: false },
+            { source: from, destination: to, permanent: true },
+            { source: `/ar${from}`, destination: `/ar${to.replace(/^\/(?=#|$)/, '')}`, permanent: true },
         ])
         return [...pages, ...merged]
     },
