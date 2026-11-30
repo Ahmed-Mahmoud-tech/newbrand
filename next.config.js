@@ -2,7 +2,8 @@ const isDev = process.env.NODE_ENV === 'development'
 
 // Hosts of the ad/analytics tags (lib/pixels.ts, loaded on marketing pages only).
 const PIXEL_SCRIPT = 'https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com'
-const PIXEL_CONNECT = 'https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://analytics.tiktok.com https://*.tiktok.com'
+const PIXEL_CONNECT =
+    'https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://analytics.tiktok.com https://*.tiktok.com'
 const PIXEL_IMG = 'https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://www.facebook.com https://analytics.tiktok.com'
 
 /**
@@ -21,7 +22,7 @@ function csp(frameAncestors) {
         `connect-src 'self' blob: data: ${PIXEL_CONNECT}${isDev ? ' ws: wss:' : ''}`,
         "media-src 'self' blob: data:",
         "worker-src 'self' blob:",
-        // 'self': the portfolio page embeds this site's own tour pages (app/_site/TourEmbed.tsx)
+        // 'self': the home page embeds this site's own demo tour (components/media/LiveTour.tsx)
         "frame-src 'self' https://my.matterport.com https://*.matterport.com",
         `frame-ancestors ${frameAncestors}`,
         "object-src 'none'",
@@ -87,6 +88,8 @@ const nextConfig = {
             { source: `/solutions/${slug}`, destination: to, permanent: true },
             { source: `/ar/solutions/${slug}`, destination: `/ar${to}`, permanent: true },
         ])
+        // Public prices were removed (Nov 2026): packages are sent as a PDF after a call.
+        pages.push({ source: '/pricing', destination: '/contact', permanent: true }, { source: '/ar/pricing', destination: '/ar/contact', permanent: true })
         // The home page now carries the services, the demo and the developer pitch.
         const merged = [
             ['/solutions', '/#solutions'],
@@ -140,7 +143,7 @@ const nextConfig = {
                 source: '/tours/:slug/tour.json',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=300, stale-while-revalidate=86400' }],
             },
-            // player.js is loaded as ?v=<content hash> (app/tour/[slug]/page.tsx): Cloudflare in
+            // player.js is loaded as ?v=<content hash> (app/(tools)/tour/[slug]/page.tsx): Cloudflare in
             // front of Vercel rewrites this header to 4 hours and caches the file at the edge, so
             // no header here could stop a stale player; a new URL per version does.
             {

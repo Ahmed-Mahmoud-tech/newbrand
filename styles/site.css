@@ -1,0 +1,327 @@
+/*
+ * GateVerse marketing site: Tailwind CSS v4 entry point (imported by the English and Arabic root
+ * layouts and the global 404). Architectural palette: charcoal, warm off-white, neutral stone and
+ * one bronze accent. Logical properties throughout, so the Arabic (RTL) pages share every rule.
+ *
+ * The tool pages (app/(tools): tours, stats, admin) do not load this file; they keep their own
+ * CSS Modules.
+ */
+
+/* Scan only source folders: public/tours holds ~26k generated files. */
+@import 'tailwindcss' source(none);
+@source '../app';
+@source '../components';
+@source '../lib';
+
+/* ── Variants ── */
+
+/* Arabic text: matches the page language and any lang="ar" island (the 404 page has one). */
+@custom-variant ar (&:lang(ar));
+
+/* ── Design tokens ── */
+
+@theme static {
+    /* Only the brand palette: no stray `text-blue-500`. */
+    --color-*: initial;
+    --color-white: #fff;
+    --color-black: #000;
+
+    --color-char-950: #0c0d0e;
+    --color-char-900: #121315;
+    --color-char-800: #1a1c1f;
+    --color-char-700: #26292d;
+    --color-on-dark: #ece8e0;
+    --color-on-dark-dim: #a9a59d;
+    --color-bronze: #b08d57;
+    --color-bronze-light: #cdb083;
+    --color-bronze-deep: #85663a;
+    --color-stone: #8a857d;
+    --color-danger: #a13d2d;
+    --color-ok: #3f6b4f;
+    --color-line-dark: rgba(236, 232, 224, 0.12);
+
+    /*
+   * Semantic colours. They are swapped per surface by the tone-* utilities below, so the same
+   * component reads correctly on the light pages, the dark sections and the cinematic home.
+   */
+    --color-ink: #17181a;
+    --color-muted: #5f5b55;
+    --color-line: rgba(23, 24, 26, 0.14);
+    --color-accent: var(--color-bronze-deep);
+    --color-surface: #fbfaf7;
+    --color-paper: #f4f1ea;
+    --color-paper-2: #ebe6dc;
+
+    /*
+   * The design is desktop-first, so breakpoints are used with max-* and named after the widest
+   * screen they still cover: `max-860:grid-cols-1` applies up to and including 860px.
+   */
+    --breakpoint-*: initial;
+    --breakpoint-420: 421px;
+    --breakpoint-520: 521px;
+    --breakpoint-600: 601px;
+    --breakpoint-640: 641px;
+    --breakpoint-760: 761px;
+    --breakpoint-860: 861px;
+    --breakpoint-960: 961px;
+    --breakpoint-1024: 1025px;
+
+    /* Layout */
+    --container-wrap: calc(1280px + 2 * clamp(16px, 4vw, 48px));
+    --spacing-gutter: clamp(16px, 4vw, 48px);
+    --spacing-section: clamp(72px, 10vw, 136px);
+    --spacing-section-tight: clamp(56px, 7vw, 96px);
+    --spacing-split: clamp(32px, 6vw, 96px);
+    --spacing-header: 72px;
+
+    /* Type scale (English; the -ar sizes are the Arabic counterparts) */
+    --text-display: clamp(44px, 7.4vw, 108px);
+    --text-display--line-height: 0.98;
+    --text-display--letter-spacing: -0.022em;
+    --text-display-ar: clamp(36px, 5.6vw, 78px);
+    --text-display-ar--line-height: 1.22;
+    --text-display-ar--letter-spacing: 0;
+    --text-page: clamp(38px, 5.4vw, 80px);
+    --text-page--line-height: 1.02;
+    --text-page--letter-spacing: -0.022em;
+    --text-page-ar: clamp(32px, 4.4vw, 60px);
+    --text-page-ar--line-height: 1.28;
+    --text-page-ar--letter-spacing: 0;
+    --text-h2: clamp(34px, 4.4vw, 60px);
+    --text-h2--line-height: 1.04;
+    --text-h2--letter-spacing: -0.015em;
+    --text-h2-ar: clamp(28px, 3.4vw, 46px);
+    --text-h2-ar--line-height: 1.3;
+    --text-h2-ar--letter-spacing: 0;
+    --text-h3: clamp(24px, 2.2vw, 30px);
+    --text-h3--line-height: 1.15;
+    --text-h3-ar: clamp(20px, 1.8vw, 24px);
+    --text-h3-ar--line-height: 1.45;
+    --text-lead: clamp(17px, 1.35vw, 20px);
+    --text-lead--line-height: 1.6;
+    /* Contextual sizes: the CTA band title, the product tiles and the Arabic home hero */
+    --text-cta: clamp(38px, 5.4vw, 76px);
+    --text-cta--line-height: 1.04;
+    --text-cta--letter-spacing: -0.015em;
+    --text-cta-ar: clamp(30px, 4vw, 54px);
+    --text-cta-ar--line-height: 1.3;
+    --text-cta-ar--letter-spacing: 0;
+    --text-tile: clamp(28px, 2.8vw, 40px);
+    --text-tile--line-height: 1.15;
+    --text-tile-ar: clamp(28px, 2.8vw, 40px);
+    --text-tile-ar--line-height: 1.45;
+    --text-hero-ar: clamp(42px, 7vw, 104px);
+    --text-hero-ar--line-height: 1.15;
+    --text-hero-ar--letter-spacing: 0;
+
+    /* Motion */
+    --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --animate-rise: rise 0.9s var(--ease-soft) both;
+    --animate-live-pulse: live-pulse 2s ease-out infinite;
+    --animate-hint-sway: hint-sway 2.4s ease-in-out infinite;
+    --animate-ticker: ticker 38s linear infinite;
+    --animate-ticker-rtl: ticker-rtl 38s linear infinite;
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes live-pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(224, 176, 98, 0.6);
+        }
+        100% {
+            box-shadow: 0 0 0 10px rgba(224, 176, 98, 0);
+        }
+    }
+    @keyframes hint-sway {
+        0%,
+        100% {
+            transform: translateX(-4px);
+        }
+        50% {
+            transform: translateX(4px);
+        }
+    }
+    @keyframes ticker {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    @keyframes ticker-rtl {
+        to {
+            transform: translateX(50%);
+        }
+    }
+}
+
+/*
+ * Font families. next/font defines its variables on <body>, so the stacks resolve there (see the
+ * base layer) and the Arabic pages swap them in one place.
+ */
+@theme inline {
+    --font-display: var(--display-font);
+    --font-text: var(--text-font);
+    --font-latin: var(--font-manrope), sans-serif;
+    --font-serif: var(--font-instrument), serif;
+    --font-arabic: var(--font-plex-arabic), sans-serif;
+}
+
+/* ── Base ── */
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: calc(var(--spacing-header) + 16px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    body {
+        --display-font: var(--font-instrument), 'Times New Roman', serif;
+        --text-font: var(--font-manrope), system-ui, sans-serif;
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--text-font);
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    [lang='ar'] body {
+        --display-font: var(--font-plex-arabic), var(--font-manrope), sans-serif;
+        --text-font: var(--font-plex-arabic), var(--font-manrope), sans-serif;
+    }
+
+    /* Preflight resets buttons to the default cursor; this site has always used the hand. */
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+
+    /* Preflight caps only img/video; inline icons and the viewers' canvases never overflow either. */
+    svg,
+    canvas {
+        max-width: 100%;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-bronze);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Scroll reveal (components/ui/ScrollReveal.tsx marks elements below the fold). */
+    @media (prefers-reduced-motion: no-preference) {
+        [data-reveal] {
+            transition:
+                opacity 0.9s var(--ease-soft),
+                transform 0.9s var(--ease-soft);
+        }
+        [data-reveal='hidden'] {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+    }
+}
+
+/* ── Surfaces ── */
+
+/* Dark sections: light text, dim secondary text, light hairlines, the light bronze accent. */
+@utility tone-dark {
+    --color-ink: var(--color-on-dark);
+    --color-muted: var(--color-on-dark-dim);
+    --color-line: var(--color-line-dark);
+    --color-accent: var(--color-bronze-light);
+}
+
+/* The cinematic home page: one dark stage, cards and panels a step lighter. */
+@utility tone-cine {
+    --color-ink: var(--color-on-dark);
+    --color-muted: var(--color-on-dark-dim);
+    --color-line: var(--color-line-dark);
+    --color-accent: var(--color-bronze-light);
+    --color-surface: var(--color-char-800);
+    --color-paper: var(--color-char-950);
+    --color-paper-2: var(--color-char-900);
+}
+
+/* ── One-off utilities that plain classes cannot express readably ── */
+
+/* Numbers and phone numbers inside Arabic text */
+@utility bidi-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/*
+ * Gradient shades. The RTL mirror is a separate utility (`rtl:bg-hero-shade-rtl`): a nested
+ * selector inside a utility would break once a pseudo-element variant (`after:`) is added.
+ */
+
+/* Home hero: darken the text side and the bottom; the room stays visible. */
+@utility bg-hero-shade {
+    background:
+        linear-gradient(to top, rgba(8, 8, 9, 0.92) 0%, rgba(8, 8, 9, 0.55) 24%, rgba(8, 8, 9, 0) 50%), linear-gradient(to bottom, rgba(8, 8, 9, 0.35) 0%, rgba(8, 8, 9, 0) 22%),
+        linear-gradient(to right, rgba(8, 8, 9, 0.72) 0%, rgba(8, 8, 9, 0.25) 42%, rgba(8, 8, 9, 0) 62%);
+}
+
+@utility bg-hero-shade-rtl {
+    background:
+        linear-gradient(to top, rgba(8, 8, 9, 0.92) 0%, rgba(8, 8, 9, 0.55) 24%, rgba(8, 8, 9, 0) 50%), linear-gradient(to bottom, rgba(8, 8, 9, 0.35) 0%, rgba(8, 8, 9, 0) 22%),
+        linear-gradient(to left, rgba(8, 8, 9, 0.72) 0%, rgba(8, 8, 9, 0.25) 42%, rgba(8, 8, 9, 0) 62%);
+}
+
+/* CTA band: the photo fades out from the text side. */
+@utility bg-cta-shade {
+    background: linear-gradient(90deg, rgba(12, 13, 14, 0.94) 0%, rgba(12, 13, 14, 0.7) 60%, rgba(12, 13, 14, 0.45) 100%);
+}
+
+@utility bg-cta-shade-rtl {
+    background: linear-gradient(270deg, rgba(12, 13, 14, 0.94) 0%, rgba(12, 13, 14, 0.7) 60%, rgba(12, 13, 14, 0.45) 100%);
+}
+
+/* Ticker: fade both ends. */
+@utility mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Native select with the brand chevron on the end side. */
+@utility select-chevron {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317181a' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    &:where([dir='rtl'] *) {
+        background-position: left 14px center;
+    }
+}

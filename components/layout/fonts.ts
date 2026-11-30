@@ -5,7 +5,7 @@ export const serif = Instrument_Serif({
     subsets: ['latin'],
     weight: '400',
     display: 'swap',
-    variable: '--font-serif',
+    variable: '--font-instrument',
 })
 
 /** Text and interface face (also the Latin face on Arabic pages). */
@@ -13,7 +13,7 @@ export const sans = Manrope({
     subsets: ['latin'],
     weight: ['400', '500', '600', '700'],
     display: 'swap',
-    variable: '--font-sans',
+    variable: '--font-manrope',
 })
 
 /** Arabic text and headings. Preloaded only where it is used first (Arabic pages set preload). */
@@ -22,5 +22,5 @@ export const arabic = IBM_Plex_Sans_Arabic({
     weight: ['400', '500', '600'],
     display: 'swap',
     preload: false,
-    variable: '--font-ar',
+    variable: '--font-plex-arabic',
 })

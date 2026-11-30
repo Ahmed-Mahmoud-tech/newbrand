@@ -24,7 +24,10 @@ const SLUG = /^[a-z0-9][a-z0-9_-]{0,79}$/
 const MAX_ENTRY_BYTES = 512 * 1024 * 1024
 
 export class ImportError extends Error {
-    constructor(readonly status: number, message: string) {
+    constructor(
+        readonly status: number,
+        message: string,
+    ) {
         super(message)
     }
 }

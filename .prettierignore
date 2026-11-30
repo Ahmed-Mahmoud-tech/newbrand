@@ -1,0 +1,12 @@
+# Generated, vendored or binary-heavy
+.next/
+node_modules/
+package-lock.json
+public/
+docs/
+next-env.d.ts
+
+# Price lists mirrored by the CRM (clientMangment/lib/segments.ts); its tests compare them,
+# so keep these byte-for-byte in the CRM's own formatting.
+lib/packages.ts
+lib/pricing.ts

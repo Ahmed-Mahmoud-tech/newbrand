@@ -2,7 +2,8 @@
 import Image, { type StaticImageData } from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { DragIcon, FullscreenIcon, MinusIcon, PlusIcon } from './Icons'
+import { DragIcon, FullscreenIcon, MinusIcon, PlusIcon } from '@/components/ui/Icons'
+import { cn } from '@/lib/cn'
 
 /**
  * A small equirectangular 360° viewer (WebGL 1, no dependencies) for the concept apartment.
@@ -113,6 +114,9 @@ function loadImage(src: string): Promise<HTMLImageElement> {
         img.src = src
     })
 }
+
+/** The square buttons on the viewer (zoom, full screen) */
+const CONTROL = 'inline-flex size-10 items-center justify-center rounded-xs bg-[rgba(12,13,14,0.74)] text-on-dark transition-colors duration-250 hover:bg-char-950'
 
 export default function ExperienceViewer({
     scenes,
@@ -365,19 +369,20 @@ export default function ExperienceViewer({
     }
 
     return (
-        <div ref={box} className={`xp${tall ? ' xp--tall' : ''}`}>
-            <Image
-                className="xp__poster"
-                src={poster}
-                alt={posterAlt}
-                fill
-                priority={priority}
-                sizes="(max-width: 1376px) 100vw, 1280px"
-                placeholder="blur"
-            />
+        <div
+            ref={box}
+            className={cn(
+                'relative isolate overflow-hidden rounded-xs bg-char-800 select-none max-760:aspect-4/5 [&:fullscreen]:aspect-auto [&:fullscreen]:h-screen [&:fullscreen]:w-screen',
+                tall ? 'aspect-video' : 'aspect-21/9',
+            )}
+        >
+            <Image className="object-cover" src={poster} alt={posterAlt} fill priority={priority} sizes="(max-width: 1376px) 100vw, 1280px" placeholder="blur" />
             <canvas
                 ref={canvas}
-                className={state === 'ready' ? 'is-ready' : undefined}
+                className={cn(
+                    'absolute inset-0 size-full cursor-grab touch-pan-y opacity-0 transition-opacity duration-900 ease-soft active:cursor-grabbing',
+                    state === 'ready' && 'opacity-100',
+                )}
                 tabIndex={state === 'ready' ? 0 : -1}
                 role="img"
                 aria-label={`${text.label}: ${scenes[active].label}`}
@@ -387,19 +392,21 @@ export default function ExperienceViewer({
                 onPointerCancel={onPointerUp}
                 onKeyDown={onKey}
             />
-            <span className="xp__shade" aria-hidden="true" />
-            <span className="xp__badge">{badge}</span>
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(to_top,rgba(12,13,14,0.62),transparent)]" aria-hidden="true" />
+            <span className="absolute inset-s-3.5 top-3.5 z-2 flex items-center gap-2 border-s-2 border-bronze bg-[rgba(12,13,14,0.74)] px-3 py-2 font-latin text-[11px]/[1.2] font-semibold tracking-[0.14em] text-on-dark uppercase ar:font-text ar:text-[12.5px] ar:tracking-normal ar:normal-case">
+                {badge}
+            </span>
 
             {state === 'ready' && (
-                <div className="xp__controls">
-                    <button type="button" className="xp__btn" onClick={() => zoom(0.85)} aria-label={text.zoomIn}>
+                <div className="absolute inset-e-3.5 top-3.5 z-2 flex gap-1.5">
+                    <button type="button" className={CONTROL} onClick={() => zoom(0.85)} aria-label={text.zoomIn}>
                         <PlusIcon />
                     </button>
-                    <button type="button" className="xp__btn" onClick={() => zoom(1 / 0.85)} aria-label={text.zoomOut}>
+                    <button type="button" className={CONTROL} onClick={() => zoom(1 / 0.85)} aria-label={text.zoomOut}>
                         <MinusIcon />
                     </button>
                     {fsOk && (
-                        <button type="button" className="xp__btn" onClick={toggleFs} aria-label={isFs ? text.exitFullscreen : text.fullscreen} aria-pressed={isFs}>
+                        <button type="button" className={CONTROL} onClick={toggleFs} aria-label={isFs ? text.exitFullscreen : text.fullscreen} aria-pressed={isFs}>
                             <FullscreenIcon />
                         </button>
                     )}
@@ -407,20 +414,32 @@ export default function ExperienceViewer({
             )}
 
             {state === 'ready' && (
-                <span className={`xp__hint${touched ? ' is-hidden' : ''}`} aria-hidden="true">
+                <span
+                    className={cn(
+                        'pointer-events-none absolute top-1/2 left-1/2 z-2 inline-flex -translate-1/2 items-center gap-2.5 rounded-[40px] bg-[rgba(12,13,14,0.7)] px-4 py-2.5 text-[13px] font-medium whitespace-nowrap text-on-dark transition-opacity duration-600 ease-soft',
+                        touched && 'opacity-0',
+                    )}
+                    aria-hidden="true"
+                >
                     <DragIcon />
                     {coarse ? text.hintTouch : text.hint}
                 </span>
             )}
 
-            <p className="xp__status" role="status">
+            <p className="absolute inset-s-4 bottom-17.5 z-2 text-[12px] text-on-dark-dim" role="status">
                 {state === 'loading' ? text.loading : state === 'fallback' ? text.fallback : ''}
             </p>
 
             {state === 'ready' && scenes.length > 1 && (
-                <div className="xp__scenes" role="group" aria-label={text.scenes}>
+                <div className="absolute inset-x-0 bottom-0 z-2 scrollbar-none flex gap-1.5 overflow-x-auto p-3.5" role="group" aria-label={text.scenes}>
                     {scenes.map((s, i) => (
-                        <button key={s.id} type="button" className="xp__scene" aria-pressed={i === active} onClick={() => pick(i)}>
+                        <button
+                            key={s.id}
+                            type="button"
+                            className="min-h-9 flex-none rounded-xs border border-[rgba(236,232,224,0.28)] bg-[rgba(12,13,14,0.55)] px-3.5 text-[13px] font-medium text-on-dark transition-colors duration-250 hover:border-on-dark aria-pressed:border-bronze aria-pressed:bg-bronze aria-pressed:text-char-950"
+                            aria-pressed={i === active}
+                            onClick={() => pick(i)}
+                        >
                             {s.label}
                         </button>
                     ))}

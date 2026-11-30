@@ -1,127 +1,83 @@
-import fs from 'node:fs'
-import path from 'node:path'
+import Image from 'next/image'
 
-import Image, { type StaticImageData } from 'next/image'
-
+import { CtaBand, JsonLd, SectionHead } from '@/components/sections/Sections'
+import { button } from '@/components/ui/button'
+import { ArrowIcon } from '@/components/ui/Icons'
+import { Container, Heading, Lead, Section } from '@/components/ui/primitives'
+import { dict } from '@/lib/content'
 import { absolute, href, type Locale } from '@/lib/i18n'
+import { liveTours, TOURS_3D, TOURS_360, type ShowcaseTour } from '@/lib/showcase'
 
-import { ArrowIcon } from './Icons'
-import { IMAGES } from './images'
-import apartmentModelImg from './portfolio/apartment-model.webp'
-import apartmentsImg from './portfolio/apartments.webp'
-import bedroomImg from './portfolio/bedroom.webp'
-import duplexImg from './portfolio/duplex.webp'
-import { CtaBand, JsonLd, SectionHead } from './Sections'
-
-/**
- * /portfolio: tours people can open now. The 3D tours are demonstrations made from CC BY 4.0 Sketchfab
- * models (each card credits its author, as the licence requires); the 360° tours were captured on site.
- * A tour shows only when its files exist under public/tours/<slug>, so a tour that is not imported yet
- * never becomes a broken link.
- */
-
-type L = Record<Locale, string>
-type Tour = { slug: string; img: StaticImageData; name: L; model?: { title: string; author: string; url: string } }
-
-const TOURS_3D: Tour[] = [
-    {
-        slug: 'apartment-model',
-        img: apartmentModelImg,
-        name: { en: 'Apartment with a living room and open kitchen', ar: 'شقة بريسبشن ومطبخ مفتوح' },
-        model: { title: 'Appartement', author: 'SrMonteiro', url: 'https://sketchfab.com/3d-models/appartement-6a7a5fe208344b2e8123a88923dbd5b3' },
-    },
-    {
-        slug: 'duplex',
-        img: duplexImg,
-        name: { en: 'Duplex with a double-height living room', ar: 'دوبلكس بريسبشن دبل هايت' },
-        model: { title: 'Duplex', author: 'SrMonteiro', url: 'https://sketchfab.com/3d-models/duplex-70ab4f4164b54afbad87f174f8b285c1' },
-    },
-    {
-        slug: 'apartments',
-        img: apartmentsImg,
-        name: { en: 'Compact apartment', ar: 'شقة صغيرة' },
-        model: { title: 'Apartments', author: 'SrMonteiro', url: 'https://sketchfab.com/3d-models/apartments-6b81c0e9b2b34f9f892670a673f254db' },
-    },
-    {
-        slug: 'bedroom',
-        img: bedroomImg,
-        name: { en: 'Master bedroom', ar: 'غرفة نوم ماستر' },
-        model: { title: 'Bedroom', author: 'Kiem Truong', url: 'https://sketchfab.com/3d-models/bedroom-9918cac4e57640f0bd149fc3f614b505' },
-    },
-]
-
-const TOURS_360: Tour[] = [
-    { slug: 'the-circle', img: IMAGES.circleOffice, name: { en: 'The Circle, Alexandria', ar: 'ذا سيركل، إسكندرية' } },
-    { slug: 'shaghof', img: IMAGES.shaghofWindow, name: { en: 'Shaghof, Alexandria', ar: 'شغوف، إسكندرية' } },
-]
-
-const COPY = {
-    en: {
-        title: 'Tours you can try right now.',
-        lead: 'Open any tour and move through it yourself on your phone, laptop or VR headset. This is what your units will look like.',
-        t3d: '3D tours made from models',
-        t3dText: 'Made from ready 3D models, the same way we work with developers: no shoot and no model building.',
-        honesty: 'These are demonstrations made from open 3D models, not client projects. Each model\'s author is credited under its tour.',
-        t360: '360° tours captured on site',
-        t360Text: 'Real places in Alexandria that we captured and published as tours.',
-        open: 'Open the tour',
-        tag3d: '3D from a model',
-        tag360: '360° on site',
-        places: (n: number) => `${n} viewpoints inside the tour`,
-        credit: 'Model',
-    },
-    ar: {
-        title: 'جولات تقدر تجرّبها دلوقتي.',
-        lead: 'افتح أي جولة واتحرك جواها بنفسك من الموبايل أو اللاب أو نظارة VR. ده نفس الشكل اللي هتاخده وحداتك.',
-        t3d: 'جولات 3D من موديلات',
-        t3dText: 'اتعملت من موديلات 3D جاهزة بنفس طريقة شغلنا مع المطورين: من غير تصوير ومن غير ما نبني موديل.',
-        honesty: 'دي نماذج توضيحية من موديلات 3D مفتوحة، مش مشاريع عملاء. صاحب كل موديل مكتوب تحت الجولة بتاعته.',
-        t360: 'جولات 360° صورناها على الطبيعة',
-        t360Text: 'أماكن حقيقية في إسكندرية صورناها ونشرناها كجولات.',
-        open: 'افتح الجولة',
-        tag3d: '3D من موديل',
-        tag360: '360° على الطبيعة',
-        places: (n: number) => `${n} مكان جوه الجولة`,
-        credit: 'الموديل',
-    },
-}
-
-/** Number of viewpoints, or null when the tour is not on this site yet. */
-function tourSize(slug: string): number | null {
-    const file = path.join(process.cwd(), 'public', 'tours', slug, 'tour.json')
-    if (!fs.existsSync(file)) return null
-    try {
-        const t = JSON.parse(fs.readFileSync(file, 'utf8')) as { sweeps?: unknown[] }
-        return Array.isArray(t.sweeps) ? t.sweeps.length : 0
-    } catch {
-        return 0
+/** /portfolio: every tour that is live on this site, 3D demonstrations first. */
+export default function PortfolioView({ locale }: { locale: Locale }) {
+    const c = dict(locale).portfolioPage
+    const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: c.title,
+        url: absolute(href(locale, '/portfolio')),
     }
+    return (
+        <>
+            <JsonLd data={schema} />
+            <section className="bg-char-950 pt-[clamp(48px,7vw,104px)] pb-[clamp(48px,6vw,88px)] text-on-dark tone-dark" aria-labelledby="portfolio-heading">
+                <Container>
+                    <Heading as="h1" id="portfolio-heading" size="display" className="max-w-[13ch] ar:max-w-[16ch]">
+                        {c.title}
+                    </Heading>
+                    <Lead className="mt-5 max-w-[60ch]">{c.lead}</Lead>
+                </Container>
+            </section>
+
+            <Section aria-labelledby="p3d-heading">
+                <Container>
+                    <SectionHead title={c.t3d} lead={c.t3dText} id="p3d-heading" />
+                    <Cards tours={TOURS_3D} tag={c.tag3d} locale={locale} />
+                    <p className="mt-10 border-s-3 border-bronze bg-[rgba(176,141,87,0.08)] px-4.5 py-3.5">{c.honesty}</p>
+                </Container>
+            </Section>
+
+            <Section tone="paper2" aria-labelledby="p360-heading">
+                <Container>
+                    <SectionHead title={c.t360} lead={c.t360Text} id="p360-heading" />
+                    <Cards tours={TOURS_360} tag={c.tag360} locale={locale} />
+                </Container>
+            </Section>
+
+            <CtaBand locale={locale} />
+        </>
+    )
 }
 
-function Cards({ tours, tag, locale }: { tours: Tour[]; tag: string; locale: Locale }) {
-    const c = COPY[locale]
-    const live = tours.map((t) => ({ ...t, size: tourSize(t.slug) })).filter((t) => t.size !== null)
+function Cards({ tours, tag, locale }: { tours: ShowcaseTour[]; tag: string; locale: Locale }) {
+    const c = dict(locale).portfolioPage
     return (
-        <div className="product-grid">
-            {live.map((t) => (
-                <article key={t.slug} className="product-card">
-                    <a href={`/tour/${t.slug}`} className="product-card__media" target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-                        <Image src={t.img} alt="" sizes="(max-width: 860px) 100vw, 620px" />
-                        <span className="product-card__tag">{tag}</span>
+        <div className="grid grid-cols-2 gap-[clamp(20px,3vw,32px)] max-860:grid-cols-1">
+            {liveTours(tours).map((t) => (
+                <article
+                    key={t.slug}
+                    className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-250 ease-soft hover:border-bronze-light hover:shadow-[0_24px_60px_rgba(23,24,26,0.08)] motion-reduce:transition-none"
+                >
+                    <a href={`/tour/${t.slug}`} className="relative block aspect-video bg-black" target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                        <Image src={t.img} alt="" sizes="(max-width: 860px) 100vw, 620px" className="block size-full object-cover" />
+                        <span className="absolute inset-s-3.5 bottom-3.5 rounded-full bg-[rgba(10,10,10,0.72)] px-3 py-1.5 text-[13px] font-semibold text-bronze-light backdrop-blur-[6px]">
+                            {tag}
+                        </span>
                     </a>
-                    <div className="product-card__body">
-                        {/* <h3 className="h3">{t.name[locale]}</h3>
-                        {t.size ? <p>{c.places(t.size)}</p> : null}
+                    <div className="flex flex-1 flex-col gap-3 p-[clamp(20px,3vw,32px)]">
+                        {/* Hidden for now (Nov 2026): the tour name, viewpoint count and the CC BY model credit.
+                        <Heading as="h3" size="h3">{t.name[locale]}</Heading>
+                        {t.size ? <p className="text-muted">{c.places(t.size)}</p> : null}
                         {t.model && (
-                            <p className="portfolio-credit">
+                            <p className="text-[13px] text-muted">
                                 {c.credit}:{' '}
-                                <a href={t.model.url} target="_blank" rel="noopener noreferrer">
+                                <a href={t.model.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-3">
                                     «{t.model.title}»
                                 </a>{' '}
                                 {t.model.author} · CC BY 4.0
                             </p>
                         )} */}
-                        <a href={`/tour/${t.slug}`} className="btn btn--dark product-card__cta" target="_blank" rel="noopener">
+                        <a href={`/tour/${t.slug}`} className={button({ variant: 'dark', className: 'mt-auto self-start' })} target="_blank" rel="noopener">
                             {c.open}
                             <ArrowIcon />
                         </a>
@@ -132,66 +88,29 @@ function Cards({ tours, tag, locale }: { tours: Tour[]; tag: string; locale: Loc
     )
 }
 
-export const portfolioCopy = (locale: Locale) => COPY[locale]
-
-export default function PortfolioDemos({ locale }: { locale: Locale }) {
-    const c = COPY[locale]
-    const schema = {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: c.title,
-        url: absolute(href(locale, '/portfolio')),
-    }
-    return (
-        <>
-            <JsonLd data={schema} />
-            <section className="hero" aria-labelledby="portfolio-heading">
-                <div className="wrap">
-                    <h1 id="portfolio-heading" className="display">
-                        {c.title}
-                    </h1>
-                    <p className="lead portfolio-lead">{c.lead}</p>
-                </div>
-            </section>
-
-            <section className="section" aria-labelledby="p3d-heading">
-                <div className="wrap">
-                    <SectionHead title={c.t3d} lead={c.t3dText} id="p3d-heading" />
-                    <Cards tours={TOURS_3D} tag={c.tag3d} locale={locale} />
-                    <p className="vr-note">{c.honesty}</p>
-                </div>
-            </section>
-
-            <section className="section section--paper2" aria-labelledby="p360-heading">
-                <div className="wrap">
-                    <SectionHead title={c.t360} lead={c.t360Text} id="p360-heading" />
-                    <Cards tours={TOURS_360} tag={c.tag360} locale={locale} />
-                </div>
-            </section>
-
-            <CtaBand locale={locale} />
-        </>
-    )
-}
-
 /**
  * Home page strip: every tour that is live on this site, 3D first, as one horizontal row that
  * scrolls sideways. Same data and the same "only if imported" rule as the portfolio page.
  */
 export function PortfolioStrip({ locale }: { locale: Locale }) {
-    const c = COPY[locale]
-    const items = [
-        ...TOURS_3D.map((t) => ({ ...t, tag: c.tag3d })),
-        ...TOURS_360.map((t) => ({ ...t, tag: c.tag360 })),
-    ].filter((t) => tourSize(t.slug) !== null)
+    const c = dict(locale).portfolioPage
+    const items = [...liveTours(TOURS_3D).map((t) => ({ ...t, tag: c.tag3d })), ...liveTours(TOURS_360).map((t) => ({ ...t, tag: c.tag360 }))]
     return (
-        <ul className="work-strip">
+        <ul
+            data-reveal-item
+            className="mt-[clamp(28px,4vw,48px)] flex snap-x snap-mandatory scrollbar-thin [scrollbar-color:rgba(205,176,131,0.4)_transparent] gap-4.5 overflow-x-auto px-[max(var(--spacing-gutter),calc((100vw-1280px)/2))] pb-3"
+        >
             {items.map((t) => (
-                <li key={t.slug}>
-                    <a href={`/tour/${t.slug}`} target="_blank" rel="noopener" className="work-strip__card">
-                        <Image src={t.img} alt="" fill unoptimized className="work-strip__img" />
-                        <span className="work-strip__tag">{t.tag}</span>
-                        <span className="work-strip__name">
+                <li key={t.slug} className="flex-[0_0_clamp(260px,30vw,420px)] snap-start max-860:basis-[78vw]">
+                    <a
+                        href={`/tour/${t.slug}`}
+                        target="_blank"
+                        rel="noopener"
+                        className="group/card relative isolate flex aspect-4/5 flex-col justify-between overflow-hidden rounded-[18px] border border-[rgba(205,176,131,0.22)] bg-black p-4.5 text-white after:absolute after:inset-0 after:-z-1 after:bg-[linear-gradient(to_top,rgba(8,8,9,0.9),rgba(8,8,9,0)_55%)] after:content-['']"
+                    >
+                        <Image src={t.img} alt="" fill unoptimized className="-z-2 object-cover transition-transform duration-1000 ease-soft group-hover/card:scale-106" />
+                        <span className="self-start rounded-full bg-[rgba(12,13,14,0.6)] px-3 py-1.25 text-[13px] font-semibold text-bronze-light backdrop-blur-sm">{t.tag}</span>
+                        <span className="flex items-center justify-between gap-3 text-[19px] font-bold">
                             {t.name[locale]}
                             <ArrowIcon />
                         </span>

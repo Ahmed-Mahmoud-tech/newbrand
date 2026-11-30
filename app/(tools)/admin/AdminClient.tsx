@@ -88,8 +88,8 @@ export default function AdminClient({ localOnly }: { localOnly: boolean }) {
             <main className={styles.page} dir="ltr">
                 <h1>Tour admin</h1>
                 <p className={styles.muted}>
-                    The tour admin runs on your computer only. Start the site with <code>npm run dev</code>, open{' '}
-                    <code>http://localhost:3000/admin</code>, import the tour, then commit and push.
+                    The tour admin runs on your computer only. Start the site with <code>npm run dev</code>, open <code>http://localhost:3000/admin</code>, import the tour, then
+                    commit and push.
                 </p>
             </main>
         )
@@ -172,9 +172,7 @@ export default function AdminClient({ localOnly }: { localOnly: boolean }) {
                 <h2>Make it live</h2>
                 <p className={styles.muted}>Imported tours are files in this project. Publish them by committing and pushing:</p>
                 <pre className={styles.code}>{`git add public/tours public/tourforge\ngit commit -m "Add tour"\ngit push`}</pre>
-                <p className={styles.muted}>
-                    A new tour page (/tour/…) appears on the live site after the next deploy, because tour pages are built at deploy time.
-                </p>
+                <p className={styles.muted}>A new tour page (/tour/…) appears on the live site after the next deploy, because tour pages are built at deploy time.</p>
             </section>
         </main>
     )

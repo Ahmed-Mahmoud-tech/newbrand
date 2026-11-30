@@ -58,15 +58,11 @@ async function manifestInfo(origin: string, slug: string): Promise<{ name: strin
 
 /** `origin` = where this request came in (the tour files are served from the same deploy). */
 export async function statsForToken(pool: Pool, token: string, origin: string): Promise<ClientStats | null> {
-    const { rows: [client] } = await pool.query<{ id: string; name: string }>(
-        'SELECT id, name FROM clients WHERE stats_token = $1 AND deleted_at IS NULL',
-        [token],
-    )
+    const {
+        rows: [client],
+    } = await pool.query<{ id: string; name: string }>('SELECT id, name FROM clients WHERE stats_token = $1 AND deleted_at IS NULL', [token])
     if (!client) return null
-    const { rows: tours } = await pool.query<{ slug: string; active: boolean }>(
-        'SELECT slug, active FROM tours WHERE client_id = $1 ORDER BY created_at DESC',
-        [client.id],
-    )
+    const { rows: tours } = await pool.query<{ slug: string; active: boolean }>('SELECT slug, active FROM tours WHERE client_id = $1 ORDER BY created_at DESC', [client.id])
     const slugs = tours.map((t) => t.slug)
     const [{ rows: sums }, { rows: daily }, infos] = await Promise.all([
         pool.query<{ slug: string; event: string; target: string; total: number; recent: number }>(

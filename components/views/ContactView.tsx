@@ -2,88 +2,87 @@ import { dict } from '@/lib/content'
 import type { Locale } from '@/lib/i18n'
 import { BASE_CITY, EMAIL, TELEPHONE, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
 
-import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
-import InquiryForm from './InquiryForm'
-import { Breadcrumb } from './Sections'
+import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/ui/Icons'
+import InquiryForm from '@/components/views/InquiryForm'
+import { PageHero } from '@/components/sections/Sections'
+import { Container, Section } from '@/components/ui/primitives'
 
 const PHONE_DISPLAY = TELEPHONE.replace(/-/g, ' ')
+
+const ASIDE_HEADING = 'mb-3.5 text-[13px] font-semibold tracking-[0.16em] text-bronze-deep uppercase ar:text-[14px] ar:tracking-normal'
+/** One contact row: icon, label and the detail in small type below it */
+const ROW = 'flex items-center gap-3.5 border-b border-line py-4 font-medium'
+const ROW_LINK = `${ROW} hover:text-bronze-deep`
+const SMALL = 'block text-[12.5px] font-normal text-stone'
+const ICON = 'text-bronze-deep'
 
 export default function ContactView({ locale }: { locale: Locale }) {
     const t = dict(locale)
     const c = t.contactPage
     return (
         <>
-            <section className="page-hero" aria-labelledby="page-heading">
-                <div className="wrap">
-                    <Breadcrumb locale={locale} trail={[{ name: c.eyebrow, path: '/contact' }]} />
-                    <p className="eyebrow">{c.eyebrow}</p>
-                    <h1 id="page-heading" className="display">
-                        {c.title}
-                    </h1>
-                    <p className="lead">{c.lead}</p>
-                </div>
-            </section>
+            <PageHero locale={locale} eyebrow={c.eyebrow} title={c.title} lead={c.lead} trail={[{ name: c.eyebrow, path: '/contact' }]} />
 
-            <section className="section section--tight">
-                <div className="wrap contact-grid">
+            <Section tight>
+                <Container className="grid grid-cols-[minmax(0,8fr)_minmax(0,4fr)] items-start gap-x-[clamp(32px,5vw,80px)] gap-y-12 max-960:grid-cols-1">
                     <InquiryForm t={t.form} locale={locale} />
 
-                    <aside className="contact-aside" aria-label={c.directTitle}>
+                    <aside className="grid gap-8" aria-label={c.directTitle}>
                         <div>
-                            <h2>{c.directTitle}</h2>
-                            <ul className="contact-list">
+                            <h2 className={ASIDE_HEADING}>{c.directTitle}</h2>
+                            <ul className="border-t border-line">
                                 <li>
-                                    <a href={whatsappLink(WHATSAPP_MESSAGE[locale])} target="_blank" rel="noopener noreferrer">
-                                        <WhatsAppIcon />
+                                    <a className={ROW_LINK} href={whatsappLink(WHATSAPP_MESSAGE[locale])} target="_blank" rel="noopener noreferrer">
+                                        <WhatsAppIcon className={ICON} />
                                         <span>
                                             {t.common.whatsapp}
-                                            <small className="ltr-num">{PHONE_DISPLAY}</small>
+                                            <small className={SMALL + ' bidi-ltr'}>{PHONE_DISPLAY}</small>
                                         </span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href={`mailto:${EMAIL}`}>
-                                        <MailIcon />
+                                    <a className={ROW_LINK} href={`mailto:${EMAIL}`}>
+                                        <MailIcon className={ICON} />
                                         <span>
                                             {t.common.email}
-                                            <small>{EMAIL}</small>
+                                            <small className={SMALL}>{EMAIL}</small>
                                         </span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href={`tel:${TELEPHONE.replace(/-/g, '')}`}>
-                                        <PhoneIcon />
+                                    <a className={ROW_LINK} href={`tel:${TELEPHONE.replace(/-/g, '')}`}>
+                                        <PhoneIcon className={ICON} />
                                         <span>
                                             {t.common.phone}
-                                            <small className="ltr-num">{PHONE_DISPLAY}</small>
+                                            <small className={SMALL + ' bidi-ltr'}>{PHONE_DISPLAY}</small>
                                         </span>
                                     </a>
                                 </li>
                             </ul>
                         </div>
                         <div>
-                            <h2>{c.basedTitle}</h2>
-                            <ul className="contact-list">
+                            <h2 className={ASIDE_HEADING}>{c.basedTitle}</h2>
+                            <ul className="border-t border-line">
                                 <li>
-                                    <span>
-                                        <PinIcon />
+                                    <span className={ROW}>
+                                        <PinIcon className={ICON} />
                                         {BASE_CITY[locale]}
                                     </span>
                                 </li>
                                 <li>
-                                    <span>
-                                        <ClockIcon />
+                                    <span className={ROW}>
+                                        <ClockIcon className={ICON} />
                                         <span>
                                             {c.hoursTitle}
-                                            <small>{c.hours}</small>
+                                            <small className={SMALL}>{c.hours}</small>
                                         </span>
                                     </span>
                                 </li>
                             </ul>
                         </div>
                     </aside>
-                </div>
-            </section>
+                </Container>
+            </Section>
         </>
     )
 }

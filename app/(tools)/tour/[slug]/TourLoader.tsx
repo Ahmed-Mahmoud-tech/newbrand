@@ -51,14 +51,7 @@ export default function TourLoader({
                 </div>
             ) : (
                 <>
-                    <div
-                        className={styles.bar}
-                        role="progressbar"
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={pct}
-                        aria-label="تقدّم تحميل الجولة"
-                    >
+                    <div className={styles.bar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="تقدّم تحميل الجولة">
                         <div className={styles.fill} style={{ width: `${pct}%` }} />
                     </div>
                     <div className={styles.meta}>

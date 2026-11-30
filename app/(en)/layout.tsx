@@ -1,4 +1,4 @@
-import SiteDocument, { siteMetadata, siteViewport } from '@/app/_site/SiteDocument'
+import SiteDocument, { siteMetadata, siteViewport } from '@/components/layout/SiteDocument'
 
 /** Root layout for the English marketing pages (served at the root). */
 export const metadata = siteMetadata('en')

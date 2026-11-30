@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 
-import SolutionView from '@/app/_site/SolutionView'
+import SolutionView from '@/components/views/SolutionView'
 import { findSolution, SOLUTION_SLUGS } from '@/lib/content'
 import { pageMeta } from '@/lib/i18n'
 

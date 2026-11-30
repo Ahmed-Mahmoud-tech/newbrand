@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from 'next'
 
-import Pixels from '@/app/components/Pixels'
+import Pixels from '@/components/analytics/Pixels'
 import { dict } from '@/lib/content'
 import { DIR, OG_LOCALE, type Locale } from '@/lib/i18n'
 import { BRAND, DESCRIPTOR, EMAIL, SAME_AS, SITE_URL, TELEPHONE } from '@/lib/site'
 
-import { arabic, sans, serif } from './fonts'
-import Footer from './Footer'
-import Header from './Header'
-import { JsonLd } from './Sections'
-import './site.css'
+import { arabic, sans, serif } from '@/components/layout/fonts'
+import Footer from '@/components/layout/Footer'
+import Header from '@/components/layout/Header'
+import { JsonLd } from '@/components/sections/Sections'
+import '@/styles/site.css'
 
 export const siteViewport: Viewport = {
     themeColor: '#0c0d0e',
@@ -75,12 +75,7 @@ function siteSchema(locale: Locale) {
                 },
                 address: { '@type': 'PostalAddress', addressLocality: 'Alexandria', addressCountry: 'EG' },
                 areaServed: { '@type': 'Country', name: 'Egypt' },
-                knowsAbout: [
-                    '3D walkthroughs for off-plan real estate',
-                    '360° virtual tours of ready units',
-                    'VR property tours',
-                    'Interactive real estate sales tools',
-                ],
+                knowsAbout: ['3D walkthroughs for off-plan real estate', '360° virtual tours of ready units', 'VR property tours', 'Interactive real estate sales tools'],
                 sameAs: SAME_AS,
             },
             {
@@ -103,7 +98,7 @@ export default function SiteDocument({ locale, children }: { locale: Locale; chi
         // those two elements' attribute mismatches.
         <html lang={locale} dir={DIR[locale]} suppressHydrationWarning>
             <body className={`${serif.variable} ${sans.variable} ${arabic.variable}`} suppressHydrationWarning>
-                <a href="#main" className="skip-link">
+                <a href="#main" className="absolute inset-s-4 -top-15 z-100 bg-bronze px-4 py-2.5 font-semibold text-char-950 focus:top-3">
                     {t.common.skipToContent}
                 </a>
                 <JsonLd data={siteSchema(locale)} />

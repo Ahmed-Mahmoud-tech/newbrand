@@ -1,84 +1,84 @@
 /*
  * Styles for the tool pages (tour viewer, client stats, admin). Their CSS modules read these
- * tokens. The marketing site has its own stylesheet (app/_site/site.css).
+ * tokens. The marketing site has its own stylesheet (styles/site.css, Tailwind CSS).
  */
 /* ── CSS custom properties ── */
 :root {
-  --bg: #0b1622;
-  --bg-elevated: #10202f;
-  --bg-elevated-2: #14283a;
-  --grid-line: rgba(79, 224, 200, 0.09);
-  --grid-line-strong: rgba(79, 224, 200, 0.18);
-  --ink: #eef1ec;
-  --ink-dim: #e1e1e1;
-  --ink-dimmer: #fff;
-  --cyan: #4fe0c8;
-  --cyan-soft: rgba(79, 224, 200, 0.14);
-  --sand: #d9a24b;
-  --sand-dim: #b8843a;
-  --border: rgba(79, 224, 200, 0.16);
-  --radius: 3px;
+    --bg: #0b1622;
+    --bg-elevated: #10202f;
+    --bg-elevated-2: #14283a;
+    --grid-line: rgba(79, 224, 200, 0.09);
+    --grid-line-strong: rgba(79, 224, 200, 0.18);
+    --ink: #eef1ec;
+    --ink-dim: #e1e1e1;
+    --ink-dimmer: #fff;
+    --cyan: #4fe0c8;
+    --cyan-soft: rgba(79, 224, 200, 0.14);
+    --sand: #d9a24b;
+    --sand-dim: #b8843a;
+    --border: rgba(79, 224, 200, 0.16);
+    --radius: 3px;
 
-  /* next/font CSS variables */
-  --font-body: var(--font-ibm-plex-sans), "IBM Plex Sans Arabic", sans-serif;
-  --font-heading: var(--font-tajawal), "Tajawal", sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+    /* next/font CSS variables */
+    --font-body: var(--font-ibm-plex-sans), 'IBM Plex Sans Arabic', sans-serif;
+    --font-heading: var(--font-tajawal), 'Tajawal', sans-serif;
+    --font-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
 }
-[class*="title-bar-container"] {
-  display: none;
+[class*='title-bar-container'] {
+    display: none;
 }
 /* ── Reset ── */
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  line-height: 1.7;
-  overflow-x: hidden;
-  font-family: var(--font-el-messiri), "El Messiri", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    font-family: var(--font-el-messiri), 'El Messiri', sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.01em;
 }
 
 .mono {
-  font-family: var(--font-mono);
+    font-family: var(--font-mono);
 }
 
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }

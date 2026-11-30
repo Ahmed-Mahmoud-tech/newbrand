@@ -59,10 +59,7 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
         // Browser extensions add attributes to <html>/<body> before hydration; this silences only
         // those two elements' attribute mismatches.
         <html lang="ar" dir="rtl" suppressHydrationWarning>
-            <body
-                className={`${elMessiri.variable} ${tajawal.variable} ${ibmPlexSansArabic.variable} ${ibmPlexMono.variable}`}
-                suppressHydrationWarning
-            >
+            <body className={`${elMessiri.variable} ${tajawal.variable} ${ibmPlexSansArabic.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
                 {children}
             </body>
         </html>

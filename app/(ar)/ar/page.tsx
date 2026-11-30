@@ -1,4 +1,4 @@
-import HomeView from '@/app/_site/HomeView'
+import HomeView from '@/components/views/HomeView'
 import { dict } from '@/lib/content'
 import { pageMeta } from '@/lib/i18n'
 

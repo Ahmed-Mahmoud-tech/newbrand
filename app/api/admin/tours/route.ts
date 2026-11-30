@@ -22,22 +22,21 @@ const LOOPBACK_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i
 
 function localOnly(req: Request): Response | null {
     if (process.env.NODE_ENV !== 'development') {
-        return NextResponse.json(
-            { error: 'The tour admin only works on the local dev server (npm run dev). Import there, then push.' },
-            { status: 403 },
-        )
+        return NextResponse.json({ error: 'The tour admin only works on the local dev server (npm run dev). Import there, then push.' }, { status: 403 })
     }
     // `next dev` listens on every network interface: refuse other machines on the LAN and
     // DNS-rebinding pages, which reach the server under a non-loopback Host.
     const host = req.headers.get('host') ?? ''
     const origin = req.headers.get('origin')
-    const sameOrigin = !origin || (() => {
-        try {
-            return new URL(origin).host === host
-        } catch {
-            return false
-        }
-    })()
+    const sameOrigin =
+        !origin ||
+        (() => {
+            try {
+                return new URL(origin).host === host
+            } catch {
+                return false
+            }
+        })()
     if (!LOOPBACK_HOST.test(host) || !sameOrigin || req.headers.get(ADMIN_HEADER) !== '1') {
         return NextResponse.json({ error: 'Open the admin at http://localhost:3000/admin.' }, { status: 403 })
     }

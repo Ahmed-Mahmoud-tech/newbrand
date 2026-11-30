@@ -16,7 +16,7 @@ export default function ContactBar({ slug, name }: { slug: string; name: string 
         fetch(`/api/tour/${slug}/links`)
             .then((r) => (r.ok ? r.json() : { links: {} }))
             .then((d: { links?: TourLinks }) => !cancelled && setLinks(d.links ?? {}))
-            .catch(() => { })
+            .catch(() => {})
         return () => {
             cancelled = true
         }

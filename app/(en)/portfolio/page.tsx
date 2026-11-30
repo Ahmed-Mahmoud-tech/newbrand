@@ -1,10 +1,11 @@
-import PortfolioDemos, { portfolioCopy } from '@/app/_site/PortfolioDemos'
+import PortfolioView from '@/components/views/PortfolioView'
+import { dict } from '@/lib/content'
 import { pageMeta } from '@/lib/i18n'
 
-const c = portfolioCopy('en')
+const c = dict('en').portfolioPage
 
-export const metadata = pageMeta({ locale: 'en', path: '/portfolio', title: "Portfolio: Live 3D and 360° Tours", description: c.lead })
+export const metadata = pageMeta({ locale: 'en', path: '/portfolio', title: c.metaTitle, description: c.lead })
 
 export default function Page() {
-    return <PortfolioDemos locale="en" />
+    return <PortfolioView locale="en" />
 }

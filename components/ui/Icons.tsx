@@ -1,10 +1,12 @@
-/** Line icons (24 px grid, currentColor). Decorative unless a label is passed. */
+import { cn } from '@/lib/cn'
+
+/** Line icons (24 px grid, currentColor, 18 px by default). Decorative unless a label is passed. */
 type P = { className?: string; label?: string }
 
-function Svg({ className = 'icon', label, children, fill }: P & { children: React.ReactNode; fill?: boolean }) {
+function Svg({ className, label, children, fill }: P & { children: React.ReactNode; fill?: boolean }) {
     return (
         <svg
-            className={className}
+            className={cn('size-4.5 flex-none', className)}
             viewBox="0 0 24 24"
             fill={fill ? 'currentColor' : 'none'}
             stroke={fill ? 'none' : 'currentColor'}
@@ -20,8 +22,11 @@ function Svg({ className = 'icon', label, children, fill }: P & { children: Reac
     )
 }
 
+/** Points forward in the reading direction; moves forward when its `group` parent is hovered. */
+const ARROW = 'transition-transform duration-350 ease-soft rtl:-scale-x-100 group-hover:translate-x-1 rtl:group-hover:-translate-x-1'
+
 export const ArrowIcon = (p: P) => (
-    <Svg {...p} className={`${p.className ?? 'icon'} icon-arrow`}>
+    <Svg {...p} className={cn(ARROW, p.className)}>
         <path d="M4 12h15M13 6l6 6-6 6" />
     </Svg>
 )

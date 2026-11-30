@@ -1,18 +1,21 @@
 import Link from 'next/link'
 
+import ExperienceViewer from '@/components/media/ExperienceViewer'
+import { viewerProps } from '@/components/media/viewerProps'
+import Visual from '@/components/media/Visual'
+import { Checklist, CtaBand, Faq, faqSchema, Item, ItemGrid, JsonLd, PageHero, ProcessSection, Prose, SectionHead, Split, TwoCol } from '@/components/sections/Sections'
+import { button, linkArrow } from '@/components/ui/button'
+import { ArrowIcon, WhatsAppIcon } from '@/components/ui/Icons'
+import { ButtonRow, Container, Eyebrow, Heading, Section } from '@/components/ui/primitives'
 import { dict, type Solution, type SolutionPage } from '@/lib/content'
 import { absolute, href, type Locale } from '@/lib/i18n'
+import { IMAGES } from '@/lib/images'
 import { SITE_URL, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
-
-import ExperienceViewer from './ExperienceViewer'
-import { ArrowIcon, WhatsAppIcon } from './Icons'
-import { IMAGES } from './images'
-import { viewerProps } from './projects'
-import { Breadcrumb, Checklist, CtaBand, Faq, faqSchema, JsonLd, ProcessSection, SectionHead } from './Sections'
-import Visual from './Visual'
 
 /** Solutions whose page links to the concept apartment as a worked example. */
 const SHOWS_CONCEPT = new Set(['3d-walkthroughs'])
+
+const step = (i: number) => String(i + 1).padStart(2, '0')
 
 export default function SolutionView({ locale, solution }: { locale: Locale; solution: Solution & { page: SolutionPage } }) {
     const t = dict(locale)
@@ -37,141 +40,132 @@ export default function SolutionView({ locale, solution }: { locale: Locale; sol
             <JsonLd data={schema} />
             <JsonLd data={faqSchema(p.faqs)} />
 
-            <section className="page-hero" aria-labelledby="page-heading">
-                <div className="wrap">
-                    <Breadcrumb
-                        locale={locale}
-                        trail={[
-                            { name: t.solutionPage.breadcrumb, path: '/#solutions' },
-                            { name: solution.title, path },
-                        ]}
-                    />
-                    <p className="eyebrow">
-                        {solution.index} · {p.eyebrow}
-                    </p>
-                    <h1 id="page-heading" className="display">
-                        {p.heroTitle}
-                    </h1>
-                    <p className="lead">{p.heroLead}</p>
-                    <div className="btn-row">
-                        <Link href={`${href(locale, '/contact')}?service=${solution.slug}`} className="btn btn--primary">
-                            {t.common.requestProposal}
-                            <ArrowIcon />
-                        </Link>
-                        <a href={whatsappLink(WHATSAPP_MESSAGE[locale])} className="btn btn--ghost-light" target="_blank" rel="noopener noreferrer">
-                            <WhatsAppIcon />
-                            {t.common.whatsappCta}
-                        </a>
-                    </div>
-                    <div className="page-hero__media">
-                        {solution.slug === '3d-walkthroughs' ? (
-                            <>
-                                <ExperienceViewer {...viewerProps(locale)} poster={IMAGES.conceptLiving} priority />
-                                <p className="xp-note">{t.viewer.note}</p>
-                            </>
-                        ) : (
-                            <Visual visual={solution.visual} caption={solution.visualCaption} alt={solution.title} className="media--wide" sizes="(max-width: 1376px) 100vw, 1280px" priority />
-                        )}
-                    </div>
+            <PageHero
+                locale={locale}
+                eyebrow={`${solution.index} · ${p.eyebrow}`}
+                title={p.heroTitle}
+                lead={p.heroLead}
+                trail={[
+                    { name: t.solutionPage.breadcrumb, path: '/#solutions' },
+                    { name: solution.title, path },
+                ]}
+            >
+                <ButtonRow className="mt-8.5">
+                    <Link href={`${href(locale, '/contact')}?service=${solution.slug}`} className={button({ variant: 'primary' })}>
+                        {t.common.requestProposal}
+                        <ArrowIcon />
+                    </Link>
+                    <a href={whatsappLink(WHATSAPP_MESSAGE[locale])} className={button({ variant: 'ghostLight' })} target="_blank" rel="noopener noreferrer">
+                        <WhatsAppIcon />
+                        {t.common.whatsappCta}
+                    </a>
+                </ButtonRow>
+                <div className="mt-[clamp(40px,5vw,64px)]">
+                    {solution.slug === '3d-walkthroughs' ? (
+                        <>
+                            <ExperienceViewer {...viewerProps(locale)} poster={IMAGES.conceptLiving} priority />
+                            <p className="mt-3.5 text-[13px] text-muted">{t.viewer.note}</p>
+                        </>
+                    ) : (
+                        <Visual
+                            visual={solution.visual}
+                            caption={solution.visualCaption}
+                            alt={solution.title}
+                            className="aspect-21/9 max-760:aspect-4/3"
+                            sizes="(max-width: 1376px) 100vw, 1280px"
+                            priority
+                        />
+                    )}
                 </div>
-            </section>
+            </PageHero>
 
-            <section className="section" aria-labelledby="overview-heading">
-                <div className="wrap two-col">
+            <Section aria-labelledby="overview-heading">
+                <TwoCol>
                     <div>
-                        <p className="eyebrow">{t.solutionPage.overview}</p>
-                        <h2 id="overview-heading" className="h2">
+                        <Eyebrow>{t.solutionPage.overview}</Eyebrow>
+                        <Heading id="overview-heading" size="h2">
                             {p.overviewTitle}
-                        </h2>
+                        </Heading>
                     </div>
-                    <div className="prose">
+                    <Prose>
                         {p.overview.map((para) => (
                             <p key={para.slice(0, 24)}>{para}</p>
                         ))}
-                    </div>
-                </div>
-            </section>
+                    </Prose>
+                </TwoCol>
+            </Section>
 
-            <section className="section section--paper2" aria-labelledby="uses-heading">
-                <div className="wrap">
+            <Section tone="paper2" aria-labelledby="uses-heading">
+                <Container>
                     <SectionHead title={p.useCasesTitle} id="uses-heading" />
-                    <ul className="items items--4">
+                    <ItemGrid cols={4}>
                         {p.useCases.map((u, i) => (
-                            <li key={u.title} className="item">
-                                <span className="item__n">{String(i + 1).padStart(2, '0')}</span>
-                                <h3>{u.title}</h3>
-                                <p>{u.text}</p>
-                            </li>
+                            <Item key={u.title} n={step(i)} title={u.title} text={u.text} />
                         ))}
-                    </ul>
-                </div>
-            </section>
+                    </ItemGrid>
+                </Container>
+            </Section>
 
-            <section className="section section--dark" aria-labelledby="benefits-heading">
-                <div className="wrap">
+            <Section tone="dark" aria-labelledby="benefits-heading">
+                <Container>
                     <SectionHead title={p.benefitsTitle} id="benefits-heading" />
-                    <ul className="items items--4">
+                    <ItemGrid cols={4}>
                         {p.benefits.map((b, i) => (
-                            <li key={b.title} className="item">
-                                <span className="item__n">{String(i + 1).padStart(2, '0')}</span>
-                                <h3>{b.title}</h3>
-                                <p>{b.text}</p>
-                            </li>
+                            <Item key={b.title} n={step(i)} title={b.title} text={b.text} />
                         ))}
-                    </ul>
-                </div>
-            </section>
+                    </ItemGrid>
+                </Container>
+            </Section>
 
-            <section className="section" aria-label={`${p.deliverablesTitle} / ${p.inputsTitle}`}>
-                <div className="wrap two-col">
+            <Section aria-label={`${p.deliverablesTitle} / ${p.inputsTitle}`}>
+                <TwoCol>
                     <div>
-                        <h2 className="h2">{p.deliverablesTitle}</h2>
+                        <Heading size="h2">{p.deliverablesTitle}</Heading>
                         <Checklist items={p.deliverables} />
                     </div>
                     <div>
-                        <h2 className="h2">{p.inputsTitle}</h2>
+                        <Heading size="h2">{p.inputsTitle}</Heading>
                         <Checklist items={p.inputs} />
-                        <div className="btn-row" style={{ marginTop: 32 }}>
+                        <div className="mt-8 flex flex-wrap gap-3">
                             {SHOWS_CONCEPT.has(solution.slug) && (
-                                <a href="/tour/apartment-model" className="link-arrow" target="_blank" rel="noopener">
+                                <a href="/tour/apartment-model" className={linkArrow} target="_blank" rel="noopener">
                                     {t.solutionPage.conceptCta}
                                     <ArrowIcon />
                                 </a>
                             )}
                         </div>
                     </div>
-                </div>
-            </section>
+                </TwoCol>
+            </Section>
 
             <ProcessSection locale={locale} id="workflow" title={t.solutionPage.workflowTitle} />
 
-            <section className="section" aria-labelledby="faq-heading">
-                <div className="wrap split">
-                    <div className="split__sticky">
-                        <h2 id="faq-heading" className="h2">
-                            {t.solutionPage.faqTitle}
-                        </h2>
-                    </div>
+            <Section aria-labelledby="faq-heading">
+                <Split title={t.solutionPage.faqTitle} id="faq-heading">
                     <Faq items={p.faqs} />
-                </div>
-            </section>
+                </Split>
+            </Section>
 
-            <section className="section section--paper2 section--tight" aria-labelledby="related-heading">
-                <div className="wrap">
-                    <h2 id="related-heading" className="eyebrow">
+            <Section tone="paper2" tight aria-labelledby="related-heading">
+                <Container>
+                    <Eyebrow as="h2" id="related-heading">
                         {t.solutionPage.related}
-                    </h2>
-                    <div className="related">
+                    </Eyebrow>
+                    <div className="grid grid-cols-3 gap-5 max-860:grid-cols-1">
                         {related.map((r) => (
-                            <Link key={r.slug} href={href(locale, `/solutions/${r.slug}`)}>
-                                <span>{r.index}</span>
-                                <strong>{r.title}</strong>
+                            <Link
+                                key={r.slug}
+                                href={href(locale, `/solutions/${r.slug}`)}
+                                className="flex flex-col gap-2.5 border border-line bg-surface p-6 transition-colors duration-250 hover:border-ink"
+                            >
+                                <span className="text-[13px] text-bronze-deep">{r.index}</span>
+                                <strong className="text-[18px]/[1.35] font-semibold">{r.title}</strong>
                                 <ArrowIcon />
                             </Link>
                         ))}
                     </div>
-                </div>
-            </section>
+                </Container>
+            </Section>
 
             <CtaBand locale={locale} title={p.ctaTitle} text={p.ctaText} />
         </>

@@ -1,285 +1,47 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import LiveTour from '@/components/media/LiveTour'
+import PanoHero from '@/components/media/PanoHero'
+import { Checklist, Faq, faqSchema, Item, ItemGrid, JsonLd, NoteBand, SectionHead, Split } from '@/components/sections/Sections'
+import { button } from '@/components/ui/button'
+import { ArrowIcon, WhatsAppIcon } from '@/components/ui/Icons'
+import { ButtonRow, Container, Heading, Lead, Section } from '@/components/ui/primitives'
+import ScrollReveal from '@/components/ui/ScrollReveal'
+import { PortfolioStrip } from '@/components/views/PortfolioView'
 import { dict, solutionPath } from '@/lib/content'
 import { absolute, href, type Locale } from '@/lib/i18n'
+import { IMAGES } from '@/lib/images'
 import { BRAND, EMAIL, SAME_AS, SITE_URL, TELEPHONE, whatsappLink } from '@/lib/site'
-
-import LiveTour from './LiveTour'
-import PanoHero from './PanoHero'
-import { PortfolioStrip } from './PortfolioDemos'
-import ScrollReveal from './ScrollReveal'
-import apartmentModelImg from './portfolio/apartment-model.webp'
-import { IMAGES } from './images'
-import { ArrowIcon, WhatsAppIcon } from './Icons'
-import { Checklist, Faq, faqSchema, JsonLd, SectionHead } from './Sections'
+import apartmentModelImg from '@/public/images/portfolio/apartment-model.webp'
 
 /**
- * Home page for real-estate developers (Nov 2026 direction): example tour video first, the live demo link
- * right under it, the two products, what is inside a tour, how it works, brokers, FAQ, booking.
- * Prices are not public: they are sent as a PDF after a call.
- * The video files live in public/videos/apartment-model/ (hero.mp4, hero.webm, poster.webp).
+ * Home page for real-estate developers (Nov 2026 direction): a live 360° view behind the headline,
+ * the demo tour playable on the page, the two products, live work, what is inside a tour, how it
+ * works, brokers, FAQ, booking. Prices are not public: they are sent as a PDF after a call.
+ * Copy: lib/content/{en,ar}.ts → home.
  */
 
 const DEMO_TOUR = '/tour/apartment-model'
-const SAMPLE_360 = '/tour/shaghof'
 /** One viewpoint of the demo tour, shown live behind the hero headline. */
 const HERO_SWEEP = '/tours/apartment-model/sweeps/s_03'
-const VIDEO = {
-    mp4: '/videos/apartment-model/hero.mp4',
-    webm: '/videos/apartment-model/hero.webm',
-    poster: '/videos/apartment-model/poster.webp',
-}
+/** A real frame of the demo tour (public/videos/apartment-model/). */
+const DEMO_FRAME = '/videos/apartment-model/poster.webp'
 
-type Item = { title: string; text: string }
-type Copy = {
-    hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string; hint: string; live: string; facts: { n: string; t: string }[] }
-    ticker: string[]
-    workTitle: string
-    workLead: string
-    workAll: string
-    video: { label: string; play: string; pause: string; caption: string; tryTitle: string; tryText: string; tryLink: string; start: string; full: string; frame: string }
-    productsTitle: string
-    productsLead: string
-    products: (Item & { tag: string; points: string[]; link: string; path: string })[]
-    vrNote: string
-    benefitsTitle: string
-    benefits: Item[]
-    insideTitle: string
-    insideCaption: string
-    insideLead: string
-    inside: string[]
-    processTitle: string
-    process3dTitle: string
-    process3d: Item[]
-    process360Title: string
-    process360: Item[]
-    brokersTitle: string
-    brokersText: string
-    brokersCta: string
-    faqTitle: string
-    faqs: { q: string; a: string }[]
-    finalTitle: string
-    finalText: string
-    finalPrimary: string
-    finalWhatsapp: string
-    whatsappText: string
-}
+const step = (i: number) => String(i + 1).padStart(2, '0')
 
-const COPY: Record<Locale, Copy> = {
-    en: {
-        hero: {
-            eyebrow: 'Interactive tours for real-estate developers',
-            title: 'Sell properties before site visits.',
-            lead: 'Let buyers walk through your units online: 3D walkthroughs from your existing model for off-plan units, 360° tours for ready ones. VR included.',
-            primary: 'Book a Free Demo',
-            secondary: 'Try the Live Tour',
-            hint: 'Drag to look around',
-            live: 'A real 3D tour made from a model, not a video',
-            facts: [
-                { n: '3', t: 'working days to deliver a 3D tour' },
-                { n: '0', t: 'apps for the buyer to install' },
-                { n: 'VR', t: 'included at no extra cost' },
-            ],
-        },
-        ticker: ['Free walking', 'Dollhouse', 'Measuring tool', 'Pop-ups with prices & details', 'WhatsApp & social media buttons', 'VR headsets', 'Website embed (iframe)', 'QR code', 'Private stats page'],
-        workTitle: 'Tours you can open now.',
-        workLead: 'Every card opens a live tour in a new tab.',
-        workAll: 'See all our work',
-        video: {
-            label: 'Preview of a GateVerse 3D tour of an apartment that is not built yet',
-            play: 'Play the tour preview',
-            pause: 'Pause the tour preview',
-            caption: 'See how buyers explore a unit before visiting it.',
-            tryTitle: 'Want to explore it yourself?',
-            tryText: 'This apartment is not built: it is a 3D walkthrough made from its model. Walk the rooms, open the pop-ups, measure the spaces.',
-            tryLink: 'Try the interactive 3D tour',
-            start: 'Start the tour here',
-            full: 'Open full screen',
-            frame: 'Interactive 3D tour of an apartment that is not built yet',
-        },
-        productsTitle: 'Two products, one goal.',
-        productsLead: 'Buyers who understand the unit before they visit.',
-        products: [
-            {
-                tag: 'For off-plan units',
-                title: '3D walkthrough from your model',
-                text: 'We turn the 3D model your architects already have into a tour buyers can walk through. We do not build models: the model needs its materials and furniture.',
-                points: ['Walk freely between the rooms', 'Dollhouse view and measuring tool', 'Delivered within 3 working days of receiving the images'],
-                link: 'Try the 3D demo',
-                path: DEMO_TOUR,
-            },
-            {
-                tag: 'For ready units, show apartments and sales centres',
-                title: '360° tour on site',
-                text: 'We capture the real space and turn it into a tour buyers explore from their phone, laptop or VR headset.',
-                points: ['Show apartments and sales centres', 'Delivered units for resale or rent', 'Alexandria, other cities by arrangement'],
-                link: 'See a 360° example',
-                path: SAMPLE_360,
-            },
-        ],
-        vrNote: 'VR is included free in both: the same tour works on a VR headset.',
-        benefitsTitle: 'Why sales teams use it',
-        benefits: [
-            { title: 'Visits that close', text: 'Buyers who already walked the unit online come to the site with clear questions.' },
-            { title: 'Buyers in other cities', text: 'Egyptians abroad and buyers in other governorates see the unit without travelling.' },
-            { title: 'Answers inside the tour', text: 'Pop-ups show unit details, prices, a video or a lead form where the buyer is looking.' },
-            { title: 'Straight to your team', text: 'WhatsApp and social buttons inside the tour reach your sales team in one tap.' },
-        ],
-        insideTitle: "What's inside every tour",
-        insideLead: 'One link for your website, campaigns, WhatsApp and the sales office.',
-        insideCaption: 'From the demo tour: the map, the list of locations, dollhouse and measuring.',
-        inside: [
-            'Free walking and a list of locations',
-            'Dollhouse view of the whole unit',
-            'Measuring tool',
-            'Pop-ups with details, prices, video or a lead form',
-            'WhatsApp and social media buttons',
-            'Works on mobile, laptop and VR headsets',
-            'Embed it on your own website (iframe), share it by link or QR',
-            'A private stats page: views, contact-button clicks and pop-up opens',
-        ],
-        processTitle: 'How it works',
-        process3dTitle: '3D walkthrough',
-        process3d: [
-            { title: 'Short online meeting', text: 'We agree the tour points with the person who owns your 3D model.' },
-            { title: 'We send a ready script', text: 'Your 3D person uses it to export the images from the model.' },
-            { title: 'We build the tour', text: 'Pop-ups, WhatsApp buttons and your branding.' },
-            { title: 'Delivery in 3 working days', text: 'You review it, then get the final link, iframe code and QR.' },
-        ],
-        process360Title: '360° tour',
-        process360: [
-            { title: 'Book a shoot day', text: 'The unit should be clean and ready on the day.' },
-            { title: 'We capture on site', text: 'Every room and the views, in one visit.' },
-            { title: 'Your tour goes live', text: 'With pop-ups and buttons, on a link, iframe and QR.' },
-        ],
-        brokersTitle: 'Broker or real-estate marketing company?',
-        brokersText: '360° tours for your ready listings, with monthly hosting: when a unit sells, swap it for a new one.',
-        brokersCta: 'Talk to us on WhatsApp',
-        faqTitle: 'Common questions',
-        faqs: [
-            { q: 'Do you build the 3D model?', a: "No. We work from the model your architects already have. It needs its materials and furniture; we don't create or edit models." },
-            { q: 'What do you need from us?', a: 'A short online meeting with your 3D person. We agree the points together and send a script that exports the images from the model.' },
-            { q: 'How long does it take?', a: 'A 3D tour is delivered within 3 working days of receiving the images. A 360° shoot is scheduled with you.' },
-            { q: 'Does VR cost extra?', a: 'No. Every tour works on VR headsets, phones and laptops at no extra cost.' },
-            { q: 'Can we put the tour on our website?', a: 'Yes. You get a link, an iframe code for your website and a QR code.' },
-            { q: 'How much does it cost?', a: 'It depends on the service and the number of unit types. After a short call we send you a PDF with the packages.' },
-        ],
-        finalTitle: 'Show your next unit before it is built.',
-        finalText: 'Book a short call and we will walk you through the tour with your project in mind.',
-        finalPrimary: 'Book a Free Demo',
-        finalWhatsapp: 'WhatsApp us',
-        whatsappText: "Hi GateVerse, I'm interested in interactive tours for my development.",
-    },
-    ar: {
-        hero: {
-            eyebrow: 'جولات تفاعلية للمطورين العقاريين',
-            title: 'بيع وحداتك قبل المعاينة.',
-            lead: 'خلّي العميل يدخل الوحدة ويتحرك جواها أونلاين: جولة 3D من موديل مشروعك للوحدات اللي لسه متبنتش، وجولة 360° للوحدات الجاهزة. والـ VR داخل في السعر.',
-            primary: 'احجز ديمو مجاني',
-            secondary: 'جرّب الجولة بنفسك',
-            hint: 'اسحب وبصّ حواليك',
-            live: 'دي جولة 3D حقيقية من موديل، مش فيديو',
-            facts: [
-                { n: '3', t: 'أيام عمل وتستلم جولة الـ 3D' },
-                { n: '0', t: 'تطبيقات العميل محتاج ينزّلها' },
-                { n: 'VR', t: 'داخل في السعر من غير زيادة' },
-            ],
-        },
-        ticker: ['مشي حر بين الغرف', 'Dollhouse', 'أداة قياس', 'بوب أب بالأسعار والتفاصيل', "زراير واتساب وسوشيال ميديا", 'نظارات VR', 'تتحط في موقعك (iframe)', 'كود QR', 'صفحة إحصائيات خاصة'],
-        workTitle: 'جولات تقدر تفتحها دلوقتي.',
-        workLead: 'كل كارت بيفتح جولة شغالة في تابة جديدة.',
-        workAll: 'شوف كل أعمالنا',
-        video: {
-            label: 'فيديو من جولة 3D من GateVerse لشقة لسه متبنتش',
-            play: 'شغّل فيديو الجولة',
-            pause: 'وقّف فيديو الجولة',
-            caption: 'شوف إزاي العميل يقدر يعاين وحدتك قبل ما يزور المشروع.',
-            tryTitle: 'عايز تجرّبها بنفسك؟',
-            tryText: 'الشقة دي لسه متبنتش: دي جولة 3D اتعملت من الموديل بتاعها. اتحرك بين الغرف، افتح البوب أب، وقيس المساحات.',
-            tryLink: 'جرّب الجولة 3D',
-            start: 'ابدأ الجولة هنا',
-            full: 'افتحها في صفحة كاملة',
-            frame: 'جولة 3D تفاعلية لشقة لسه متبنتش',
-        },
-        productsTitle: 'خدمتين، وهدف واحد.',
-        productsLead: 'عميل فاهم الوحدة قبل ما ييجي يعاين.',
-        products: [
-            {
-                tag: 'للوحدات اللي لسه متبنتش',
-                title: 'جولة 3D من موديل مشروعك',
-                text: 'بنحوّل الموديل الـ 3D اللي عند المعماري بتاعك لجولة يمشي فيها العميل. إحنا مش بنعمل موديلات: الموديل لازم يكون بالخامات والفرش.',
-                points: ['مشي حر بين الغرف', 'Dollhouse وأداة قياس', 'التسليم خلال 3 أيام عمل من استلام الصور'],
-                link: 'جرّب ديمو الـ 3D',
-                path: DEMO_TOUR,
-            },
-            {
-                tag: 'للوحدات الجاهزة والشقق النموذج ومراكز البيع',
-                title: 'جولة 360° على الطبيعة',
-                text: 'بنصوّر المكان الحقيقي ونحوّله لجولة يستكشفها العميل من الموبايل أو اللاب أو نظارة VR.',
-                points: ['الشقق النموذج ومراكز البيع', 'الوحدات المتسلمة للبيع أو الإيجار', 'إسكندرية، وباقي المحافظات بالاتفاق'],
-                link: 'شوف مثال 360°',
-                path: SAMPLE_360,
-            },
-        ],
-        vrNote: 'الـ VR داخل في الخدمتين من غير أي تكلفة زيادة: نفس الجولة تشتغل على نظارة VR.',
-        benefitsTitle: 'ليه فرق المبيعات بتستخدمها',
-        benefits: [
-            { title: 'معاينات بتقفل', text: 'العميل اللي لف في الوحدة أونلاين بييجي الموقع وأسئلته واضحة.' },
-            { title: 'عملاء في محافظات تانية', text: 'المصريين بره والعملاء في محافظات تانية يشوفوا الوحدة من غير سفر.' },
-            { title: 'الإجابة جوه الجولة', text: 'بوب أب بتفاصيل الوحدة والأسعار أو فيديو أو فورم، في المكان اللي العميل بيبص عليه.' },
-            { title: 'على فريق المبيعات على طول', text: 'زراير واتساب وسوشيال جوه الجولة توصّل العميل لفريقك بضغطة.' },
-        ],
-        insideTitle: 'جوه كل جولة',
-        insideLead: 'لينك واحد لموقعك وحملاتك وواتساب ومكتب المبيعات.',
-        insideCaption: 'لقطة من جولة الديمو: الخريطة، وقايمة الأماكن، والـ Dollhouse، والقياس.',
-        inside: [
-            'مشي حر وقايمة بأماكن الوحدة',
-            'Dollhouse للوحدة كلها',
-            'أداة قياس المسافات',
-            'بوب أب بالتفاصيل والأسعار أو فيديو أو فورم',
-            'زراير واتساب وسوشيال ميديا',
-            'تشتغل على الموبايل واللاب ونظارات VR',
-            'تتحط في موقعك (iframe) وتتبعت بلينك أو QR',
-            'صفحة إحصائيات خاصة بيك: المشاهدات وضغطات التواصل والبوب أب اللي اتفتح',
-        ],
-        processTitle: 'إزاي بنشتغل',
-        process3dTitle: 'جولة 3D',
-        process3d: [
-            { title: 'اجتماع أونلاين قصير', text: 'نحدد أماكن الجولة مع مسؤول الـ 3D عندكم.' },
-            { title: 'بنبعت سكريبت جاهز', text: 'مسؤول الـ 3D يطلّع بيه الصور من الموديل.' },
-            { title: 'بنبني الجولة', text: 'البوب أب وزراير الواتساب وهوية مشروعك.' },
-            { title: 'التسليم خلال 3 أيام عمل', text: 'تراجعوها، وبعدها اللينك النهائي وكود الـ iframe والـ QR.' },
-        ],
-        process360Title: 'جولة 360°',
-        process360: [
-            { title: 'نحدد يوم التصوير', text: 'الوحدة تكون نضيفة وجاهزة في اليوم ده.' },
-            { title: 'بنصوّر على الطبيعة', text: 'كل الغرف والفيوهات في زيارة واحدة.' },
-            { title: 'الجولة تشتغل', text: 'بالبوب أب والزراير، على لينك و iframe و QR.' },
-        ],
-        brokersTitle: 'شركة سمسرة أو تسويق عقاري؟',
-        brokersText: 'جولات 360° لوحداتك الجاهزة، مع استضافة شهرية: لما وحدة تتباع، تبدّلها بوحدة جديدة.',
-        brokersCta: 'كلمنا واتساب',
-        faqTitle: 'أسئلة بتتسأل كتير',
-        faqs: [
-            { q: 'إنتوا بتعملوا الموديل الـ 3D؟', a: 'لا. بنشتغل من الموديل اللي عند المعماري بتاعك، ولازم يكون بالخامات والفرش. إحنا مش بنعمل ولا بنعدّل موديلات.' },
-            { q: 'محتاجين مننا إيه؟', a: 'اجتماع أونلاين قصير مع مسؤول الـ 3D عندكم. بنحدد النقط سوا، ونبعتله سكريبت يطلّع بيه الصور من الموديل.' },
-            { q: 'بتاخد وقت قد إيه؟', a: 'جولة الـ 3D بتتسلم خلال 3 أيام عمل من استلام الصور. وتصوير الـ 360° بنحدد ميعاده معاكم.' },
-            { q: 'الـ VR بفلوس زيادة؟', a: 'لا. كل جولة بتشتغل على نظارات VR والموبايل واللاب من غير أي تكلفة زيادة.' },
-            { q: 'ينفع نحط الجولة على موقعنا؟', a: 'أيوه. بتاخدوا لينك وكود iframe لموقعكم وكود QR.' },
-            { q: 'التكلفة كام؟', a: 'بتفرق حسب الخدمة وعدد أنواع الوحدات. بعد مكالمة قصيرة بنبعتلكم ملف PDF فيه الباكدجات.' },
-        ],
-        finalTitle: 'اعرض للعميل وحدتك الجاية قبل ما تتبني.',
-        finalText: 'احجز مكالمة قصيرة، ونوريك الجولة على حسب مشروعك.',
-        finalPrimary: 'احجز ديمو مجاني',
-        finalWhatsapp: 'كلمنا واتساب',
-        whatsappText: 'أهلاً GateVerse، مهتم بالجولات التفاعلية لمشروعي.',
-    },
+/** Benefit and step titles read larger on the dark stage. */
+const ITEM_TITLE = 'text-[clamp(20px,1.8vw,26px)]/[1.35]'
+const ITEM_TEXT = 'text-[16px]/[1.7]'
+/** Step numbers in gold on a gold hairline */
+const GOLD_STEP = {
+    className: 'border-[rgba(205,176,131,0.35)]',
+    nClassName: 'mb-2.5 bg-[linear-gradient(180deg,#f6e3b8,#9a7643)] bg-clip-text text-[clamp(40px,4vw,60px)]/none font-extrabold text-transparent',
 }
 
 export default function HomeView({ locale }: { locale: Locale }) {
     const t = dict(locale)
-    const c = COPY[locale]
+    const c = t.home
     const demoHref = `${href(locale, '/contact')}?service=3d-walkthroughs`
 
     const serviceSchema = {
@@ -309,52 +71,68 @@ export default function HomeView({ locale }: { locale: Locale }) {
     }
 
     return (
-        <div className="home-cine">
+        <div className="bg-char-950 text-on-dark tone-cine">
             <ScrollReveal />
             <JsonLd data={serviceSchema} />
             <JsonLd data={faqSchema(c.faqs)} />
 
-            {/* ── Hero: the tour video full-bleed behind the headline ── */}
-            <section className="cine-hero" aria-labelledby="hero-heading">
-                <Image src={apartmentModelImg} alt="" fill priority sizes="100vw" className="cine-hero__poster" />
+            {/* ── Hero: a live 360° viewpoint full-bleed behind the headline (drag to look around) ── */}
+            <section
+                className="relative isolate flex min-h-[calc(100svh-var(--spacing-header))] cursor-grab touch-pan-y items-end overflow-hidden bg-black pt-[clamp(120px,16vh,200px)] pb-[clamp(56px,9vh,112px)] text-on-dark select-none active:cursor-grabbing"
+                aria-labelledby="hero-heading"
+            >
+                <Image src={apartmentModelImg} alt="" fill priority sizes="100vw" className="-z-3 object-cover" />
                 <PanoHero sweep={HERO_SWEEP} startYaw={-1.75} hint={c.hero.hint} />
-                <div className="cine-hero__shade" aria-hidden="true" />
-                <div className="wrap cine-hero__content">
-                    <p className="cine-hero__live">
-                        <span aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-0 -z-1 bg-hero-shade rtl:bg-hero-shade-rtl" aria-hidden="true" />
+                <Container className="pointer-events-none motion-safe:*:animate-rise [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&>:nth-child(2)]:[animation-delay:0.08s] [&>:nth-child(3)]:[animation-delay:0.18s] [&>:nth-child(4)]:[animation-delay:0.28s]">
+                    <p className="inline-flex items-center gap-2.5 rounded-full border border-[rgba(205,176,131,0.4)] bg-[rgba(12,13,14,0.55)] px-4 py-2 text-[14px] font-semibold text-bronze-light backdrop-blur-[10px]">
+                        <span className="size-2 rounded-full bg-[#e0b062] shadow-[0_0_0_0_rgba(224,176,98,0.6)] motion-safe:animate-live-pulse" aria-hidden="true" />
                         {c.hero.live}
                     </p>
-                    <h1 id="hero-heading" className="display">
+                    <Heading
+                        as="h1"
+                        id="hero-heading"
+                        size="display"
+                        bold
+                        className="mt-5.5 max-w-[14ch] text-shadow-[0_2px_30px_rgba(0,0,0,0.45)] ar:max-w-[13ch] ar:text-hero-ar ar:leading-[1.15]"
+                    >
                         {c.hero.title}
-                    </h1>
-                    <p className="lead">{c.hero.lead}</p>
-                    <div className="btn-row">
-                        <Link href={demoHref} className="btn btn--primary">
+                    </Heading>
+                    <Lead className="mt-5 max-w-[54ch] text-on-dark opacity-88">{c.hero.lead}</Lead>
+                    <ButtonRow className="mt-8">
+                        <Link href={demoHref} className={button({ variant: 'gold' })}>
                             {c.hero.primary}
                             <ArrowIcon />
                         </Link>
-                        <a href="#try" className="btn btn--ghost-light">
+                        <a href="#try" className={button({ variant: 'glass' })}>
                             {c.hero.secondary}
                         </a>
-                    </div>
-                    <dl className="cine-facts">
+                    </ButtonRow>
+                    <dl className="mt-[clamp(32px,5vh,56px)] flex flex-wrap gap-x-[clamp(24px,4vw,56px)] gap-y-3 border-t border-[rgba(236,232,224,0.14)] pt-6 max-860:gap-x-5.5 max-860:gap-y-3.5">
                         {c.hero.facts.map((f) => (
-                            <div key={f.t}>
-                                <dt>{f.n}</dt>
-                                <dd>{f.t}</dd>
+                            <div key={f.t} className="flex items-baseline gap-3">
+                                <dt className="bg-[linear-gradient(180deg,#f6e3b8,#c9a46a)] bg-clip-text text-[clamp(34px,3.6vw,52px)]/none font-extrabold text-transparent">
+                                    {f.n}
+                                </dt>
+                                <dd className="max-w-[16ch] text-[14px]/[1.4] text-on-dark-dim max-860:max-w-[12ch] max-860:text-[13px]">{f.t}</dd>
                             </div>
                         ))}
                     </dl>
-                </div>
+                </Container>
             </section>
 
             {/* ── What is inside a tour, as a moving line ── */}
-            <div className="ticker" aria-label={c.insideTitle}>
-                <div className="ticker__track">
+            <div className="group/ticker overflow-hidden border-y border-[rgba(205,176,131,0.18)] bg-[#0a0a0b] mask-fade-x py-5.5" aria-label={c.insideTitle}>
+                <div className="flex w-max group-hover/ticker:[animation-play-state:paused] motion-safe:animate-ticker motion-safe:rtl:animate-ticker-rtl">
                     {[0, 1].map((k) => (
-                        <ul key={k} aria-hidden={k === 1 ? true : undefined}>
-                            {c.ticker.map((t) => (
-                                <li key={t}>{t}</li>
+                        <ul key={k} className="flex shrink-0" aria-hidden={k === 1 ? true : undefined}>
+                            {c.ticker.map((item) => (
+                                <li
+                                    key={item}
+                                    className="flex items-center gap-7 pe-7 text-[clamp(16px,1.5vw,20px)] font-semibold whitespace-nowrap text-on-dark after:size-1.75 after:rotate-45 after:bg-bronze after:content-['']"
+                                >
+                                    {item}
+                                </li>
                             ))}
                         </ul>
                     ))}
@@ -362,41 +140,56 @@ export default function HomeView({ locale }: { locale: Locale }) {
             </div>
 
             {/* ── The live tour, playable on the page ── */}
-            <section id="try" className="section cine-try" aria-labelledby="try-heading">
-                <div className="wrap">
-                    <div className="cine-try__head">
-                        <h2 id="try-heading" className="h2">
+            <Section id="try" tone="stage" aria-labelledby="try-heading">
+                <Container data-reveal-children>
+                    <div className="mb-[clamp(28px,4vw,48px)] grid grid-cols-2 items-end gap-x-split gap-y-4 max-860:grid-cols-1">
+                        <Heading id="try-heading" size="h2" bold>
                             {c.video.tryTitle}
-                        </h2>
-                        <p className="lead">{c.video.tryText}</p>
+                        </Heading>
+                        <Lead>{c.video.tryText}</Lead>
                     </div>
-                    <LiveTour src={DEMO_TOUR} poster={VIDEO.poster} start={c.video.start} title={c.video.frame} />
-                    <p className="cine-try__full">
-                        <a href={DEMO_TOUR} target="_blank" rel="noopener">
+                    <LiveTour src={DEMO_TOUR} poster={DEMO_FRAME} start={c.video.start} title={c.video.frame} />
+                    <p className="mt-4 text-[15px]">
+                        <a href={DEMO_TOUR} target="_blank" rel="noopener" className="text-bronze-light underline underline-offset-4">
                             {c.video.full} ↗
                         </a>
                     </p>
-                </div>
-            </section>
+                </Container>
+            </Section>
 
             {/* ── The two products: equal tiles, the photo fills each one ── */}
-            <section id="solutions" className="section" aria-labelledby="products-heading">
-                <div className="wrap">
-                    <SectionHead title={c.productsTitle} lead={c.productsLead} id="products-heading" />
-                    <div className="ptile-grid">
+            <Section id="solutions" tone="stage" aria-labelledby="products-heading">
+                <Container data-reveal-children>
+                    <SectionHead title={c.productsTitle} lead={c.productsLead} id="products-heading" bold />
+                    <div className="grid grid-cols-2 gap-[clamp(16px,2.4vw,28px)] max-860:grid-cols-1">
                         {c.products.map((p, i) => (
-                            <article key={p.title} className="ptile">
-                                <Image src={i === 0 ? apartmentModelImg : IMAGES.circleOffice} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" className="ptile__img" />
-                                <div className="ptile__body">
-                                    <span className="ptile__tag">{p.tag}</span>
-                                    <h3 className="h3">{p.title}</h3>
-                                    <p>{p.text}</p>
-                                    <ul className="ptile__points">
+                            <article
+                                key={p.title}
+                                className="group/tile relative isolate flex min-h-[clamp(560px,62vw,760px)] flex-col justify-end overflow-hidden rounded-[18px] border border-[rgba(205,176,131,0.22)] bg-black before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(to_top,rgba(8,8,9,0.97)_0%,rgba(8,8,9,0.88)_42%,rgba(8,8,9,0.25)_75%,rgba(8,8,9,0.1)_100%)] before:content-[''] max-860:min-h-150"
+                            >
+                                <Image
+                                    src={i === 0 ? apartmentModelImg : IMAGES.circleOffice}
+                                    alt=""
+                                    fill
+                                    sizes="(max-width: 860px) 100vw, 50vw"
+                                    className="-z-2 object-cover transition-transform duration-1200 ease-soft group-hover/tile:scale-104 motion-reduce:transition-none"
+                                />
+                                <div className="flex flex-col gap-3.5 p-[clamp(24px,3vw,40px)]">
+                                    <span className="self-start rounded-full border border-[rgba(205,176,131,0.45)] px-3.5 py-1.5 text-[13px] font-semibold text-bronze-light">
+                                        {p.tag}
+                                    </span>
+                                    <Heading as="h3" size="tile" bold className="text-white">
+                                        {p.title}
+                                    </Heading>
+                                    <p className="max-w-[52ch] text-on-dark-dim">{p.text}</p>
+                                    <ul className="flex flex-wrap gap-2">
                                         {p.points.map((pt) => (
-                                            <li key={pt}>{pt}</li>
+                                            <li key={pt} className="rounded-lg bg-[rgba(236,232,224,0.08)] px-3 py-1.5 text-[14px] text-on-dark">
+                                                {pt}
+                                            </li>
                                         ))}
                                     </ul>
-                                    <a href={p.path} className="btn btn--primary ptile__cta" target="_blank" rel="noopener">
+                                    <a href={p.path} className={button({ variant: 'gold', className: 'mt-2 self-start' })} target="_blank" rel="noopener">
                                         {p.link}
                                         <ArrowIcon />
                                     </a>
@@ -404,135 +197,130 @@ export default function HomeView({ locale }: { locale: Locale }) {
                             </article>
                         ))}
                     </div>
-                    {/* <p className="vr-note">{c.vrNote}</p> */}
-                </div>
-            </section>
+                </Container>
+            </Section>
 
             {/* ── Live work, sideways ── */}
-            <section className="section section--alt" aria-labelledby="work-heading">
-                <div className="wrap">
-                    <div className="work-head">
-                        <SectionHead title={c.workTitle} lead={""} id="work-heading" />
-                        {/* <SectionHead title={c.workTitle} lead={c.workLead} id="work-heading" /> */}
-                        <Link href={href(locale, '/portfolio')} className="btn btn--ghost-light">
+            <Section tone="stageAlt" aria-labelledby="work-heading">
+                <Container data-reveal-children>
+                    <div className="flex flex-wrap items-end justify-between gap-5">
+                        <SectionHead title={c.workTitle} id="work-heading" bold className="mb-0" />
+                        <Link href={href(locale, '/portfolio')} className={button({ variant: 'glass' })}>
                             {c.workAll}
                             <ArrowIcon />
                         </Link>
                     </div>
-                </div>
+                </Container>
                 <PortfolioStrip locale={locale} />
-            </section>
+            </Section>
 
             {/* ── Sales benefits ── */}
-            <section className="section section--dark" aria-labelledby="benefits-heading">
-                <div className="wrap">
-                    <SectionHead title={c.benefitsTitle} id="benefits-heading" />
-                    <ul className="items items--4">
+            <Section tone="stageAlt" aria-labelledby="benefits-heading">
+                <Container data-reveal-children>
+                    <SectionHead title={c.benefitsTitle} id="benefits-heading" bold />
+                    <ItemGrid cols={4}>
                         {c.benefits.map((b) => (
-                            <li key={b.title} className="item item--accent">
-                                <h3>{b.title}</h3>
-                                <p>{b.text}</p>
-                            </li>
+                            <Item key={b.title} title={b.title} text={b.text} accent titleClassName={ITEM_TITLE} textClassName={ITEM_TEXT} />
                         ))}
-                    </ul>
-                </div>
-            </section>
+                    </ItemGrid>
+                </Container>
+            </Section>
 
             {/* ── Inside every tour: the list beside a real frame of the demo ── */}
-            <section className="section" aria-labelledby="inside-heading">
-                <div className="wrap inside-grid">
+            <Section tone="stage" aria-labelledby="inside-heading">
+                <Container data-reveal-children className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-[clamp(32px,6vw,88px)] max-860:grid-cols-1">
                     <div>
-                        <h2 id="inside-heading" className="h2">
+                        <Heading id="inside-heading" size="h2" bold>
                             {c.insideTitle}
-                        </h2>
-                        <p className="lead">{c.insideLead}</p>
+                        </Heading>
+                        <Lead className="mt-4 mb-7">{c.insideLead}</Lead>
                         <Checklist items={c.inside} />
                     </div>
-                    <figure className="inside-shot">
-                        <Image src={VIDEO.poster} alt={c.insideCaption} width={1280} height={720} sizes="(max-width: 860px) 100vw, 640px" />
-                        <figcaption>{c.insideCaption}</figcaption>
+                    <figure>
+                        <Image
+                            src={DEMO_FRAME}
+                            alt={c.insideCaption}
+                            width={1280}
+                            height={720}
+                            sizes="(max-width: 860px) 100vw, 640px"
+                            className="block h-auto w-full rounded-[18px] border border-[rgba(205,176,131,0.3)] shadow-[0_30px_90px_rgba(176,141,87,0.1),0_30px_80px_rgba(0,0,0,0.6)]"
+                        />
+                        <figcaption className="mt-3.5 text-[14px] text-on-dark-dim">{c.insideCaption}</figcaption>
                     </figure>
-                </div>
-            </section>
+                </Container>
+            </Section>
 
             {/* ── How it works ── */}
-            <section id="process" className="section section--alt" aria-labelledby="process-heading">
-                <div className="wrap">
-                    <SectionHead title={c.processTitle} id="process-heading" />
-                    <h3 className="h3 process-sub">{c.process3dTitle}</h3>
-                    <ul className="items items--4">
+            <Section id="process" tone="stageAlt" aria-labelledby="process-heading">
+                <Container data-reveal-children>
+                    <SectionHead title={c.processTitle} id="process-heading" bold />
+                    <Heading as="h3" size="h3" bold className="mt-10 mb-2">
+                        {c.process3dTitle}
+                    </Heading>
+                    <ItemGrid cols={4} className="relative">
                         {c.process3d.map((s, i) => (
-                            <li key={s.title} className="item">
-                                <span className="item__n">{String(i + 1).padStart(2, '0')}</span>
-                                <h3>{s.title}</h3>
-                                <p>{s.text}</p>
-                            </li>
+                            <Item key={s.title} n={step(i)} title={s.title} text={s.text} {...GOLD_STEP} titleClassName={ITEM_TITLE} textClassName={ITEM_TEXT} />
                         ))}
-                    </ul>
-                    <h3 className="h3 process-sub">{c.process360Title}</h3>
-                    <ul className="items">
+                    </ItemGrid>
+                    <Heading as="h3" size="h3" bold className="mt-10 mb-2">
+                        {c.process360Title}
+                    </Heading>
+                    <ItemGrid className="relative">
                         {c.process360.map((s, i) => (
-                            <li key={s.title} className="item">
-                                <span className="item__n">{String(i + 1).padStart(2, '0')}</span>
-                                <h3>{s.title}</h3>
-                                <p>{s.text}</p>
-                            </li>
+                            <Item key={s.title} n={step(i)} title={s.title} text={s.text} {...GOLD_STEP} />
                         ))}
-                    </ul>
-                </div>
-            </section>
+                    </ItemGrid>
+                </Container>
+            </Section>
 
             {/* ── Brokers (secondary audience) ── */}
-            <section className="section section--tight" aria-labelledby="brokers-heading">
-                <div className="wrap note-band">
-                    <div>
-                        <h2 id="brokers-heading" className="h2">
-                            {c.brokersTitle}
-                        </h2>
-                        <p className="lead">{c.brokersText}</p>
-                    </div>
-                    <div className="note-band__actions">
-                        <a href={whatsappLink(c.whatsappText)} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
+            <Section tone="stage" aria-labelledby="brokers-heading">
+                <NoteBand
+                    reveal
+                    actions={
+                        <a href={whatsappLink(c.whatsappText)} className={button({ variant: 'gold' })} target="_blank" rel="noopener noreferrer">
                             <WhatsAppIcon />
                             {c.brokersCta}
                         </a>
-                    </div>
-                </div>
-            </section>
+                    }
+                >
+                    <Heading id="brokers-heading" size="h2" bold>
+                        {c.brokersTitle}
+                    </Heading>
+                    <Lead>{c.brokersText}</Lead>
+                </NoteBand>
+            </Section>
 
             {/* ── FAQ ── */}
-            <section id="faq" className="section" aria-labelledby="faq-heading">
-                <div className="wrap split">
-                    <div className="split__sticky">
-                        <h2 id="faq-heading" className="h2">
-                            {c.faqTitle}
-                        </h2>
-                    </div>
+            <Section id="faq" tone="stage" aria-labelledby="faq-heading">
+                <Split title={c.faqTitle} id="faq-heading" bold reveal>
                     <Faq items={c.faqs} />
-                </div>
-            </section>
+                </Split>
+            </Section>
 
             {/* ── Final booking ── */}
-            <section className="section section--dark" aria-labelledby="final-heading">
-                <div className="wrap note-band">
-                    <div>
-                        <h2 id="final-heading" className="h2">
-                            {c.finalTitle}
-                        </h2>
-                        <p className="lead">{c.finalText}</p>
-                    </div>
-                    <div className="note-band__actions">
-                        <Link href={demoHref} className="btn btn--primary">
-                            {c.finalPrimary}
-                            <ArrowIcon />
-                        </Link>
-                        <a href={whatsappLink(c.whatsappText)} className="btn btn--ghost-light" target="_blank" rel="noopener noreferrer">
-                            <WhatsAppIcon />
-                            {c.finalWhatsapp}
-                        </a>
-                    </div>
-                </div>
-            </section>
+            <Section tone="stageAlt" aria-labelledby="final-heading">
+                <NoteBand
+                    reveal
+                    actions={
+                        <>
+                            <Link href={demoHref} className={button({ variant: 'gold' })}>
+                                {c.finalPrimary}
+                                <ArrowIcon />
+                            </Link>
+                            <a href={whatsappLink(c.whatsappText)} className={button({ variant: 'glass' })} target="_blank" rel="noopener noreferrer">
+                                <WhatsAppIcon />
+                                {c.finalWhatsapp}
+                            </a>
+                        </>
+                    }
+                >
+                    <Heading id="final-heading" size="h2" bold>
+                        {c.finalTitle}
+                    </Heading>
+                    <Lead>{c.finalText}</Lead>
+                </NoteBand>
+            </Section>
         </div>
     )
 }

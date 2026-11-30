@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import { useId } from 'react'
 
-import { IMAGES, isImageKey } from './images'
+import { cn } from '@/lib/cn'
+import { IMAGES, isImageKey } from '@/lib/images'
 
 /** Line drawing of an interactive masterplan interface (an illustration, captioned as such). */
 export function MasterplanArt({ title }: { title: string }) {
@@ -20,7 +21,7 @@ export function MasterplanArt({ title }: { title: string }) {
         { x: 410, y: 300, w: 180, h: 110, p: 3 },
     ]
     return (
-        <svg viewBox="0 0 660 480" role="img" aria-label={title} style={{ width: '100%', height: '100%', background: '#15171a' }} preserveAspectRatio="xMidYMid slice">
+        <svg viewBox="0 0 660 480" role="img" aria-label={title} className="size-full bg-[#15171a]" preserveAspectRatio="xMidYMid slice">
             <defs>
                 <pattern id={`${id}-grid`} width="20" height="20" patternUnits="userSpaceOnUse">
                     <path d="M20 0H0V20" fill="none" stroke="rgba(236,232,224,.05)" strokeWidth="1" />
@@ -93,13 +94,25 @@ export default function Visual({
     priority?: boolean
 }) {
     return (
-        <figure className={`media ${className}`}>
+        <figure className={cn('relative overflow-hidden bg-char-800', className)}>
             {isImageKey(visual) ? (
-                <Image src={IMAGES[visual]} alt={alt} fill sizes={sizes} placeholder="blur" priority={priority} />
+                <Image
+                    src={IMAGES[visual]}
+                    alt={alt}
+                    fill
+                    sizes={sizes}
+                    placeholder="blur"
+                    priority={priority}
+                    className="object-cover transition-transform duration-1400 ease-soft"
+                />
             ) : (
                 <MasterplanArt title={alt} />
             )}
-            {caption && <figcaption className="media__caption">{caption}</figcaption>}
+            {caption && (
+                <figcaption className="absolute inset-s-3 bottom-3 z-1 max-w-[calc(100%-24px)] bg-[rgba(12,13,14,0.74)] px-2.5 py-1.5 font-latin text-[10.5px]/[1.3] font-semibold tracking-[0.12em] text-on-dark uppercase ar:font-text ar:text-[12px] ar:tracking-normal ar:normal-case">
+                    {caption}
+                </figcaption>
+            )}
         </figure>
     )
 }

@@ -117,7 +117,9 @@ export default async function StatsPage({ params, searchParams }: { params: Prom
             <footer className={styles.foot}>
                 الأرقام بتتحدث تلقائي. بنعد المشاهدات والضغطات بس، ومش بنسجل أي بيانات عن الزوار.
                 <br />
-                <a href="https://wa.me/201113232886" target="_blank" rel="noopener noreferrer">GateVerse — كلمنا على واتساب</a>
+                <a href="https://wa.me/201113232886" target="_blank" rel="noopener noreferrer">
+                    GateVerse — كلمنا على واتساب
+                </a>
             </footer>
         </main>
     )
@@ -193,7 +195,9 @@ function TourDetail({ t }: { t: TourStat }) {
                             {kinds.map((k) => (
                                 <li key={k}>
                                     <span className={styles.dot} style={{ background: LINK_COLOR[k] }}>
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" aria-hidden><path d={LINK_ICON[k]} /></svg>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" aria-hidden>
+                                            <path d={LINK_ICON[k]} />
+                                        </svg>
                                     </span>
                                     {LINK_LABEL[k]}
                                     <b>

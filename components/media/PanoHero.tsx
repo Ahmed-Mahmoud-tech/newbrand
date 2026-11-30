@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { cn } from '@/lib/cn'
+
 type Props = {
     /** Folder of one viewpoint inside a tour, e.g. /tours/apartment-model/sweeps/s_03 */
     sweep: string
@@ -191,9 +193,29 @@ export default function PanoHero({ sweep, startYaw = -1.57, hint }: Props) {
 
     return (
         <>
-            <canvas ref={canvasRef} className={`pano-hero${ready ? ' is-ready' : ''}`} aria-hidden="true" />
-            <p className={`pano-hint${touched ? ' is-hidden' : ''}`} aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <canvas
+                ref={canvasRef}
+                className={cn('absolute inset-0 -z-2 block size-full opacity-0 transition-opacity duration-1400 ease-soft', ready && 'opacity-100')}
+                aria-hidden="true"
+            />
+            <p
+                className={cn(
+                    'pointer-events-none absolute top-[clamp(24px,6vh,56px)] left-1/2 z-1 inline-flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-[rgba(12,13,14,0.55)] px-4.5 py-2.5 text-[14px] whitespace-nowrap text-on-dark backdrop-blur-[10px] transition-opacity duration-600 ease-soft max-860:top-4.5',
+                    touched && 'opacity-0',
+                )}
+                aria-hidden="true"
+            >
+                <svg
+                    className="motion-safe:animate-hint-sway"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
                     <path d="M8 9 4 12l4 3M16 9l4 3-4 3M4 12h16" />
                 </svg>
                 {hint}

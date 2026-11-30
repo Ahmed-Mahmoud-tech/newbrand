@@ -1,15 +1,23 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
-import { trackLead } from '@/app/components/Pixels'
+import { trackLead } from '@/components/analytics/Pixels'
 import type { Dict } from '@/lib/content'
 import { LIMITS, validate, type FieldError, type Inquiry, type InquiryField } from '@/lib/inquiry'
 import { EMAIL, whatsappLink } from '@/lib/site'
 
-import { ArrowIcon, CheckIcon, MailIcon, WhatsAppIcon } from './Icons'
+import { button } from '@/components/ui/button'
+import { ArrowIcon, CheckIcon, MailIcon, WhatsAppIcon } from '@/components/ui/Icons'
+import { ButtonRow } from '@/components/ui/primitives'
+import { cn } from '@/lib/cn'
 
 type FormText = Dict['form']
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'ok'; ref: string } | { kind: 'error'; message: string }
+
+const CARD = 'border border-line bg-surface p-[clamp(22px,4vw,48px)]'
+/** Inputs, selects and the textarea share one look. */
+const CONTROL =
+    'min-h-13 w-full rounded-xs border border-[rgba(23,24,26,0.22)] bg-white px-3.5 py-3 text-[16px]/[1.4] transition-colors duration-200 hover:border-[rgba(23,24,26,0.45)] focus:border-bronze-deep focus:shadow-[0_0_0_3px_rgba(176,141,87,0.25)] focus:outline-none aria-invalid:border-danger'
 
 const EMPTY: Inquiry = { name: '', company: '', email: '', phone: '', projectType: '', location: '', status: '', service: '', details: '' }
 
@@ -100,21 +108,21 @@ export default function InquiryForm({ t, locale }: { t: FormText; locale: 'en' |
     if (status.kind === 'ok') {
         const text = summary(t, v, status.ref)
         return (
-            <div className="form-card success" ref={resultRef} tabIndex={-1} role="status">
-                <span className="success__mark" aria-hidden="true">
+            <div className={CARD} ref={resultRef} tabIndex={-1} role="status">
+                <span className="mb-5.5 inline-flex size-11 items-center justify-center bg-char-900 text-bronze-light" aria-hidden="true">
                     <CheckIcon />
                 </span>
-                <h2>{t.successTitle}</h2>
-                <p>{t.successText.replace('{ref}', status.ref)}</p>
-                <p style={{ marginTop: 12 }}>{t.successWhatsapp}</p>
-                <div className="btn-row">
-                    <a href={whatsappLink(text)} className="btn btn--dark" target="_blank" rel="noopener noreferrer">
+                <h2 className="mb-3.5 font-display text-[clamp(28px,3vw,38px)]/[1.15] font-normal ar:leading-[1.4] ar:font-medium">{t.successTitle}</h2>
+                <p className="text-muted">{t.successText.replace('{ref}', status.ref)}</p>
+                <p className="mt-3 text-muted">{t.successWhatsapp}</p>
+                <ButtonRow className="mt-6.5">
+                    <a href={whatsappLink(text)} className={button({ variant: 'dark' })} target="_blank" rel="noopener noreferrer">
                         <WhatsAppIcon />
                         {t.sendWhatsapp}
                     </a>
                     <button
                         type="button"
-                        className="btn btn--ghost"
+                        className={button({ variant: 'ghost' })}
                         onClick={() => {
                             setV(EMPTY)
                             setStatus({ kind: 'idle' })
@@ -122,25 +130,25 @@ export default function InquiryForm({ t, locale }: { t: FormText; locale: 'en' |
                     >
                         {t.another}
                     </button>
-                </div>
+                </ButtonRow>
             </div>
         )
     }
 
     const field = (k: InquiryField, label: string, input: React.ReactNode, opts: { full?: boolean; hint?: string; optional?: boolean } = {}) => (
-        <div className={`field${opts.full ? ' field--full' : ''}`}>
-            <label htmlFor={`f-${k}`}>
+        <div className={opts.full ? 'col-span-full' : undefined}>
+            <label htmlFor={`f-${k}`} className="mb-2 flex justify-between gap-2 text-[13.5px] font-semibold">
                 {label}
-                <small>{opts.optional ? t.optional : t.required}</small>
+                <small className="[font-size:smaller] font-normal text-stone">{opts.optional ? t.optional : t.required}</small>
             </label>
             {input}
             {opts.hint && !errors[k] && (
-                <p className="field__hint" id={`f-${k}-hint`}>
+                <p className="mt-1.5 text-[12.5px] text-stone" id={`f-${k}-hint`}>
                     {opts.hint}
                 </p>
             )}
             {errors[k] && (
-                <p className="field__error" id={`f-${k}-err`}>
+                <p className="mt-1.5 text-[13px] text-danger" id={`f-${k}-err`}>
                     {t.errors[errors[k]!]}
                 </p>
             )}
@@ -159,7 +167,7 @@ export default function InquiryForm({ t, locale }: { t: FormText; locale: 'en' |
         const { maxLength: _max, ...rest } = attrs(k)
         void _max
         return (
-            <select {...rest} required>
+            <select {...rest} required className={cn(CONTROL, 'select-chevron pe-10')}>
                 <option value="">{t.select}</option>
                 {list.map(([value, label]) => (
                     <option key={value} value={value}>
@@ -174,51 +182,59 @@ export default function InquiryForm({ t, locale }: { t: FormText; locale: 'en' |
     const fallbackText = summary(t, v)
 
     return (
-        <form ref={formRef} className="form-card" onSubmit={submit} noValidate aria-labelledby="form-title">
-            <h2 id="form-title">{t.title}</h2>
-            <p className="form-note">{t.privacy}</p>
-            <div className="form-grid">
-                {field('name', t.name, <input {...attrs('name')} type="text" autoComplete="name" required />)}
-                {field('company', t.company, <input {...attrs('company')} type="text" autoComplete="organization" required />)}
-                {field('email', t.email, <input {...attrs('email')} type="email" autoComplete="email" inputMode="email" dir="ltr" required />)}
-                {field('phone', t.phone, <input {...attrs('phone', true)} type="tel" autoComplete="tel" inputMode="tel" dir="ltr" required />, { hint: t.phoneHint })}
+        <form ref={formRef} className={CARD} onSubmit={submit} noValidate aria-labelledby="form-title">
+            <h2 id="form-title" className="mb-1.5 text-[22px] font-semibold">
+                {t.title}
+            </h2>
+            <p className="mb-7 text-[13.5px] text-muted">{t.privacy}</p>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-5.5 max-640:grid-cols-1">
+                {field('name', t.name, <input className={CONTROL} {...attrs('name')} type="text" autoComplete="name" required />)}
+                {field('company', t.company, <input className={CONTROL} {...attrs('company')} type="text" autoComplete="organization" required />)}
+                {field('email', t.email, <input className={CONTROL} {...attrs('email')} type="email" autoComplete="email" inputMode="email" dir="ltr" required />)}
+                {field('phone', t.phone, <input className={CONTROL} {...attrs('phone', true)} type="tel" autoComplete="tel" inputMode="tel" dir="ltr" required />, {
+                    hint: t.phoneHint,
+                })}
                 {field('projectType', t.projectType, select('projectType', t.projectTypes))}
-                {field('location', t.location, <input {...attrs('location', true)} type="text" required />, { hint: t.locationHint })}
+                {field('location', t.location, <input className={CONTROL} {...attrs('location', true)} type="text" required />, { hint: t.locationHint })}
                 {field('status', t.status, select('status', t.statuses))}
                 {field('service', t.service, select('service', t.services))}
-                {field('details', t.details, <textarea {...attrs('details', true)} rows={5} />, { full: true, hint: t.detailsHint, optional: true })}
+                {field('details', t.details, <textarea className={cn(CONTROL, 'min-h-33 resize-y')} {...attrs('details', true)} rows={5} />, {
+                    full: true,
+                    hint: t.detailsHint,
+                    optional: true,
+                })}
             </div>
 
             {/* Honeypot: hidden from people and assistive tech; bots tend to fill every field. */}
-            <div className="hp" aria-hidden="true">
+            <div className="absolute -inset-s-2500 size-px overflow-hidden" aria-hidden="true">
                 <label htmlFor="f-hp">Leave this empty</label>
                 <input ref={hp} id="f-hp" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="form-actions">
-                <button type="submit" className="btn btn--dark" disabled={sending}>
+            <div className="mt-7.5 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <button type="submit" className={button({ variant: 'dark' })} disabled={sending}>
                     {sending ? t.sending : t.submit}
                     {!sending && <ArrowIcon />}
                 </button>
             </div>
 
             {status.kind === 'error' && (
-                <div className="alert" role="alert" ref={resultRef} tabIndex={-1}>
+                <div className="mt-6 border-s-3 border-danger bg-[#f6e9e4] px-5 py-4.5 text-[15px]" role="alert" ref={resultRef} tabIndex={-1}>
                     <p>{status.message}</p>
                     {status.message !== t.errors.fix && (
-                        <div className="btn-row">
-                            <a href={whatsappLink(fallbackText)} className="btn btn--dark btn--sm" target="_blank" rel="noopener noreferrer">
+                        <ButtonRow className="mt-3.5">
+                            <a href={whatsappLink(fallbackText)} className={button({ variant: 'dark', size: 'sm' })} target="_blank" rel="noopener noreferrer">
                                 <WhatsAppIcon />
                                 {t.sendWhatsapp}
                             </a>
                             <a
                                 href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.title)}&body=${encodeURIComponent(fallbackText)}`}
-                                className="btn btn--ghost btn--sm"
+                                className={button({ variant: 'ghost', size: 'sm' })}
                             >
                                 <MailIcon />
                                 {t.sendEmail}
                             </a>
-                        </div>
+                        </ButtonRow>
                     )}
                 </div>
             )}

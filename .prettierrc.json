@@ -1,0 +1,11 @@
+{
+    "printWidth": 180,
+    "tabWidth": 4,
+    "singleQuote": true,
+    "semi": false,
+    "endOfLine": "lf",
+    "plugins": ["prettier-plugin-tailwindcss"],
+    "tailwindStylesheet": "./styles/site.css",
+    "tailwindFunctions": ["cn"],
+    "tailwindAttributes": ["className", "markClassName", "nClassName", "titleClassName", "textClassName"]
+}

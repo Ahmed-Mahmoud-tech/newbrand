@@ -67,11 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!name) return { title: 'جولة افتراضية', robots: { index: false } }
     const kind = PORTFOLIO.find((t) => t.slug === slug)?.kind
     const demo = DEMOS[slug]
-    const title = demo
-        ? `${demo.name}: جولة 3D تفاعلية من موديل`
-        : kind
-            ? `${name} (${kind}): جولة 360° على الطبيعة`
-            : `${name}: جولة افتراضية`
+    const title = demo ? `${demo.name}: جولة 3D تفاعلية من موديل` : kind ? `${name} (${kind}): جولة 360° على الطبيعة` : `${name}: جولة افتراضية`
     const description = demo
         ? `جولة 3D تفاعلية لـ${demo.name} لسه متبنتش، اتعملت من موديل 3D («${demo.model}» لـ ${demo.author}، CC BY 4.0). اتحرك جوه الوحدة، شوف الـ Dollhouse وقيس المساحات من الموبايل أو نظارة VR. نموذج توضيحي من Gateverse.`
         : `جولة افتراضية تفاعلية لـ ${name}${kind ? `، ${kind} في الإسكندرية` : ''}. اتحرك في كل زاوية وقيس المساحات من الموبايل أو نظارة VR. من Gateverse.`

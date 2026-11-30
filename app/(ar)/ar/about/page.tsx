@@ -1,4 +1,4 @@
-import { AboutView } from '@/app/_site/PageViews'
+import { AboutView } from '@/components/views/AboutView'
 import { dict } from '@/lib/content'
 import { pageMeta } from '@/lib/i18n'
 

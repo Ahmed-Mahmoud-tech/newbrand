@@ -1,4 +1,4 @@
-import ContactView from '@/app/_site/ContactView'
+import ContactView from '@/components/views/ContactView'
 import { dict } from '@/lib/content'
 import { pageMeta } from '@/lib/i18n'
 
