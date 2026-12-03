@@ -1,0 +1,1722 @@
+{
+  "version": 3,
+  "tour": {
+    "id": "modern-apartment",
+    "name": "Modern Apartment",
+    "startSweep": "s_41",
+    "startRotation": [
+      0,
+      1.9994623193625687,
+      0
+    ],
+    "watermark": false
+  },
+  "assetBase": "./",
+  "sweeps": [
+    {
+      "id": "s_00",
+      "position": [
+        12.3,
+        1.5699,
+        1.9
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_00/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_00/depth_{f}.raw.gz"
+      },
+      "floorY": 0.145,
+      "label": "1"
+    },
+    {
+      "id": "s_01",
+      "position": [
+        11.1,
+        1.55,
+        1.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_01/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_01/depth_{f}.raw.gz"
+      },
+      "floorY": 0.144,
+      "label": "2"
+    },
+    {
+      "id": "s_02",
+      "position": [
+        10.6,
+        1.55,
+        2.7
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_02/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_02/depth_{f}.raw.gz"
+      },
+      "floorY": 0.144,
+      "label": "3"
+    },
+    {
+      "id": "s_04",
+      "position": [
+        11,
+        1.55,
+        0.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_04/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_04/depth_{f}.raw.gz"
+      },
+      "floorY": 0.146,
+      "label": "5"
+    },
+    {
+      "id": "s_06",
+      "position": [
+        11.7,
+        1.55,
+        -0.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_06/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_06/depth_{f}.raw.gz"
+      },
+      "floorY": 0.144,
+      "label": "7"
+    },
+    {
+      "id": "s_08",
+      "position": [
+        8.8,
+        1.5455,
+        3.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_08/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_08/depth_{f}.raw.gz"
+      },
+      "floorY": 0.144,
+      "label": "9"
+    },
+    {
+      "id": "s_10",
+      "position": [
+        5.5,
+        1.55,
+        3.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_10/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_10/depth_{f}.raw.gz"
+      },
+      "floorY": 0.19,
+      "label": "11"
+    },
+    {
+      "id": "s_12",
+      "position": [
+        3.6,
+        1.55,
+        3.6
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_12/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_12/depth_{f}.raw.gz"
+      },
+      "floorY": 0.19,
+      "label": "13"
+    },
+    {
+      "id": "s_14",
+      "position": [
+        1.1,
+        1.62,
+        3.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_14/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_14/depth_{f}.raw.gz"
+      },
+      "floorY": 0.192,
+      "label": "15"
+    },
+    {
+      "id": "s_17",
+      "position": [
+        -1.5,
+        1.62,
+        2.4
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_17/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_17/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "18"
+    },
+    {
+      "id": "s_21",
+      "position": [
+        -3.3,
+        1.62,
+        0.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_21/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_21/depth_{f}.raw.gz"
+      },
+      "floorY": 0.228,
+      "label": "22"
+    },
+    {
+      "id": "s_23",
+      "position": [
+        -4.9,
+        1.62,
+        1.2
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_23/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_23/depth_{f}.raw.gz"
+      },
+      "floorY": 0.229,
+      "label": "24"
+    },
+    {
+      "id": "s_26",
+      "position": [
+        -3.7,
+        1.62,
+        2.7
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_26/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_26/depth_{f}.raw.gz"
+      },
+      "floorY": 0.239,
+      "label": "27"
+    },
+    {
+      "id": "s_28",
+      "position": [
+        -0.8,
+        1.62,
+        3.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_28/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_28/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "29"
+    },
+    {
+      "id": "s_30",
+      "position": [
+        1.5,
+        1.62,
+        1.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_30/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_30/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "31"
+    },
+    {
+      "id": "s_33",
+      "position": [
+        3.3,
+        1.62,
+        0.2
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_33/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_33/depth_{f}.raw.gz"
+      },
+      "floorY": 0.228,
+      "label": "34"
+    },
+    {
+      "id": "s_37",
+      "position": [
+        5.1,
+        1.62,
+        1.7
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_37/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_37/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "38"
+    },
+    {
+      "id": "s_39",
+      "position": [
+        5.3,
+        1.62,
+        -0.4
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_39/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_39/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "40"
+    },
+    {
+      "id": "s_40",
+      "position": [
+        1,
+        1.62,
+        0.4
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_40/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_40/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "41"
+    },
+    {
+      "id": "s_41",
+      "position": [
+        -0.4,
+        1.62,
+        0.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_41/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_41/depth_{f}.raw.gz"
+      },
+      "floorY": 0.228,
+      "label": "42"
+    },
+    {
+      "id": "s_42",
+      "position": [
+        -5.8,
+        1.62,
+        -0.2
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_42/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_42/depth_{f}.raw.gz"
+      },
+      "floorY": 0.227,
+      "label": "43"
+    },
+    {
+      "id": "s_43",
+      "position": [
+        8.4,
+        1.55,
+        0.6
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_43/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_43/depth_{f}.raw.gz"
+      },
+      "floorY": 0.144,
+      "label": "44"
+    },
+    {
+      "id": "s_44",
+      "position": [
+        7.5,
+        1.55,
+        1.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_44/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_44/depth_{f}.raw.gz"
+      },
+      "floorY": 0.144,
+      "label": "45"
+    },
+    {
+      "id": "s_45",
+      "position": [
+        7.3,
+        1.55,
+        -0.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_45/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_45/depth_{f}.raw.gz"
+      },
+      "floorY": 0.109,
+      "label": "46"
+    },
+    {
+      "id": "s_46",
+      "position": [
+        8.4,
+        1.55,
+        -0.7
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.391718327999115,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_46/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_46/depth_{f}.raw.gz"
+      },
+      "floorY": 0.109,
+      "label": "47"
+    }
+  ],
+  "graph": {
+    "edges": [
+      [
+        "s_00",
+        "s_08"
+      ],
+      [
+        "s_00",
+        "s_06"
+      ],
+      [
+        "s_00",
+        "s_04"
+      ],
+      [
+        "s_00",
+        "s_02"
+      ],
+      [
+        "s_00",
+        "s_01"
+      ],
+      [
+        "s_01",
+        "s_08"
+      ],
+      [
+        "s_01",
+        "s_06"
+      ],
+      [
+        "s_01",
+        "s_04"
+      ],
+      [
+        "s_01",
+        "s_02"
+      ],
+      [
+        "s_02",
+        "s_12"
+      ],
+      [
+        "s_02",
+        "s_39"
+      ],
+      [
+        "s_02",
+        "s_41"
+      ],
+      [
+        "s_02",
+        "s_40"
+      ],
+      [
+        "s_02",
+        "s_37"
+      ],
+      [
+        "s_02",
+        "s_33"
+      ],
+      [
+        "s_02",
+        "s_30"
+      ],
+      [
+        "s_02",
+        "s_42"
+      ],
+      [
+        "s_02",
+        "s_28"
+      ],
+      [
+        "s_02",
+        "s_26"
+      ],
+      [
+        "s_02",
+        "s_23"
+      ],
+      [
+        "s_02",
+        "s_21"
+      ],
+      [
+        "s_02",
+        "s_17"
+      ],
+      [
+        "s_02",
+        "s_14"
+      ],
+      [
+        "s_02",
+        "s_10"
+      ],
+      [
+        "s_02",
+        "s_44"
+      ],
+      [
+        "s_02",
+        "s_08"
+      ],
+      [
+        "s_02",
+        "s_06"
+      ],
+      [
+        "s_02",
+        "s_04"
+      ],
+      [
+        "s_04",
+        "s_06"
+      ],
+      [
+        "s_08",
+        "s_30"
+      ],
+      [
+        "s_08",
+        "s_14"
+      ],
+      [
+        "s_08",
+        "s_42"
+      ],
+      [
+        "s_08",
+        "s_41"
+      ],
+      [
+        "s_08",
+        "s_40"
+      ],
+      [
+        "s_08",
+        "s_33"
+      ],
+      [
+        "s_08",
+        "s_39"
+      ],
+      [
+        "s_08",
+        "s_37"
+      ],
+      [
+        "s_08",
+        "s_28"
+      ],
+      [
+        "s_08",
+        "s_26"
+      ],
+      [
+        "s_08",
+        "s_23"
+      ],
+      [
+        "s_08",
+        "s_21"
+      ],
+      [
+        "s_08",
+        "s_17"
+      ],
+      [
+        "s_08",
+        "s_12"
+      ],
+      [
+        "s_08",
+        "s_10"
+      ],
+      [
+        "s_08",
+        "s_44"
+      ],
+      [
+        "s_10",
+        "s_40"
+      ],
+      [
+        "s_10",
+        "s_39"
+      ],
+      [
+        "s_10",
+        "s_41"
+      ],
+      [
+        "s_10",
+        "s_37"
+      ],
+      [
+        "s_10",
+        "s_33"
+      ],
+      [
+        "s_10",
+        "s_30"
+      ],
+      [
+        "s_10",
+        "s_42"
+      ],
+      [
+        "s_10",
+        "s_28"
+      ],
+      [
+        "s_10",
+        "s_26"
+      ],
+      [
+        "s_10",
+        "s_23"
+      ],
+      [
+        "s_10",
+        "s_21"
+      ],
+      [
+        "s_10",
+        "s_17"
+      ],
+      [
+        "s_10",
+        "s_14"
+      ],
+      [
+        "s_10",
+        "s_12"
+      ],
+      [
+        "s_10",
+        "s_44"
+      ],
+      [
+        "s_12",
+        "s_39"
+      ],
+      [
+        "s_12",
+        "s_41"
+      ],
+      [
+        "s_12",
+        "s_40"
+      ],
+      [
+        "s_12",
+        "s_37"
+      ],
+      [
+        "s_12",
+        "s_33"
+      ],
+      [
+        "s_12",
+        "s_30"
+      ],
+      [
+        "s_12",
+        "s_42"
+      ],
+      [
+        "s_12",
+        "s_28"
+      ],
+      [
+        "s_12",
+        "s_26"
+      ],
+      [
+        "s_12",
+        "s_23"
+      ],
+      [
+        "s_12",
+        "s_21"
+      ],
+      [
+        "s_12",
+        "s_17"
+      ],
+      [
+        "s_12",
+        "s_14"
+      ],
+      [
+        "s_12",
+        "s_44"
+      ],
+      [
+        "s_14",
+        "s_42"
+      ],
+      [
+        "s_14",
+        "s_41"
+      ],
+      [
+        "s_14",
+        "s_40"
+      ],
+      [
+        "s_14",
+        "s_39"
+      ],
+      [
+        "s_14",
+        "s_37"
+      ],
+      [
+        "s_14",
+        "s_33"
+      ],
+      [
+        "s_14",
+        "s_30"
+      ],
+      [
+        "s_14",
+        "s_28"
+      ],
+      [
+        "s_14",
+        "s_26"
+      ],
+      [
+        "s_14",
+        "s_23"
+      ],
+      [
+        "s_14",
+        "s_21"
+      ],
+      [
+        "s_14",
+        "s_17"
+      ],
+      [
+        "s_14",
+        "s_44"
+      ],
+      [
+        "s_17",
+        "s_42"
+      ],
+      [
+        "s_17",
+        "s_41"
+      ],
+      [
+        "s_17",
+        "s_40"
+      ],
+      [
+        "s_17",
+        "s_39"
+      ],
+      [
+        "s_17",
+        "s_37"
+      ],
+      [
+        "s_17",
+        "s_33"
+      ],
+      [
+        "s_17",
+        "s_30"
+      ],
+      [
+        "s_17",
+        "s_28"
+      ],
+      [
+        "s_17",
+        "s_26"
+      ],
+      [
+        "s_17",
+        "s_23"
+      ],
+      [
+        "s_17",
+        "s_21"
+      ],
+      [
+        "s_17",
+        "s_44"
+      ],
+      [
+        "s_21",
+        "s_42"
+      ],
+      [
+        "s_21",
+        "s_41"
+      ],
+      [
+        "s_21",
+        "s_40"
+      ],
+      [
+        "s_21",
+        "s_39"
+      ],
+      [
+        "s_21",
+        "s_37"
+      ],
+      [
+        "s_21",
+        "s_33"
+      ],
+      [
+        "s_21",
+        "s_30"
+      ],
+      [
+        "s_21",
+        "s_28"
+      ],
+      [
+        "s_21",
+        "s_26"
+      ],
+      [
+        "s_21",
+        "s_23"
+      ],
+      [
+        "s_21",
+        "s_44"
+      ],
+      [
+        "s_23",
+        "s_42"
+      ],
+      [
+        "s_23",
+        "s_41"
+      ],
+      [
+        "s_23",
+        "s_40"
+      ],
+      [
+        "s_23",
+        "s_39"
+      ],
+      [
+        "s_23",
+        "s_37"
+      ],
+      [
+        "s_23",
+        "s_33"
+      ],
+      [
+        "s_23",
+        "s_30"
+      ],
+      [
+        "s_23",
+        "s_28"
+      ],
+      [
+        "s_23",
+        "s_26"
+      ],
+      [
+        "s_23",
+        "s_44"
+      ],
+      [
+        "s_26",
+        "s_42"
+      ],
+      [
+        "s_26",
+        "s_41"
+      ],
+      [
+        "s_26",
+        "s_40"
+      ],
+      [
+        "s_26",
+        "s_39"
+      ],
+      [
+        "s_26",
+        "s_37"
+      ],
+      [
+        "s_26",
+        "s_33"
+      ],
+      [
+        "s_26",
+        "s_30"
+      ],
+      [
+        "s_26",
+        "s_28"
+      ],
+      [
+        "s_26",
+        "s_44"
+      ],
+      [
+        "s_28",
+        "s_42"
+      ],
+      [
+        "s_28",
+        "s_41"
+      ],
+      [
+        "s_28",
+        "s_40"
+      ],
+      [
+        "s_28",
+        "s_39"
+      ],
+      [
+        "s_28",
+        "s_37"
+      ],
+      [
+        "s_28",
+        "s_33"
+      ],
+      [
+        "s_28",
+        "s_30"
+      ],
+      [
+        "s_28",
+        "s_44"
+      ],
+      [
+        "s_30",
+        "s_42"
+      ],
+      [
+        "s_30",
+        "s_41"
+      ],
+      [
+        "s_30",
+        "s_40"
+      ],
+      [
+        "s_30",
+        "s_39"
+      ],
+      [
+        "s_30",
+        "s_37"
+      ],
+      [
+        "s_30",
+        "s_33"
+      ],
+      [
+        "s_30",
+        "s_44"
+      ],
+      [
+        "s_33",
+        "s_41"
+      ],
+      [
+        "s_33",
+        "s_40"
+      ],
+      [
+        "s_33",
+        "s_39"
+      ],
+      [
+        "s_33",
+        "s_37"
+      ],
+      [
+        "s_33",
+        "s_42"
+      ],
+      [
+        "s_33",
+        "s_44"
+      ],
+      [
+        "s_37",
+        "s_41"
+      ],
+      [
+        "s_37",
+        "s_40"
+      ],
+      [
+        "s_37",
+        "s_39"
+      ],
+      [
+        "s_37",
+        "s_42"
+      ],
+      [
+        "s_37",
+        "s_44"
+      ],
+      [
+        "s_39",
+        "s_41"
+      ],
+      [
+        "s_39",
+        "s_40"
+      ],
+      [
+        "s_39",
+        "s_42"
+      ],
+      [
+        "s_39",
+        "s_44"
+      ],
+      [
+        "s_40",
+        "s_42"
+      ],
+      [
+        "s_40",
+        "s_41"
+      ],
+      [
+        "s_40",
+        "s_44"
+      ],
+      [
+        "s_41",
+        "s_42"
+      ],
+      [
+        "s_41",
+        "s_44"
+      ],
+      [
+        "s_42",
+        "s_44"
+      ],
+      [
+        "s_43",
+        "s_46"
+      ],
+      [
+        "s_43",
+        "s_45"
+      ],
+      [
+        "s_43",
+        "s_44"
+      ],
+      [
+        "s_44",
+        "s_46"
+      ],
+      [
+        "s_44",
+        "s_45"
+      ],
+      [
+        "s_45",
+        "s_46"
+      ]
+    ]
+  },
+  "rooms": [],
+  "tags": [],
+  "reel": [],
+  "mesh": {
+    "tier": "A",
+    "surface": "poisson",
+    "lods": [
+      {
+        "lod": 3,
+        "chunks": [
+          "mesh/model.glb.gz"
+        ],
+        "tris": 372616,
+        "bytes": 25474882,
+        "textured": true
+      },
+      {
+        "lod": 0,
+        "chunks": [
+          "mesh/model-preview.glb.gz"
+        ],
+        "tris": 55887,
+        "textured": true,
+        "preview": true,
+        "bytes": 1872442
+      }
+    ],
+    "bounds": {
+      "min": [
+        -6.535754203796387,
+        0.013410568237304688,
+        -1.4551668167114258
+      ],
+      "max": [
+        14.116361618041992,
+        2.774430274963379,
+        4.359496116638184
+      ]
+    }
+  },
+  "floorPlan": {
+    "floors": [
+      {
+        "floor": 0,
+        "y": 0.228,
+        "rings": [
+          [
+            [
+              -6.31,
+              4.178
+            ],
+            [
+              -6.276,
+              -0.702
+            ],
+            [
+              3.684,
+              -0.637
+            ],
+            [
+              3.688,
+              -1.294
+            ],
+            [
+              5.985,
+              -1.278
+            ],
+            [
+              5.96,
+              2.342
+            ],
+            [
+              5.543,
+              2.339
+            ],
+            [
+              5.541,
+              2.719
+            ],
+            [
+              5.62,
+              2.819
+            ],
+            [
+              9.46,
+              2.845
+            ],
+            [
+              9.821,
+              2.708
+            ],
+            [
+              9.83,
+              1.308
+            ],
+            [
+              9.751,
+              1.227
+            ],
+            [
+              9.351,
+              1.225
+            ],
+            [
+              9.232,
+              1.064
+            ],
+            [
+              9.236,
+              0.504
+            ],
+            [
+              9.797,
+              0.348
+            ],
+            [
+              9.808,
+              -1.272
+            ],
+            [
+              14.028,
+              -1.244
+            ],
+            [
+              14.003,
+              2.336
+            ],
+            [
+              11.384,
+              2.318
+            ],
+            [
+              11.303,
+              2.398
+            ],
+            [
+              11.301,
+              2.718
+            ],
+            [
+              11.38,
+              2.798
+            ],
+            [
+              12.62,
+              2.807
+            ],
+            [
+              12.661,
+              2.727
+            ],
+            [
+              13.461,
+              2.733
+            ],
+            [
+              13.5,
+              2.833
+            ],
+            [
+              14.1,
+              2.837
+            ],
+            [
+              14.09,
+              4.317
+            ]
+          ],
+          [
+            [
+              1.42,
+              2.731
+            ],
+            [
+              1.5,
+              2.811
+            ],
+            [
+              3.7,
+              2.826
+            ],
+            [
+              3.861,
+              2.707
+            ],
+            [
+              3.863,
+              2.387
+            ],
+            [
+              3.783,
+              2.327
+            ],
+            [
+              1.503,
+              2.311
+            ],
+            [
+              1.423,
+              2.411
+            ]
+          ],
+          [
+            [
+              6.547,
+              1.726
+            ],
+            [
+              6.554,
+              0.806
+            ],
+            [
+              6.715,
+              0.607
+            ],
+            [
+              6.636,
+              0.446
+            ],
+            [
+              6.648,
+              -1.314
+            ],
+            [
+              9.068,
+              -1.297
+            ],
+            [
+              9.048,
+              1.723
+            ],
+            [
+              7.548,
+              1.712
+            ],
+            [
+              7.468,
+              1.612
+            ],
+            [
+              7.067,
+              1.729
+            ]
+          ]
+        ],
+        "edited": true
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "img_mx6ihf44",
+      "anchor": [
+        9.229984915602797,
+        1.8416999321171437,
+        0.8124279609088246
+      ],
+      "normal": [
+        0.9854651529721803,
+        0,
+        0.1698776979992302
+      ],
+      "imageUrl": "custom/c9d9900e6c431965.webp",
+      "widthM": 0.4,
+      "name": "Link 1",
+      "title": "",
+      "html": "",
+      "targetSweep": "s_43"
+    },
+    {
+      "id": "img_mx6iofvf",
+      "anchor": [
+        9.124523512430565,
+        1.6546963470195966,
+        0.7854885243651661
+      ],
+      "normal": [
+        -0.9998236400511465,
+        0,
+        0.018780010513181115
+      ],
+      "imageUrl": "custom/c9d9900e6c431965.webp",
+      "widthM": 0.4,
+      "name": "Link 2",
+      "title": "",
+      "html": "",
+      "targetSweep": "s_04"
+    },
+    {
+      "id": "img_mx6j3fft",
+      "anchor": [
+        -2.642142729341265,
+        1.867146394464493,
+        4.333474566857399
+      ],
+      "normal": [
+        0.00013293303543176097,
+        0,
+        -0.999999991164404
+      ],
+      "imageUrl": "custom/db8649a392c4300e.webp",
+      "widthM": 0.6,
+      "name": "Popup 3",
+      "title": "You can add any type of content",
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Content Placeholder</title>\n  <style>\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n\n    html, body {\n      width: 100%;\n      height: 100%;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Inter, sans-serif;\n      background-color: #121316;\n      color: #e4e4e7;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      padding: 16px;\n      overflow: hidden;\n    }\n\n    .placeholder-box {\n      width: 100%;\n      height: 100%;\n      border: 2px dashed rgba(201, 161, 91, 0.45);\n      border-radius: 12px;\n      background: radial-gradient(circle at center, rgba(201, 161, 91, 0.06) 0%, rgba(18, 19, 22, 0.9) 100%);\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      text-align: center;\n      padding: 24px;\n      transition: all 0.25s ease;\n    }\n\n    .placeholder-box:hover {\n      border-color: #c9a15b;\n      background: radial-gradient(circle at center, rgba(201, 161, 91, 0.12) 0%, rgba(18, 19, 22, 0.95) 100%);\n    }\n\n    .icon-wrapper {\n      width: 56px;\n      height: 56px;\n      border-radius: 50%;\n      background-color: rgba(201, 161, 91, 0.12);\n      border: 1px solid rgba(201, 161, 91, 0.35);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      margin-bottom: 16px;\n      color: #c9a15b;\n    }\n\n    h2 {\n      font-size: 1.15rem;\n      font-weight: 600;\n      letter-spacing: 0.3px;\n      margin-bottom: 8px;\n      color: #fafafa;\n    }\n\n    p {\n      font-size: 0.875rem;\n      color: #a1a1aa;\n      max-width: 340px;\n      line-height: 1.5;\n      margin-bottom: 18px;\n    }\n\n    .badges {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 8px;\n      justify-content: center;\n    }\n\n    .badge {\n      font-size: 0.72rem;\n      font-weight: 500;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background-color: rgba(255, 255, 255, 0.05);\n      border: 1px solid rgba(255, 255, 255, 0.1);\n      color: #d4d4d8;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"placeholder-box\">\n    <div class=\"icon-wrapper\">\n      <svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"></rect>\n        <line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"16\"></line>\n        <line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"></line>\n      </svg>\n    </div>\n    <h2>Dynamic Content Area</h2>\n    <p>This space is ready to display any embedded media, interactive widget, web page, or custom content.</p>\n    <div class=\"badges\">\n      <span class=\"badge\">Webpages</span>\n      <span class=\"badge\">Video &amp; Media</span>\n      <span class=\"badge\">Forms</span>\n      <span class=\"badge\">3D / Maps</span>\n    </div>\n  </div>\n</body>\n</html>"
+    }
+  ],
+  "customization": {
+    "nadirLink": "https://gateverse.net/",
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/",
+    "music": {
+      "url": "custom/b53d515e36311e87.mp3",
+      "volume": 1,
+      "loop": false
+    }
+  }
+}

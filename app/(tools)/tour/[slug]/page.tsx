@@ -3,6 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { preloadModule } from 'react-dom'
 
 import { PORTFOLIO } from '@/lib/packages'
 
@@ -53,7 +54,11 @@ export function generateStaticParams(): { slug: string }[] {
 
 type Props = { params: Promise<{ slug: string }> }
 
-/** 3D demonstrations made from CC BY 4.0 Sketchfab models: Arabic name and the model credit. */
+/**
+ * 3D demonstrations made from CC BY 4.0 Sketchfab models: Arabic name and the model credit. An
+ * empty name uses the tour's own (tour.json, renamed in the TourForge editor): it used to leave
+ * apartment-model titled ": جولة 3D تفاعلية من موديل".
+ */
 const DEMOS: Record<string, { name: string; model: string; author: string }> = {
     'apartment-model': { name: '', model: 'Appartement', author: 'SrMonteiro' },
     duplex: { name: 'دوبلكس بريسبشن دبل هايت', model: 'Duplex', author: 'SrMonteiro' },
@@ -67,9 +72,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!name) return { title: 'جولة افتراضية', robots: { index: false } }
     const kind = PORTFOLIO.find((t) => t.slug === slug)?.kind
     const demo = DEMOS[slug]
-    const title = demo ? `${demo.name}: جولة 3D تفاعلية من موديل` : kind ? `${name} (${kind}): جولة 360° على الطبيعة` : `${name}: جولة افتراضية`
+    const demoName = demo?.name || name
+    const title = demo ? `${demoName}: جولة 3D تفاعلية من موديل` : kind ? `${name} (${kind}): جولة 360° على الطبيعة` : `${name}: جولة افتراضية`
     const description = demo
-        ? `جولة 3D تفاعلية لـ${demo.name} لسه متبنتش، اتعملت من موديل 3D («${demo.model}» لـ ${demo.author}، CC BY 4.0). اتحرك جوه الوحدة، شوف الـ Dollhouse وقيس المساحات من الموبايل أو نظارة VR. نموذج توضيحي من Gateverse.`
+        ? `جولة 3D تفاعلية لـ${demoName} لسه متبنتش، اتعملت من موديل 3D («${demo.model}» لـ ${demo.author}، CC BY 4.0). اتحرك جوه الوحدة، شوف الـ Dollhouse وقيس المساحات من الموبايل أو نظارة VR. نموذج توضيحي من Gateverse.`
         : `جولة افتراضية تفاعلية لـ ${name}${kind ? `، ${kind} في الإسكندرية` : ''}. اتحرك في كل زاوية وقيس المساحات من الموبايل أو نظارة VR. من Gateverse.`
     return {
         title,
@@ -86,5 +92,10 @@ export default async function TourPage({ params }: Props) {
     const { slug } = await params
     const name = tourName(slug)
     if (!name) notFound()
-    return <TourViewer slug={slug} name={name} playerVersion={playerVersion()} />
+    const version = playerVersion()
+    // Start the ~200 kB player with the page instead of after hydration (Lighthouse's network
+    // dependency chain: HTML -> Next's JS -> player -> tiles). TourViewer's fetch() and import()
+    // of the same URL are then served from it.
+    preloadModule(version ? `/tourforge/player.js?v=${version}` : '/tourforge/player.js')
+    return <TourViewer slug={slug} name={name} playerVersion={version} />
 }

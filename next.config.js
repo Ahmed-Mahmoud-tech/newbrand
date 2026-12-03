@@ -144,12 +144,25 @@ const nextConfig = {
                 source: '/tours/:slug/tour.json',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=300, stale-while-revalidate=86400' }],
             },
+            // The TourForge editor's uploads (logo, disc under the camera, image spots, music) are
+            // content-addressed, custom/<sha256>.<ext>: a changed file gets a new name, so a copy
+            // can never be stale. Lighthouse flagged the day-long lifetime (2026-12-02).
+            {
+                source: '/tours/:slug/custom/:file',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+            },
             // player.js is loaded as ?v=<content hash> (app/(tools)/tour/[slug]/page.tsx): Cloudflare in
             // front of Vercel rewrites this header to 4 hours and caches the file at the edge, so
             // no header here could stop a stale player; a new URL per version does.
             {
                 source: '/tourforge/:path*',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }],
+            },
+            // ...and that versioned URL never changes content.
+            {
+                source: '/tourforge/player.js',
+                has: [{ type: 'query', key: 'v' }],
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
             },
         ]
     },

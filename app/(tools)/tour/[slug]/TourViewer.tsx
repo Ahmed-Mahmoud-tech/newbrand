@@ -1,7 +1,6 @@
 'use client'
 
-import Image from 'next/image'
-import Link from 'next/link'
+import { getImageProps } from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import logo from '@/public/images/logo-sm.png'
@@ -24,6 +23,12 @@ interface TourForgeModule {
 // Written by the tour import (lib/tourImport.ts); a plain ES module with no dependencies.
 // Loaded as `?v=<content hash>` (page.tsx), so a new player is never served from a stale cache.
 const PLAYER_SRC = '/tourforge/player.js'
+
+// The player draws the card at the top left (logo, tour name, "Powered by Gateverse"). A tour
+// with a client's logo of its own (set in the TourForge editor) shows that one; every other tour
+// shows ours, linking home. Next's optimised copies at 1x/2x of the card's 28 px (phone) height:
+// a few kB of WebP instead of the 36 kB PNG.
+const { src: GATEVERSE_LOGO, srcSet: GATEVERSE_LOGO_SRCSET } = getImageProps({ src: logo, alt: 'GateVerse', height: 28 }).props
 
 // Share of the progress bar each loading stage fills. The player has no progress hook, so
 // the mount stage creeps toward MOUNT_END, nudged by each tour asset the browser finishes.
@@ -85,9 +90,19 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
 
         ;(async () => {
             try {
+                // The manifest is a few kB: ask for it now, beside the player, rather than one
+                // round trip after it. Passed in so the player doesn't fetch it again;
+                // manifestUrl still tells it where relative assets live.
+                const manifestUrl = `/tours/${slug}/tour.json`
+                const manifestP = fetch(manifestUrl).then((res) => {
+                    if (!res.ok) throw new Error(`${manifestUrl}: HTTP ${res.status}`)
+                    return res.json() as Promise<{ customization?: { logoUrl?: string } }>
+                })
+                manifestP.catch(() => {}) // awaited below; not an unhandled rejection meanwhile
+
                 // 1. player script. Download it with fetch() for byte progress; that fills the
                 //    HTTP cache, so the import below reuses it. Not a blob: import: the CSP's
-                //    script-src forbids blob:.
+                //    script-src forbids blob:. page.tsx already modulepreloads it.
                 setStage('player')
                 const playerSrc = playerVersion ? `${PLAYER_SRC}?v=${playerVersion}` : PLAYER_SRC
                 await fetchWithProgress(playerSrc, (f) => bump(f * PLAYER_END)).catch(() => {})
@@ -96,12 +111,10 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
                 bump(PLAYER_END)
                 if (cancelled) return
 
-                // 2. manifest (passed in so the player doesn't fetch it again; manifestUrl still
-                //    tells it where relative assets live)
+                // 2. manifest
                 setStage('manifest')
-                const manifestUrl = `/tours/${slug}/tour.json`
-                const manifestBlob = await fetchWithProgress(manifestUrl, (f) => bump(PLAYER_END + f * (MANIFEST_END - PLAYER_END)))
-                const manifest: unknown = JSON.parse(await manifestBlob.text())
+                const manifest = await manifestP
+                bump(MANIFEST_END)
                 if (cancelled) return
 
                 // 3. mount: panoramas, depth, mesh. Each finished tour asset closes a quarter of
@@ -121,7 +134,11 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
                 const p = await mod.TourForge.mount(el, {
                     manifest,
                     manifestUrl,
-                    hud: true,
+                    hud: {
+                        logo: { url: GATEVERSE_LOGO, srcset: GATEVERSE_LOGO_SRCSET, href: '/', alt: 'GateVerse' },
+                        // under our own logo it would only repeat it
+                        credit: Boolean(manifest.customization?.logoUrl),
+                    },
                     // the page IS the tour: arrows walk point to point and W/A/S/D turn,
                     // without clicking into the canvas first
                     keyboard: 'page',
@@ -179,32 +196,6 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
     return (
         <div style={{ position: 'fixed', inset: 0, background: '#000' }}>
             <div ref={ref} style={{ position: 'absolute', inset: 0 }} aria-label={name} />
-            {!inVR && (
-                <Link
-                    href="/"
-                    style={{
-                        position: 'absolute',
-                        top: 14,
-                        // physical left, not inline-start: this page is RTL, and the player's
-                        // locations panel opens from the RIGHT edge
-                        left: 14,
-                        // under the player's overlay (z 2), so an open locations panel covers it
-                        zIndex: 1,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        padding: '6px 12px 6px 6px',
-                        borderRadius: 999,
-                        background: 'rgba(18,20,24,.72)',
-                        color: '#fff',
-                        textDecoration: 'none',
-                        fontSize: 14,
-                    }}
-                >
-                    <Image src={logo} alt="GateVerse" width={56} height={28} priority />
-                    <span style={{ padding: '0.25rem 0.5rem 0', textTransform: 'capitalize' }}>{name}</span>
-                </Link>
-            )}
             {state === 'ready' && !inVR && <ContactBar slug={slug} name={name} />}
             {!loaderGone && <TourLoader name={name} progress={shown} label={LABELS[stage]} error={state === 'error'} leaving={leaving} />}
         </div>

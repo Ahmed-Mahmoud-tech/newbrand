@@ -1,0 +1,4679 @@
+{
+  "source": "model",
+  "sweeps": [
+    {
+      "index": 0,
+      "sweep_id": "s_00",
+      "file": "Camera.001.webp",
+      "status": "registered",
+      "position": [
+        5.3,
+        1.4,
+        6.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 1,
+      "sweep_id": "s_01",
+      "file": "Camera.002.webp",
+      "status": "registered",
+      "position": [
+        4.9,
+        1.4,
+        5.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 2,
+      "sweep_id": "s_02",
+      "file": "Camera.003.webp",
+      "status": "registered",
+      "position": [
+        4.3,
+        1.4,
+        4.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 3,
+      "sweep_id": "s_03",
+      "file": "Camera.004.webp",
+      "status": "registered",
+      "position": [
+        3.2,
+        1.4099,
+        4.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 4,
+      "sweep_id": "s_04",
+      "file": "Camera.005.webp",
+      "status": "registered",
+      "position": [
+        3.5,
+        1.4,
+        6.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 5,
+      "sweep_id": "s_05",
+      "file": "Camera.006.webp",
+      "status": "registered",
+      "position": [
+        1.1,
+        1.4,
+        6.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 6,
+      "sweep_id": "s_06",
+      "file": "Camera.007.webp",
+      "status": "registered",
+      "position": [
+        -0.2,
+        1.4,
+        5.9
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 7,
+      "sweep_id": "s_07",
+      "file": "Camera.008.webp",
+      "status": "registered",
+      "position": [
+        0.5,
+        1.4,
+        4.8
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 8,
+      "sweep_id": "s_08",
+      "file": "Camera.009.webp",
+      "status": "registered",
+      "position": [
+        -0.6,
+        1.4,
+        4.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0096
+    },
+    {
+      "index": 9,
+      "sweep_id": "s_09",
+      "file": "Camera.010.webp",
+      "status": "registered",
+      "position": [
+        0.3,
+        1.4,
+        3.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 10,
+      "sweep_id": "s_10",
+      "file": "Camera.011.webp",
+      "status": "registered",
+      "position": [
+        1.6,
+        1.4,
+        3.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 11,
+      "sweep_id": "s_11",
+      "file": "Camera.012.webp",
+      "status": "registered",
+      "position": [
+        3.1,
+        1.4,
+        2.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0098
+    },
+    {
+      "index": 12,
+      "sweep_id": "s_12",
+      "file": "Camera.013.webp",
+      "status": "registered",
+      "position": [
+        4.4,
+        1.4,
+        2.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 13,
+      "sweep_id": "s_13",
+      "file": "Camera.014.webp",
+      "status": "registered",
+      "position": [
+        5.3,
+        1.4,
+        1.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 14,
+      "sweep_id": "s_14",
+      "file": "Camera.015.webp",
+      "status": "registered",
+      "position": [
+        4.6,
+        1.4,
+        0.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 15,
+      "sweep_id": "s_15",
+      "file": "Camera.016.webp",
+      "status": "registered",
+      "position": [
+        3.4,
+        1.4,
+        -0.4
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 16,
+      "sweep_id": "s_16",
+      "file": "Camera.017.webp",
+      "status": "registered",
+      "position": [
+        3.7,
+        1.4,
+        0.9
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 17,
+      "sweep_id": "s_17",
+      "file": "Camera.018.webp",
+      "status": "registered",
+      "position": [
+        2.2,
+        1.4,
+        1.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0099
+    },
+    {
+      "index": 18,
+      "sweep_id": "s_18",
+      "file": "Camera.019.webp",
+      "status": "registered",
+      "position": [
+        0.6,
+        1.4,
+        -0.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 19,
+      "sweep_id": "s_19",
+      "file": "Camera.020.webp",
+      "status": "registered",
+      "position": [
+        -0.2,
+        1.4,
+        0.9
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 20,
+      "sweep_id": "s_20",
+      "file": "Camera.021.webp",
+      "status": "registered",
+      "position": [
+        -1.6,
+        1.4,
+        0.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0149
+    },
+    {
+      "index": 21,
+      "sweep_id": "s_21",
+      "file": "Camera.022.webp",
+      "status": "registered",
+      "position": [
+        -0.8,
+        1.4,
+        -0.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 22,
+      "sweep_id": "s_22",
+      "file": "Camera.023.webp",
+      "status": "registered",
+      "position": [
+        -2.1,
+        1.4,
+        -1.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0149
+    },
+    {
+      "index": 23,
+      "sweep_id": "s_23",
+      "file": "Camera.024.webp",
+      "status": "registered",
+      "position": [
+        -3.4,
+        1.4,
+        -0.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 24,
+      "sweep_id": "s_24",
+      "file": "Camera.025.webp",
+      "status": "registered",
+      "position": [
+        -2.7,
+        1.4,
+        -2.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 25,
+      "sweep_id": "s_25",
+      "file": "Camera.026.webp",
+      "status": "registered",
+      "position": [
+        -3.5,
+        3.99,
+        -1.9
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 26,
+      "sweep_id": "s_26",
+      "file": "Camera.027.webp",
+      "status": "registered",
+      "position": [
+        -3.9,
+        3.99,
+        -0.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 27,
+      "sweep_id": "s_27",
+      "file": "Camera.028.webp",
+      "status": "registered",
+      "position": [
+        -2.6,
+        3.99,
+        -0.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 28,
+      "sweep_id": "s_28",
+      "file": "Camera.029.webp",
+      "status": "registered",
+      "position": [
+        -2.6,
+        3.994,
+        1.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5938
+    },
+    {
+      "index": 29,
+      "sweep_id": "s_29",
+      "file": "Camera.030.webp",
+      "status": "registered",
+      "position": [
+        -4.0,
+        3.99,
+        1.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 30,
+      "sweep_id": "s_30",
+      "file": "Camera.031.webp",
+      "status": "registered",
+      "position": [
+        -3.2,
+        3.99,
+        2.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 31,
+      "sweep_id": "s_31",
+      "file": "Camera.032.webp",
+      "status": "registered",
+      "position": [
+        -2.1,
+        3.99,
+        3.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 32,
+      "sweep_id": "s_32",
+      "file": "Camera.033.webp",
+      "status": "registered",
+      "position": [
+        -3.9,
+        3.994,
+        3.6
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5938
+    },
+    {
+      "index": 33,
+      "sweep_id": "s_33",
+      "file": "Camera.034.webp",
+      "status": "registered",
+      "position": [
+        -3.8,
+        3.9967,
+        4.4
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5965
+    },
+    {
+      "index": 34,
+      "sweep_id": "s_34",
+      "file": "Camera.035.webp",
+      "status": "registered",
+      "position": [
+        -4.3,
+        3.9967,
+        5.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5965
+    },
+    {
+      "index": 35,
+      "sweep_id": "s_35",
+      "file": "Camera.036.webp",
+      "status": "registered",
+      "position": [
+        -3.5,
+        3.9967,
+        6.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5965
+    },
+    {
+      "index": 36,
+      "sweep_id": "s_36",
+      "file": "Camera.037.webp",
+      "status": "registered",
+      "position": [
+        -1.3,
+        3.99,
+        6.6
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 37,
+      "sweep_id": "s_37",
+      "file": "Camera.038.webp",
+      "status": "registered",
+      "position": [
+        -1.3,
+        3.99,
+        5.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 38,
+      "sweep_id": "s_38",
+      "file": "Camera.039.webp",
+      "status": "registered",
+      "position": [
+        -0.2,
+        3.994,
+        3.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5938
+    },
+    {
+      "index": 39,
+      "sweep_id": "s_39",
+      "file": "Camera.040.webp",
+      "status": "registered",
+      "position": [
+        1.6,
+        3.994,
+        3.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5938
+    },
+    {
+      "index": 40,
+      "sweep_id": "s_40",
+      "file": "Camera.041.webp",
+      "status": "registered",
+      "position": [
+        3.5,
+        3.99,
+        3.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 41,
+      "sweep_id": "s_41",
+      "file": "Camera.042.webp",
+      "status": "registered",
+      "position": [
+        4.9,
+        3.99,
+        3.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 42,
+      "sweep_id": "s_42",
+      "file": "Camera.043.webp",
+      "status": "registered",
+      "position": [
+        3.6,
+        3.99,
+        4.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 43,
+      "sweep_id": "s_43",
+      "file": "Camera.044.webp",
+      "status": "registered",
+      "position": [
+        5.0,
+        3.99,
+        5.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 44,
+      "sweep_id": "s_44",
+      "file": "Camera.045.webp",
+      "status": "registered",
+      "position": [
+        5.1,
+        3.99,
+        6.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 45,
+      "sweep_id": "s_45",
+      "file": "Camera.046.webp",
+      "status": "registered",
+      "position": [
+        3.3,
+        3.99,
+        6.4
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 46,
+      "sweep_id": "s_46",
+      "file": "Camera.047.webp",
+      "status": "registered",
+      "position": [
+        1.1,
+        3.99,
+        5.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 47,
+      "sweep_id": "s_47",
+      "file": "Camera.048.webp",
+      "status": "registered",
+      "position": [
+        0.5,
+        3.99,
+        6.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 48,
+      "sweep_id": "s_48",
+      "file": "Camera.049.webp",
+      "status": "registered",
+      "position": [
+        -2.7,
+        1.4,
+        6.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0
+    },
+    {
+      "index": 49,
+      "sweep_id": "s_49",
+      "file": "Camera.050.webp",
+      "status": "registered",
+      "position": [
+        -2.8,
+        1.4,
+        5.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 50,
+      "sweep_id": "s_50",
+      "file": "Camera.051.webp",
+      "status": "registered",
+      "position": [
+        -4.1,
+        1.4,
+        4.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 51,
+      "sweep_id": "s_51",
+      "file": "Camera.052.webp",
+      "status": "registered",
+      "position": [
+        -5.2,
+        1.4,
+        5.4
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 52,
+      "sweep_id": "s_52",
+      "file": "Camera.053.webp",
+      "status": "registered",
+      "position": [
+        -5.3,
+        1.4,
+        4.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    },
+    {
+      "index": 53,
+      "sweep_id": "s_53",
+      "file": "Camera.054.webp",
+      "status": "registered",
+      "position": [
+        -3.3,
+        1.4,
+        3.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 54,
+      "sweep_id": "s_54",
+      "file": "Camera.055.webp",
+      "status": "registered",
+      "position": [
+        -2.3,
+        1.4,
+        2.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 55,
+      "sweep_id": "s_55",
+      "file": "Camera.056.webp",
+      "status": "registered",
+      "position": [
+        -1.0,
+        1.4,
+        2.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 56,
+      "sweep_id": "s_56",
+      "file": "Camera.057.webp",
+      "status": "registered",
+      "position": [
+        -3.2,
+        1.4,
+        1.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0149
+    },
+    {
+      "index": 57,
+      "sweep_id": "s_57",
+      "file": "Camera.058.webp",
+      "status": "registered",
+      "position": [
+        -4.0,
+        1.4,
+        1.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 58,
+      "sweep_id": "s_58",
+      "file": "Camera.059.webp",
+      "status": "registered",
+      "position": [
+        -1.8,
+        3.99,
+        -2.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.5939
+    },
+    {
+      "index": 59,
+      "sweep_id": "s_59",
+      "file": "Camera.060.webp",
+      "status": "registered",
+      "position": [
+        -0.65,
+        3.5387,
+        -2.36
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 2.1385
+    },
+    {
+      "index": 60,
+      "sweep_id": "s_60",
+      "file": "Camera.061.webp",
+      "status": "registered",
+      "position": [
+        0.1,
+        3.0851,
+        -2.36
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 1,
+      "floor_y": 1.6849
+    },
+    {
+      "index": 61,
+      "sweep_id": "s_61",
+      "file": "Camera.062.webp",
+      "status": "registered",
+      "position": [
+        0.85,
+        2.6314,
+        -2.36
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 1.2312
+    },
+    {
+      "index": 62,
+      "sweep_id": "s_62",
+      "file": "Camera.063.webp",
+      "status": "registered",
+      "position": [
+        1.6,
+        2.1778,
+        -2.36
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.7777
+    },
+    {
+      "index": 63,
+      "sweep_id": "s_63",
+      "file": "Camera.064.webp",
+      "status": "registered",
+      "position": [
+        2.4,
+        1.7241,
+        -2.36
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.3239
+    },
+    {
+      "index": 64,
+      "sweep_id": "s_64",
+      "file": "Camera.065.webp",
+      "status": "registered",
+      "position": [
+        1.9,
+        1.4,
+        -1.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 65,
+      "sweep_id": "s_65",
+      "file": "Camera.066.webp",
+      "status": "registered",
+      "position": [
+        4.1,
+        1.4,
+        -1.9
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 66,
+      "sweep_id": "s_66",
+      "file": "Camera.067.webp",
+      "status": "registered",
+      "position": [
+        6.0,
+        1.4,
+        -0.7
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0092
+    },
+    {
+      "index": 67,
+      "sweep_id": "s_67",
+      "file": "Camera.068.webp",
+      "status": "registered",
+      "position": [
+        7.3,
+        1.4,
+        0.3
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 68,
+      "sweep_id": "s_68",
+      "file": "Camera.069.webp",
+      "status": "registered",
+      "position": [
+        6.8,
+        1.4,
+        2.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 69,
+      "sweep_id": "s_69",
+      "file": "Camera.070.webp",
+      "status": "registered",
+      "position": [
+        5.1,
+        1.4,
+        3.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": -0.0002
+    },
+    {
+      "index": 70,
+      "sweep_id": "s_70",
+      "file": "Camera.071.webp",
+      "status": "registered",
+      "position": [
+        -4.1,
+        1.4,
+        6.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0097
+    }
+  ],
+  "graph": {
+    "edges": [
+      [
+        "s_00",
+        "s_01"
+      ],
+      [
+        "s_00",
+        "s_02"
+      ],
+      [
+        "s_00",
+        "s_03"
+      ],
+      [
+        "s_00",
+        "s_04"
+      ],
+      [
+        "s_00",
+        "s_11"
+      ],
+      [
+        "s_00",
+        "s_12"
+      ],
+      [
+        "s_00",
+        "s_15"
+      ],
+      [
+        "s_00",
+        "s_16"
+      ],
+      [
+        "s_01",
+        "s_02"
+      ],
+      [
+        "s_01",
+        "s_03"
+      ],
+      [
+        "s_01",
+        "s_04"
+      ],
+      [
+        "s_01",
+        "s_11"
+      ],
+      [
+        "s_01",
+        "s_12"
+      ],
+      [
+        "s_01",
+        "s_14"
+      ],
+      [
+        "s_01",
+        "s_15"
+      ],
+      [
+        "s_01",
+        "s_16"
+      ],
+      [
+        "s_01",
+        "s_17"
+      ],
+      [
+        "s_01",
+        "s_64"
+      ],
+      [
+        "s_01",
+        "s_65"
+      ],
+      [
+        "s_02",
+        "s_03"
+      ],
+      [
+        "s_02",
+        "s_04"
+      ],
+      [
+        "s_02",
+        "s_11"
+      ],
+      [
+        "s_02",
+        "s_12"
+      ],
+      [
+        "s_02",
+        "s_13"
+      ],
+      [
+        "s_02",
+        "s_14"
+      ],
+      [
+        "s_02",
+        "s_15"
+      ],
+      [
+        "s_02",
+        "s_16"
+      ],
+      [
+        "s_02",
+        "s_17"
+      ],
+      [
+        "s_02",
+        "s_18"
+      ],
+      [
+        "s_02",
+        "s_21"
+      ],
+      [
+        "s_02",
+        "s_61"
+      ],
+      [
+        "s_02",
+        "s_62"
+      ],
+      [
+        "s_02",
+        "s_63"
+      ],
+      [
+        "s_02",
+        "s_64"
+      ],
+      [
+        "s_02",
+        "s_65"
+      ],
+      [
+        "s_02",
+        "s_66"
+      ],
+      [
+        "s_02",
+        "s_67"
+      ],
+      [
+        "s_02",
+        "s_69"
+      ],
+      [
+        "s_03",
+        "s_04"
+      ],
+      [
+        "s_03",
+        "s_68"
+      ],
+      [
+        "s_03",
+        "s_69"
+      ],
+      [
+        "s_04",
+        "s_12"
+      ],
+      [
+        "s_04",
+        "s_13"
+      ],
+      [
+        "s_04",
+        "s_14"
+      ],
+      [
+        "s_04",
+        "s_66"
+      ],
+      [
+        "s_04",
+        "s_67"
+      ],
+      [
+        "s_04",
+        "s_69"
+      ],
+      [
+        "s_05",
+        "s_06"
+      ],
+      [
+        "s_05",
+        "s_07"
+      ],
+      [
+        "s_05",
+        "s_08"
+      ],
+      [
+        "s_05",
+        "s_20"
+      ],
+      [
+        "s_05",
+        "s_21"
+      ],
+      [
+        "s_05",
+        "s_22"
+      ],
+      [
+        "s_05",
+        "s_55"
+      ],
+      [
+        "s_06",
+        "s_07"
+      ],
+      [
+        "s_06",
+        "s_08"
+      ],
+      [
+        "s_06",
+        "s_09"
+      ],
+      [
+        "s_06",
+        "s_18"
+      ],
+      [
+        "s_06",
+        "s_19"
+      ],
+      [
+        "s_06",
+        "s_20"
+      ],
+      [
+        "s_06",
+        "s_21"
+      ],
+      [
+        "s_06",
+        "s_22"
+      ],
+      [
+        "s_06",
+        "s_55"
+      ],
+      [
+        "s_06",
+        "s_64"
+      ],
+      [
+        "s_07",
+        "s_08"
+      ],
+      [
+        "s_07",
+        "s_09"
+      ],
+      [
+        "s_07",
+        "s_19"
+      ],
+      [
+        "s_07",
+        "s_20"
+      ],
+      [
+        "s_07",
+        "s_21"
+      ],
+      [
+        "s_07",
+        "s_22"
+      ],
+      [
+        "s_07",
+        "s_23"
+      ],
+      [
+        "s_07",
+        "s_24"
+      ],
+      [
+        "s_07",
+        "s_54"
+      ],
+      [
+        "s_07",
+        "s_55"
+      ],
+      [
+        "s_07",
+        "s_56"
+      ],
+      [
+        "s_07",
+        "s_57"
+      ],
+      [
+        "s_07",
+        "s_58"
+      ],
+      [
+        "s_07",
+        "s_59"
+      ],
+      [
+        "s_07",
+        "s_60"
+      ],
+      [
+        "s_08",
+        "s_09"
+      ],
+      [
+        "s_08",
+        "s_10"
+      ],
+      [
+        "s_08",
+        "s_11"
+      ],
+      [
+        "s_08",
+        "s_12"
+      ],
+      [
+        "s_08",
+        "s_13"
+      ],
+      [
+        "s_08",
+        "s_14"
+      ],
+      [
+        "s_08",
+        "s_15"
+      ],
+      [
+        "s_08",
+        "s_16"
+      ],
+      [
+        "s_08",
+        "s_17"
+      ],
+      [
+        "s_08",
+        "s_18"
+      ],
+      [
+        "s_08",
+        "s_19"
+      ],
+      [
+        "s_08",
+        "s_20"
+      ],
+      [
+        "s_08",
+        "s_21"
+      ],
+      [
+        "s_08",
+        "s_22"
+      ],
+      [
+        "s_08",
+        "s_23"
+      ],
+      [
+        "s_08",
+        "s_24"
+      ],
+      [
+        "s_08",
+        "s_54"
+      ],
+      [
+        "s_08",
+        "s_55"
+      ],
+      [
+        "s_08",
+        "s_56"
+      ],
+      [
+        "s_08",
+        "s_58"
+      ],
+      [
+        "s_08",
+        "s_59"
+      ],
+      [
+        "s_08",
+        "s_60"
+      ],
+      [
+        "s_08",
+        "s_61"
+      ],
+      [
+        "s_08",
+        "s_62"
+      ],
+      [
+        "s_08",
+        "s_63"
+      ],
+      [
+        "s_08",
+        "s_64"
+      ],
+      [
+        "s_08",
+        "s_65"
+      ],
+      [
+        "s_08",
+        "s_68"
+      ],
+      [
+        "s_09",
+        "s_10"
+      ],
+      [
+        "s_09",
+        "s_11"
+      ],
+      [
+        "s_09",
+        "s_12"
+      ],
+      [
+        "s_09",
+        "s_13"
+      ],
+      [
+        "s_09",
+        "s_14"
+      ],
+      [
+        "s_09",
+        "s_15"
+      ],
+      [
+        "s_09",
+        "s_16"
+      ],
+      [
+        "s_09",
+        "s_17"
+      ],
+      [
+        "s_09",
+        "s_18"
+      ],
+      [
+        "s_09",
+        "s_19"
+      ],
+      [
+        "s_09",
+        "s_20"
+      ],
+      [
+        "s_09",
+        "s_21"
+      ],
+      [
+        "s_09",
+        "s_22"
+      ],
+      [
+        "s_09",
+        "s_23"
+      ],
+      [
+        "s_09",
+        "s_24"
+      ],
+      [
+        "s_09",
+        "s_27"
+      ],
+      [
+        "s_09",
+        "s_28"
+      ],
+      [
+        "s_09",
+        "s_52"
+      ],
+      [
+        "s_09",
+        "s_53"
+      ],
+      [
+        "s_09",
+        "s_54"
+      ],
+      [
+        "s_09",
+        "s_55"
+      ],
+      [
+        "s_09",
+        "s_56"
+      ],
+      [
+        "s_09",
+        "s_57"
+      ],
+      [
+        "s_09",
+        "s_58"
+      ],
+      [
+        "s_09",
+        "s_59"
+      ],
+      [
+        "s_09",
+        "s_60"
+      ],
+      [
+        "s_09",
+        "s_61"
+      ],
+      [
+        "s_09",
+        "s_62"
+      ],
+      [
+        "s_09",
+        "s_63"
+      ],
+      [
+        "s_09",
+        "s_64"
+      ],
+      [
+        "s_09",
+        "s_65"
+      ],
+      [
+        "s_09",
+        "s_66"
+      ],
+      [
+        "s_09",
+        "s_67"
+      ],
+      [
+        "s_09",
+        "s_68"
+      ],
+      [
+        "s_09",
+        "s_69"
+      ],
+      [
+        "s_10",
+        "s_11"
+      ],
+      [
+        "s_10",
+        "s_12"
+      ],
+      [
+        "s_10",
+        "s_13"
+      ],
+      [
+        "s_10",
+        "s_14"
+      ],
+      [
+        "s_10",
+        "s_15"
+      ],
+      [
+        "s_10",
+        "s_16"
+      ],
+      [
+        "s_10",
+        "s_17"
+      ],
+      [
+        "s_10",
+        "s_18"
+      ],
+      [
+        "s_10",
+        "s_19"
+      ],
+      [
+        "s_10",
+        "s_20"
+      ],
+      [
+        "s_10",
+        "s_21"
+      ],
+      [
+        "s_10",
+        "s_22"
+      ],
+      [
+        "s_10",
+        "s_23"
+      ],
+      [
+        "s_10",
+        "s_24"
+      ],
+      [
+        "s_10",
+        "s_27"
+      ],
+      [
+        "s_10",
+        "s_52"
+      ],
+      [
+        "s_10",
+        "s_53"
+      ],
+      [
+        "s_10",
+        "s_54"
+      ],
+      [
+        "s_10",
+        "s_55"
+      ],
+      [
+        "s_10",
+        "s_56"
+      ],
+      [
+        "s_10",
+        "s_57"
+      ],
+      [
+        "s_10",
+        "s_58"
+      ],
+      [
+        "s_10",
+        "s_59"
+      ],
+      [
+        "s_10",
+        "s_60"
+      ],
+      [
+        "s_10",
+        "s_61"
+      ],
+      [
+        "s_10",
+        "s_62"
+      ],
+      [
+        "s_10",
+        "s_63"
+      ],
+      [
+        "s_10",
+        "s_64"
+      ],
+      [
+        "s_10",
+        "s_65"
+      ],
+      [
+        "s_10",
+        "s_66"
+      ],
+      [
+        "s_10",
+        "s_67"
+      ],
+      [
+        "s_10",
+        "s_68"
+      ],
+      [
+        "s_10",
+        "s_69"
+      ],
+      [
+        "s_11",
+        "s_12"
+      ],
+      [
+        "s_11",
+        "s_13"
+      ],
+      [
+        "s_11",
+        "s_14"
+      ],
+      [
+        "s_11",
+        "s_15"
+      ],
+      [
+        "s_11",
+        "s_16"
+      ],
+      [
+        "s_11",
+        "s_17"
+      ],
+      [
+        "s_11",
+        "s_18"
+      ],
+      [
+        "s_11",
+        "s_19"
+      ],
+      [
+        "s_11",
+        "s_20"
+      ],
+      [
+        "s_11",
+        "s_21"
+      ],
+      [
+        "s_11",
+        "s_22"
+      ],
+      [
+        "s_11",
+        "s_23"
+      ],
+      [
+        "s_11",
+        "s_24"
+      ],
+      [
+        "s_11",
+        "s_27"
+      ],
+      [
+        "s_11",
+        "s_28"
+      ],
+      [
+        "s_11",
+        "s_29"
+      ],
+      [
+        "s_11",
+        "s_53"
+      ],
+      [
+        "s_11",
+        "s_54"
+      ],
+      [
+        "s_11",
+        "s_55"
+      ],
+      [
+        "s_11",
+        "s_56"
+      ],
+      [
+        "s_11",
+        "s_57"
+      ],
+      [
+        "s_11",
+        "s_58"
+      ],
+      [
+        "s_11",
+        "s_59"
+      ],
+      [
+        "s_11",
+        "s_60"
+      ],
+      [
+        "s_11",
+        "s_61"
+      ],
+      [
+        "s_11",
+        "s_62"
+      ],
+      [
+        "s_11",
+        "s_63"
+      ],
+      [
+        "s_11",
+        "s_64"
+      ],
+      [
+        "s_11",
+        "s_65"
+      ],
+      [
+        "s_11",
+        "s_66"
+      ],
+      [
+        "s_11",
+        "s_67"
+      ],
+      [
+        "s_11",
+        "s_68"
+      ],
+      [
+        "s_11",
+        "s_69"
+      ],
+      [
+        "s_12",
+        "s_13"
+      ],
+      [
+        "s_12",
+        "s_14"
+      ],
+      [
+        "s_12",
+        "s_15"
+      ],
+      [
+        "s_12",
+        "s_16"
+      ],
+      [
+        "s_12",
+        "s_17"
+      ],
+      [
+        "s_12",
+        "s_18"
+      ],
+      [
+        "s_12",
+        "s_19"
+      ],
+      [
+        "s_12",
+        "s_20"
+      ],
+      [
+        "s_12",
+        "s_21"
+      ],
+      [
+        "s_12",
+        "s_22"
+      ],
+      [
+        "s_12",
+        "s_27"
+      ],
+      [
+        "s_12",
+        "s_28"
+      ],
+      [
+        "s_12",
+        "s_53"
+      ],
+      [
+        "s_12",
+        "s_54"
+      ],
+      [
+        "s_12",
+        "s_55"
+      ],
+      [
+        "s_12",
+        "s_56"
+      ],
+      [
+        "s_12",
+        "s_58"
+      ],
+      [
+        "s_12",
+        "s_59"
+      ],
+      [
+        "s_12",
+        "s_60"
+      ],
+      [
+        "s_12",
+        "s_61"
+      ],
+      [
+        "s_12",
+        "s_62"
+      ],
+      [
+        "s_12",
+        "s_63"
+      ],
+      [
+        "s_12",
+        "s_64"
+      ],
+      [
+        "s_12",
+        "s_65"
+      ],
+      [
+        "s_12",
+        "s_66"
+      ],
+      [
+        "s_12",
+        "s_67"
+      ],
+      [
+        "s_12",
+        "s_68"
+      ],
+      [
+        "s_12",
+        "s_69"
+      ],
+      [
+        "s_13",
+        "s_14"
+      ],
+      [
+        "s_13",
+        "s_15"
+      ],
+      [
+        "s_13",
+        "s_16"
+      ],
+      [
+        "s_13",
+        "s_17"
+      ],
+      [
+        "s_13",
+        "s_18"
+      ],
+      [
+        "s_13",
+        "s_19"
+      ],
+      [
+        "s_13",
+        "s_20"
+      ],
+      [
+        "s_13",
+        "s_21"
+      ],
+      [
+        "s_13",
+        "s_22"
+      ],
+      [
+        "s_13",
+        "s_40"
+      ],
+      [
+        "s_13",
+        "s_41"
+      ],
+      [
+        "s_13",
+        "s_54"
+      ],
+      [
+        "s_13",
+        "s_55"
+      ],
+      [
+        "s_13",
+        "s_59"
+      ],
+      [
+        "s_13",
+        "s_60"
+      ],
+      [
+        "s_13",
+        "s_61"
+      ],
+      [
+        "s_13",
+        "s_62"
+      ],
+      [
+        "s_13",
+        "s_63"
+      ],
+      [
+        "s_13",
+        "s_64"
+      ],
+      [
+        "s_13",
+        "s_65"
+      ],
+      [
+        "s_13",
+        "s_66"
+      ],
+      [
+        "s_13",
+        "s_67"
+      ],
+      [
+        "s_13",
+        "s_68"
+      ],
+      [
+        "s_13",
+        "s_69"
+      ],
+      [
+        "s_14",
+        "s_15"
+      ],
+      [
+        "s_14",
+        "s_16"
+      ],
+      [
+        "s_14",
+        "s_17"
+      ],
+      [
+        "s_14",
+        "s_18"
+      ],
+      [
+        "s_14",
+        "s_19"
+      ],
+      [
+        "s_14",
+        "s_20"
+      ],
+      [
+        "s_14",
+        "s_21"
+      ],
+      [
+        "s_14",
+        "s_22"
+      ],
+      [
+        "s_14",
+        "s_24"
+      ],
+      [
+        "s_14",
+        "s_27"
+      ],
+      [
+        "s_14",
+        "s_28"
+      ],
+      [
+        "s_14",
+        "s_31"
+      ],
+      [
+        "s_14",
+        "s_38"
+      ],
+      [
+        "s_14",
+        "s_39"
+      ],
+      [
+        "s_14",
+        "s_40"
+      ],
+      [
+        "s_14",
+        "s_41"
+      ],
+      [
+        "s_14",
+        "s_54"
+      ],
+      [
+        "s_14",
+        "s_55"
+      ],
+      [
+        "s_14",
+        "s_56"
+      ],
+      [
+        "s_14",
+        "s_58"
+      ],
+      [
+        "s_14",
+        "s_59"
+      ],
+      [
+        "s_14",
+        "s_60"
+      ],
+      [
+        "s_14",
+        "s_61"
+      ],
+      [
+        "s_14",
+        "s_62"
+      ],
+      [
+        "s_14",
+        "s_63"
+      ],
+      [
+        "s_14",
+        "s_64"
+      ],
+      [
+        "s_14",
+        "s_65"
+      ],
+      [
+        "s_14",
+        "s_66"
+      ],
+      [
+        "s_14",
+        "s_67"
+      ],
+      [
+        "s_14",
+        "s_68"
+      ],
+      [
+        "s_14",
+        "s_69"
+      ],
+      [
+        "s_15",
+        "s_16"
+      ],
+      [
+        "s_15",
+        "s_17"
+      ],
+      [
+        "s_15",
+        "s_18"
+      ],
+      [
+        "s_15",
+        "s_19"
+      ],
+      [
+        "s_15",
+        "s_20"
+      ],
+      [
+        "s_15",
+        "s_21"
+      ],
+      [
+        "s_15",
+        "s_22"
+      ],
+      [
+        "s_15",
+        "s_23"
+      ],
+      [
+        "s_15",
+        "s_24"
+      ],
+      [
+        "s_15",
+        "s_25"
+      ],
+      [
+        "s_15",
+        "s_26"
+      ],
+      [
+        "s_15",
+        "s_27"
+      ],
+      [
+        "s_15",
+        "s_28"
+      ],
+      [
+        "s_15",
+        "s_30"
+      ],
+      [
+        "s_15",
+        "s_31"
+      ],
+      [
+        "s_15",
+        "s_38"
+      ],
+      [
+        "s_15",
+        "s_39"
+      ],
+      [
+        "s_15",
+        "s_40"
+      ],
+      [
+        "s_15",
+        "s_41"
+      ],
+      [
+        "s_15",
+        "s_53"
+      ],
+      [
+        "s_15",
+        "s_54"
+      ],
+      [
+        "s_15",
+        "s_55"
+      ],
+      [
+        "s_15",
+        "s_56"
+      ],
+      [
+        "s_15",
+        "s_57"
+      ],
+      [
+        "s_15",
+        "s_58"
+      ],
+      [
+        "s_15",
+        "s_59"
+      ],
+      [
+        "s_15",
+        "s_60"
+      ],
+      [
+        "s_15",
+        "s_61"
+      ],
+      [
+        "s_15",
+        "s_62"
+      ],
+      [
+        "s_15",
+        "s_63"
+      ],
+      [
+        "s_15",
+        "s_64"
+      ],
+      [
+        "s_15",
+        "s_65"
+      ],
+      [
+        "s_15",
+        "s_66"
+      ],
+      [
+        "s_15",
+        "s_67"
+      ],
+      [
+        "s_15",
+        "s_68"
+      ],
+      [
+        "s_15",
+        "s_69"
+      ],
+      [
+        "s_16",
+        "s_17"
+      ],
+      [
+        "s_16",
+        "s_18"
+      ],
+      [
+        "s_16",
+        "s_19"
+      ],
+      [
+        "s_16",
+        "s_20"
+      ],
+      [
+        "s_16",
+        "s_21"
+      ],
+      [
+        "s_16",
+        "s_22"
+      ],
+      [
+        "s_16",
+        "s_23"
+      ],
+      [
+        "s_16",
+        "s_24"
+      ],
+      [
+        "s_16",
+        "s_27"
+      ],
+      [
+        "s_16",
+        "s_28"
+      ],
+      [
+        "s_16",
+        "s_30"
+      ],
+      [
+        "s_16",
+        "s_31"
+      ],
+      [
+        "s_16",
+        "s_39"
+      ],
+      [
+        "s_16",
+        "s_40"
+      ],
+      [
+        "s_16",
+        "s_41"
+      ],
+      [
+        "s_16",
+        "s_53"
+      ],
+      [
+        "s_16",
+        "s_54"
+      ],
+      [
+        "s_16",
+        "s_55"
+      ],
+      [
+        "s_16",
+        "s_56"
+      ],
+      [
+        "s_16",
+        "s_57"
+      ],
+      [
+        "s_16",
+        "s_58"
+      ],
+      [
+        "s_16",
+        "s_59"
+      ],
+      [
+        "s_16",
+        "s_60"
+      ],
+      [
+        "s_16",
+        "s_61"
+      ],
+      [
+        "s_16",
+        "s_62"
+      ],
+      [
+        "s_16",
+        "s_63"
+      ],
+      [
+        "s_16",
+        "s_64"
+      ],
+      [
+        "s_16",
+        "s_65"
+      ],
+      [
+        "s_16",
+        "s_66"
+      ],
+      [
+        "s_16",
+        "s_67"
+      ],
+      [
+        "s_16",
+        "s_68"
+      ],
+      [
+        "s_16",
+        "s_69"
+      ],
+      [
+        "s_17",
+        "s_18"
+      ],
+      [
+        "s_17",
+        "s_19"
+      ],
+      [
+        "s_17",
+        "s_20"
+      ],
+      [
+        "s_17",
+        "s_21"
+      ],
+      [
+        "s_17",
+        "s_22"
+      ],
+      [
+        "s_17",
+        "s_23"
+      ],
+      [
+        "s_17",
+        "s_24"
+      ],
+      [
+        "s_17",
+        "s_25"
+      ],
+      [
+        "s_17",
+        "s_27"
+      ],
+      [
+        "s_17",
+        "s_28"
+      ],
+      [
+        "s_17",
+        "s_30"
+      ],
+      [
+        "s_17",
+        "s_53"
+      ],
+      [
+        "s_17",
+        "s_54"
+      ],
+      [
+        "s_17",
+        "s_55"
+      ],
+      [
+        "s_17",
+        "s_56"
+      ],
+      [
+        "s_17",
+        "s_57"
+      ],
+      [
+        "s_17",
+        "s_58"
+      ],
+      [
+        "s_17",
+        "s_59"
+      ],
+      [
+        "s_17",
+        "s_60"
+      ],
+      [
+        "s_17",
+        "s_61"
+      ],
+      [
+        "s_17",
+        "s_62"
+      ],
+      [
+        "s_17",
+        "s_63"
+      ],
+      [
+        "s_17",
+        "s_64"
+      ],
+      [
+        "s_17",
+        "s_65"
+      ],
+      [
+        "s_17",
+        "s_66"
+      ],
+      [
+        "s_17",
+        "s_67"
+      ],
+      [
+        "s_17",
+        "s_68"
+      ],
+      [
+        "s_17",
+        "s_69"
+      ],
+      [
+        "s_18",
+        "s_19"
+      ],
+      [
+        "s_18",
+        "s_20"
+      ],
+      [
+        "s_18",
+        "s_21"
+      ],
+      [
+        "s_18",
+        "s_22"
+      ],
+      [
+        "s_18",
+        "s_23"
+      ],
+      [
+        "s_18",
+        "s_24"
+      ],
+      [
+        "s_18",
+        "s_27"
+      ],
+      [
+        "s_18",
+        "s_28"
+      ],
+      [
+        "s_18",
+        "s_31"
+      ],
+      [
+        "s_18",
+        "s_38"
+      ],
+      [
+        "s_18",
+        "s_39"
+      ],
+      [
+        "s_18",
+        "s_40"
+      ],
+      [
+        "s_18",
+        "s_41"
+      ],
+      [
+        "s_18",
+        "s_50"
+      ],
+      [
+        "s_18",
+        "s_51"
+      ],
+      [
+        "s_18",
+        "s_52"
+      ],
+      [
+        "s_18",
+        "s_53"
+      ],
+      [
+        "s_18",
+        "s_54"
+      ],
+      [
+        "s_18",
+        "s_55"
+      ],
+      [
+        "s_18",
+        "s_56"
+      ],
+      [
+        "s_18",
+        "s_57"
+      ],
+      [
+        "s_18",
+        "s_58"
+      ],
+      [
+        "s_18",
+        "s_59"
+      ],
+      [
+        "s_18",
+        "s_60"
+      ],
+      [
+        "s_18",
+        "s_61"
+      ],
+      [
+        "s_18",
+        "s_62"
+      ],
+      [
+        "s_18",
+        "s_63"
+      ],
+      [
+        "s_18",
+        "s_64"
+      ],
+      [
+        "s_18",
+        "s_65"
+      ],
+      [
+        "s_18",
+        "s_66"
+      ],
+      [
+        "s_18",
+        "s_67"
+      ],
+      [
+        "s_18",
+        "s_68"
+      ],
+      [
+        "s_18",
+        "s_69"
+      ],
+      [
+        "s_19",
+        "s_20"
+      ],
+      [
+        "s_19",
+        "s_21"
+      ],
+      [
+        "s_19",
+        "s_22"
+      ],
+      [
+        "s_19",
+        "s_23"
+      ],
+      [
+        "s_19",
+        "s_24"
+      ],
+      [
+        "s_19",
+        "s_31"
+      ],
+      [
+        "s_19",
+        "s_39"
+      ],
+      [
+        "s_19",
+        "s_40"
+      ],
+      [
+        "s_19",
+        "s_41"
+      ],
+      [
+        "s_19",
+        "s_50"
+      ],
+      [
+        "s_19",
+        "s_51"
+      ],
+      [
+        "s_19",
+        "s_52"
+      ],
+      [
+        "s_19",
+        "s_53"
+      ],
+      [
+        "s_19",
+        "s_54"
+      ],
+      [
+        "s_19",
+        "s_55"
+      ],
+      [
+        "s_19",
+        "s_56"
+      ],
+      [
+        "s_19",
+        "s_57"
+      ],
+      [
+        "s_19",
+        "s_58"
+      ],
+      [
+        "s_19",
+        "s_59"
+      ],
+      [
+        "s_19",
+        "s_60"
+      ],
+      [
+        "s_19",
+        "s_61"
+      ],
+      [
+        "s_19",
+        "s_62"
+      ],
+      [
+        "s_19",
+        "s_63"
+      ],
+      [
+        "s_19",
+        "s_64"
+      ],
+      [
+        "s_19",
+        "s_65"
+      ],
+      [
+        "s_19",
+        "s_66"
+      ],
+      [
+        "s_19",
+        "s_67"
+      ],
+      [
+        "s_19",
+        "s_68"
+      ],
+      [
+        "s_19",
+        "s_69"
+      ],
+      [
+        "s_20",
+        "s_21"
+      ],
+      [
+        "s_20",
+        "s_22"
+      ],
+      [
+        "s_20",
+        "s_23"
+      ],
+      [
+        "s_20",
+        "s_24"
+      ],
+      [
+        "s_20",
+        "s_39"
+      ],
+      [
+        "s_20",
+        "s_40"
+      ],
+      [
+        "s_20",
+        "s_41"
+      ],
+      [
+        "s_20",
+        "s_50"
+      ],
+      [
+        "s_20",
+        "s_51"
+      ],
+      [
+        "s_20",
+        "s_52"
+      ],
+      [
+        "s_20",
+        "s_53"
+      ],
+      [
+        "s_20",
+        "s_54"
+      ],
+      [
+        "s_20",
+        "s_55"
+      ],
+      [
+        "s_20",
+        "s_56"
+      ],
+      [
+        "s_20",
+        "s_57"
+      ],
+      [
+        "s_20",
+        "s_59"
+      ],
+      [
+        "s_20",
+        "s_60"
+      ],
+      [
+        "s_20",
+        "s_61"
+      ],
+      [
+        "s_20",
+        "s_62"
+      ],
+      [
+        "s_20",
+        "s_63"
+      ],
+      [
+        "s_20",
+        "s_64"
+      ],
+      [
+        "s_20",
+        "s_65"
+      ],
+      [
+        "s_20",
+        "s_66"
+      ],
+      [
+        "s_20",
+        "s_69"
+      ],
+      [
+        "s_20",
+        "s_70"
+      ],
+      [
+        "s_21",
+        "s_22"
+      ],
+      [
+        "s_21",
+        "s_23"
+      ],
+      [
+        "s_21",
+        "s_24"
+      ],
+      [
+        "s_21",
+        "s_38"
+      ],
+      [
+        "s_21",
+        "s_39"
+      ],
+      [
+        "s_21",
+        "s_40"
+      ],
+      [
+        "s_21",
+        "s_41"
+      ],
+      [
+        "s_21",
+        "s_50"
+      ],
+      [
+        "s_21",
+        "s_51"
+      ],
+      [
+        "s_21",
+        "s_53"
+      ],
+      [
+        "s_21",
+        "s_54"
+      ],
+      [
+        "s_21",
+        "s_55"
+      ],
+      [
+        "s_21",
+        "s_56"
+      ],
+      [
+        "s_21",
+        "s_57"
+      ],
+      [
+        "s_21",
+        "s_58"
+      ],
+      [
+        "s_21",
+        "s_59"
+      ],
+      [
+        "s_21",
+        "s_60"
+      ],
+      [
+        "s_21",
+        "s_61"
+      ],
+      [
+        "s_21",
+        "s_62"
+      ],
+      [
+        "s_21",
+        "s_63"
+      ],
+      [
+        "s_21",
+        "s_64"
+      ],
+      [
+        "s_21",
+        "s_65"
+      ],
+      [
+        "s_21",
+        "s_66"
+      ],
+      [
+        "s_21",
+        "s_69"
+      ],
+      [
+        "s_21",
+        "s_70"
+      ],
+      [
+        "s_22",
+        "s_23"
+      ],
+      [
+        "s_22",
+        "s_24"
+      ],
+      [
+        "s_22",
+        "s_38"
+      ],
+      [
+        "s_22",
+        "s_39"
+      ],
+      [
+        "s_22",
+        "s_40"
+      ],
+      [
+        "s_22",
+        "s_49"
+      ],
+      [
+        "s_22",
+        "s_50"
+      ],
+      [
+        "s_22",
+        "s_51"
+      ],
+      [
+        "s_22",
+        "s_53"
+      ],
+      [
+        "s_22",
+        "s_54"
+      ],
+      [
+        "s_22",
+        "s_55"
+      ],
+      [
+        "s_22",
+        "s_56"
+      ],
+      [
+        "s_22",
+        "s_57"
+      ],
+      [
+        "s_22",
+        "s_59"
+      ],
+      [
+        "s_22",
+        "s_60"
+      ],
+      [
+        "s_22",
+        "s_61"
+      ],
+      [
+        "s_22",
+        "s_62"
+      ],
+      [
+        "s_22",
+        "s_63"
+      ],
+      [
+        "s_22",
+        "s_64"
+      ],
+      [
+        "s_22",
+        "s_65"
+      ],
+      [
+        "s_22",
+        "s_70"
+      ],
+      [
+        "s_23",
+        "s_24"
+      ],
+      [
+        "s_23",
+        "s_39"
+      ],
+      [
+        "s_23",
+        "s_48"
+      ],
+      [
+        "s_23",
+        "s_49"
+      ],
+      [
+        "s_23",
+        "s_50"
+      ],
+      [
+        "s_23",
+        "s_51"
+      ],
+      [
+        "s_23",
+        "s_53"
+      ],
+      [
+        "s_23",
+        "s_54"
+      ],
+      [
+        "s_23",
+        "s_55"
+      ],
+      [
+        "s_23",
+        "s_56"
+      ],
+      [
+        "s_23",
+        "s_57"
+      ],
+      [
+        "s_23",
+        "s_60"
+      ],
+      [
+        "s_23",
+        "s_61"
+      ],
+      [
+        "s_23",
+        "s_62"
+      ],
+      [
+        "s_23",
+        "s_63"
+      ],
+      [
+        "s_23",
+        "s_64"
+      ],
+      [
+        "s_23",
+        "s_65"
+      ],
+      [
+        "s_23",
+        "s_70"
+      ],
+      [
+        "s_24",
+        "s_39"
+      ],
+      [
+        "s_24",
+        "s_49"
+      ],
+      [
+        "s_24",
+        "s_50"
+      ],
+      [
+        "s_24",
+        "s_53"
+      ],
+      [
+        "s_24",
+        "s_54"
+      ],
+      [
+        "s_24",
+        "s_55"
+      ],
+      [
+        "s_24",
+        "s_56"
+      ],
+      [
+        "s_24",
+        "s_57"
+      ],
+      [
+        "s_24",
+        "s_62"
+      ],
+      [
+        "s_24",
+        "s_63"
+      ],
+      [
+        "s_24",
+        "s_64"
+      ],
+      [
+        "s_24",
+        "s_65"
+      ],
+      [
+        "s_25",
+        "s_26"
+      ],
+      [
+        "s_25",
+        "s_27"
+      ],
+      [
+        "s_25",
+        "s_28"
+      ],
+      [
+        "s_25",
+        "s_29"
+      ],
+      [
+        "s_25",
+        "s_30"
+      ],
+      [
+        "s_25",
+        "s_31"
+      ],
+      [
+        "s_25",
+        "s_32"
+      ],
+      [
+        "s_25",
+        "s_33"
+      ],
+      [
+        "s_25",
+        "s_34"
+      ],
+      [
+        "s_25",
+        "s_38"
+      ],
+      [
+        "s_25",
+        "s_39"
+      ],
+      [
+        "s_25",
+        "s_58"
+      ],
+      [
+        "s_25",
+        "s_59"
+      ],
+      [
+        "s_25",
+        "s_60"
+      ],
+      [
+        "s_25",
+        "s_61"
+      ],
+      [
+        "s_25",
+        "s_62"
+      ],
+      [
+        "s_25",
+        "s_63"
+      ],
+      [
+        "s_25",
+        "s_64"
+      ],
+      [
+        "s_26",
+        "s_27"
+      ],
+      [
+        "s_26",
+        "s_28"
+      ],
+      [
+        "s_26",
+        "s_29"
+      ],
+      [
+        "s_26",
+        "s_30"
+      ],
+      [
+        "s_26",
+        "s_31"
+      ],
+      [
+        "s_26",
+        "s_32"
+      ],
+      [
+        "s_26",
+        "s_33"
+      ],
+      [
+        "s_26",
+        "s_34"
+      ],
+      [
+        "s_26",
+        "s_35"
+      ],
+      [
+        "s_26",
+        "s_38"
+      ],
+      [
+        "s_26",
+        "s_39"
+      ],
+      [
+        "s_26",
+        "s_46"
+      ],
+      [
+        "s_26",
+        "s_58"
+      ],
+      [
+        "s_26",
+        "s_59"
+      ],
+      [
+        "s_26",
+        "s_60"
+      ],
+      [
+        "s_26",
+        "s_61"
+      ],
+      [
+        "s_26",
+        "s_62"
+      ],
+      [
+        "s_26",
+        "s_63"
+      ],
+      [
+        "s_27",
+        "s_28"
+      ],
+      [
+        "s_27",
+        "s_29"
+      ],
+      [
+        "s_27",
+        "s_30"
+      ],
+      [
+        "s_27",
+        "s_31"
+      ],
+      [
+        "s_27",
+        "s_32"
+      ],
+      [
+        "s_27",
+        "s_33"
+      ],
+      [
+        "s_27",
+        "s_34"
+      ],
+      [
+        "s_27",
+        "s_35"
+      ],
+      [
+        "s_27",
+        "s_38"
+      ],
+      [
+        "s_27",
+        "s_39"
+      ],
+      [
+        "s_27",
+        "s_40"
+      ],
+      [
+        "s_27",
+        "s_46"
+      ],
+      [
+        "s_27",
+        "s_47"
+      ],
+      [
+        "s_27",
+        "s_58"
+      ],
+      [
+        "s_27",
+        "s_59"
+      ],
+      [
+        "s_27",
+        "s_60"
+      ],
+      [
+        "s_27",
+        "s_61"
+      ],
+      [
+        "s_27",
+        "s_62"
+      ],
+      [
+        "s_27",
+        "s_63"
+      ],
+      [
+        "s_27",
+        "s_64"
+      ],
+      [
+        "s_27",
+        "s_65"
+      ],
+      [
+        "s_28",
+        "s_29"
+      ],
+      [
+        "s_28",
+        "s_30"
+      ],
+      [
+        "s_28",
+        "s_31"
+      ],
+      [
+        "s_28",
+        "s_32"
+      ],
+      [
+        "s_28",
+        "s_33"
+      ],
+      [
+        "s_28",
+        "s_34"
+      ],
+      [
+        "s_28",
+        "s_35"
+      ],
+      [
+        "s_28",
+        "s_38"
+      ],
+      [
+        "s_28",
+        "s_39"
+      ],
+      [
+        "s_28",
+        "s_40"
+      ],
+      [
+        "s_28",
+        "s_41"
+      ],
+      [
+        "s_28",
+        "s_46"
+      ],
+      [
+        "s_28",
+        "s_58"
+      ],
+      [
+        "s_28",
+        "s_59"
+      ],
+      [
+        "s_28",
+        "s_60"
+      ],
+      [
+        "s_28",
+        "s_61"
+      ],
+      [
+        "s_28",
+        "s_62"
+      ],
+      [
+        "s_28",
+        "s_63"
+      ],
+      [
+        "s_28",
+        "s_64"
+      ],
+      [
+        "s_28",
+        "s_65"
+      ],
+      [
+        "s_29",
+        "s_30"
+      ],
+      [
+        "s_29",
+        "s_31"
+      ],
+      [
+        "s_29",
+        "s_32"
+      ],
+      [
+        "s_29",
+        "s_33"
+      ],
+      [
+        "s_29",
+        "s_34"
+      ],
+      [
+        "s_29",
+        "s_35"
+      ],
+      [
+        "s_29",
+        "s_38"
+      ],
+      [
+        "s_29",
+        "s_39"
+      ],
+      [
+        "s_29",
+        "s_40"
+      ],
+      [
+        "s_29",
+        "s_46"
+      ],
+      [
+        "s_29",
+        "s_58"
+      ],
+      [
+        "s_29",
+        "s_59"
+      ],
+      [
+        "s_29",
+        "s_60"
+      ],
+      [
+        "s_29",
+        "s_61"
+      ],
+      [
+        "s_30",
+        "s_31"
+      ],
+      [
+        "s_30",
+        "s_32"
+      ],
+      [
+        "s_30",
+        "s_33"
+      ],
+      [
+        "s_30",
+        "s_34"
+      ],
+      [
+        "s_30",
+        "s_35"
+      ],
+      [
+        "s_30",
+        "s_38"
+      ],
+      [
+        "s_30",
+        "s_39"
+      ],
+      [
+        "s_30",
+        "s_40"
+      ],
+      [
+        "s_30",
+        "s_58"
+      ],
+      [
+        "s_30",
+        "s_59"
+      ],
+      [
+        "s_30",
+        "s_60"
+      ],
+      [
+        "s_30",
+        "s_61"
+      ],
+      [
+        "s_30",
+        "s_62"
+      ],
+      [
+        "s_30",
+        "s_63"
+      ],
+      [
+        "s_30",
+        "s_64"
+      ],
+      [
+        "s_31",
+        "s_32"
+      ],
+      [
+        "s_31",
+        "s_33"
+      ],
+      [
+        "s_31",
+        "s_34"
+      ],
+      [
+        "s_31",
+        "s_38"
+      ],
+      [
+        "s_31",
+        "s_39"
+      ],
+      [
+        "s_31",
+        "s_40"
+      ],
+      [
+        "s_31",
+        "s_41"
+      ],
+      [
+        "s_31",
+        "s_58"
+      ],
+      [
+        "s_31",
+        "s_59"
+      ],
+      [
+        "s_31",
+        "s_60"
+      ],
+      [
+        "s_31",
+        "s_61"
+      ],
+      [
+        "s_31",
+        "s_62"
+      ],
+      [
+        "s_31",
+        "s_63"
+      ],
+      [
+        "s_31",
+        "s_64"
+      ],
+      [
+        "s_32",
+        "s_33"
+      ],
+      [
+        "s_32",
+        "s_34"
+      ],
+      [
+        "s_32",
+        "s_35"
+      ],
+      [
+        "s_32",
+        "s_38"
+      ],
+      [
+        "s_32",
+        "s_39"
+      ],
+      [
+        "s_32",
+        "s_40"
+      ],
+      [
+        "s_32",
+        "s_58"
+      ],
+      [
+        "s_32",
+        "s_59"
+      ],
+      [
+        "s_32",
+        "s_60"
+      ],
+      [
+        "s_32",
+        "s_61"
+      ],
+      [
+        "s_33",
+        "s_34"
+      ],
+      [
+        "s_33",
+        "s_35"
+      ],
+      [
+        "s_33",
+        "s_58"
+      ],
+      [
+        "s_33",
+        "s_59"
+      ],
+      [
+        "s_33",
+        "s_60"
+      ],
+      [
+        "s_34",
+        "s_35"
+      ],
+      [
+        "s_34",
+        "s_58"
+      ],
+      [
+        "s_36",
+        "s_37"
+      ],
+      [
+        "s_36",
+        "s_38"
+      ],
+      [
+        "s_36",
+        "s_39"
+      ],
+      [
+        "s_36",
+        "s_46"
+      ],
+      [
+        "s_36",
+        "s_47"
+      ],
+      [
+        "s_37",
+        "s_38"
+      ],
+      [
+        "s_37",
+        "s_39"
+      ],
+      [
+        "s_37",
+        "s_46"
+      ],
+      [
+        "s_37",
+        "s_47"
+      ],
+      [
+        "s_38",
+        "s_39"
+      ],
+      [
+        "s_38",
+        "s_40"
+      ],
+      [
+        "s_38",
+        "s_41"
+      ],
+      [
+        "s_38",
+        "s_46"
+      ],
+      [
+        "s_38",
+        "s_47"
+      ],
+      [
+        "s_38",
+        "s_58"
+      ],
+      [
+        "s_38",
+        "s_59"
+      ],
+      [
+        "s_38",
+        "s_60"
+      ],
+      [
+        "s_38",
+        "s_61"
+      ],
+      [
+        "s_38",
+        "s_62"
+      ],
+      [
+        "s_38",
+        "s_63"
+      ],
+      [
+        "s_38",
+        "s_64"
+      ],
+      [
+        "s_38",
+        "s_65"
+      ],
+      [
+        "s_39",
+        "s_40"
+      ],
+      [
+        "s_39",
+        "s_41"
+      ],
+      [
+        "s_39",
+        "s_46"
+      ],
+      [
+        "s_39",
+        "s_47"
+      ],
+      [
+        "s_39",
+        "s_58"
+      ],
+      [
+        "s_39",
+        "s_59"
+      ],
+      [
+        "s_39",
+        "s_60"
+      ],
+      [
+        "s_39",
+        "s_61"
+      ],
+      [
+        "s_39",
+        "s_62"
+      ],
+      [
+        "s_39",
+        "s_63"
+      ],
+      [
+        "s_39",
+        "s_64"
+      ],
+      [
+        "s_39",
+        "s_65"
+      ],
+      [
+        "s_39",
+        "s_66"
+      ],
+      [
+        "s_39",
+        "s_67"
+      ],
+      [
+        "s_40",
+        "s_41"
+      ],
+      [
+        "s_40",
+        "s_43"
+      ],
+      [
+        "s_40",
+        "s_44"
+      ],
+      [
+        "s_40",
+        "s_56"
+      ],
+      [
+        "s_40",
+        "s_58"
+      ],
+      [
+        "s_40",
+        "s_59"
+      ],
+      [
+        "s_40",
+        "s_60"
+      ],
+      [
+        "s_40",
+        "s_61"
+      ],
+      [
+        "s_40",
+        "s_62"
+      ],
+      [
+        "s_40",
+        "s_63"
+      ],
+      [
+        "s_40",
+        "s_64"
+      ],
+      [
+        "s_40",
+        "s_65"
+      ],
+      [
+        "s_40",
+        "s_66"
+      ],
+      [
+        "s_40",
+        "s_67"
+      ],
+      [
+        "s_41",
+        "s_42"
+      ],
+      [
+        "s_41",
+        "s_43"
+      ],
+      [
+        "s_41",
+        "s_44"
+      ],
+      [
+        "s_41",
+        "s_45"
+      ],
+      [
+        "s_41",
+        "s_59"
+      ],
+      [
+        "s_41",
+        "s_60"
+      ],
+      [
+        "s_41",
+        "s_61"
+      ],
+      [
+        "s_41",
+        "s_62"
+      ],
+      [
+        "s_41",
+        "s_63"
+      ],
+      [
+        "s_41",
+        "s_64"
+      ],
+      [
+        "s_41",
+        "s_65"
+      ],
+      [
+        "s_41",
+        "s_66"
+      ],
+      [
+        "s_41",
+        "s_67"
+      ],
+      [
+        "s_42",
+        "s_43"
+      ],
+      [
+        "s_42",
+        "s_44"
+      ],
+      [
+        "s_42",
+        "s_45"
+      ],
+      [
+        "s_43",
+        "s_44"
+      ],
+      [
+        "s_43",
+        "s_45"
+      ],
+      [
+        "s_44",
+        "s_45"
+      ],
+      [
+        "s_46",
+        "s_47"
+      ],
+      [
+        "s_46",
+        "s_58"
+      ],
+      [
+        "s_46",
+        "s_59"
+      ],
+      [
+        "s_46",
+        "s_60"
+      ],
+      [
+        "s_46",
+        "s_61"
+      ],
+      [
+        "s_46",
+        "s_62"
+      ],
+      [
+        "s_46",
+        "s_63"
+      ],
+      [
+        "s_48",
+        "s_49"
+      ],
+      [
+        "s_48",
+        "s_50"
+      ],
+      [
+        "s_48",
+        "s_51"
+      ],
+      [
+        "s_48",
+        "s_52"
+      ],
+      [
+        "s_48",
+        "s_53"
+      ],
+      [
+        "s_48",
+        "s_56"
+      ],
+      [
+        "s_48",
+        "s_57"
+      ],
+      [
+        "s_48",
+        "s_70"
+      ],
+      [
+        "s_49",
+        "s_50"
+      ],
+      [
+        "s_49",
+        "s_51"
+      ],
+      [
+        "s_49",
+        "s_52"
+      ],
+      [
+        "s_49",
+        "s_53"
+      ],
+      [
+        "s_49",
+        "s_54"
+      ],
+      [
+        "s_49",
+        "s_56"
+      ],
+      [
+        "s_49",
+        "s_57"
+      ],
+      [
+        "s_49",
+        "s_70"
+      ],
+      [
+        "s_50",
+        "s_51"
+      ],
+      [
+        "s_50",
+        "s_52"
+      ],
+      [
+        "s_50",
+        "s_53"
+      ],
+      [
+        "s_50",
+        "s_54"
+      ],
+      [
+        "s_50",
+        "s_55"
+      ],
+      [
+        "s_50",
+        "s_56"
+      ],
+      [
+        "s_50",
+        "s_57"
+      ],
+      [
+        "s_50",
+        "s_70"
+      ],
+      [
+        "s_51",
+        "s_52"
+      ],
+      [
+        "s_51",
+        "s_53"
+      ],
+      [
+        "s_51",
+        "s_54"
+      ],
+      [
+        "s_51",
+        "s_55"
+      ],
+      [
+        "s_51",
+        "s_56"
+      ],
+      [
+        "s_51",
+        "s_57"
+      ],
+      [
+        "s_51",
+        "s_70"
+      ],
+      [
+        "s_52",
+        "s_53"
+      ],
+      [
+        "s_52",
+        "s_54"
+      ],
+      [
+        "s_52",
+        "s_55"
+      ],
+      [
+        "s_52",
+        "s_70"
+      ],
+      [
+        "s_53",
+        "s_54"
+      ],
+      [
+        "s_53",
+        "s_55"
+      ],
+      [
+        "s_53",
+        "s_56"
+      ],
+      [
+        "s_53",
+        "s_57"
+      ],
+      [
+        "s_53",
+        "s_60"
+      ],
+      [
+        "s_53",
+        "s_61"
+      ],
+      [
+        "s_53",
+        "s_62"
+      ],
+      [
+        "s_53",
+        "s_64"
+      ],
+      [
+        "s_53",
+        "s_70"
+      ],
+      [
+        "s_54",
+        "s_55"
+      ],
+      [
+        "s_54",
+        "s_56"
+      ],
+      [
+        "s_54",
+        "s_57"
+      ],
+      [
+        "s_54",
+        "s_60"
+      ],
+      [
+        "s_54",
+        "s_61"
+      ],
+      [
+        "s_54",
+        "s_62"
+      ],
+      [
+        "s_54",
+        "s_63"
+      ],
+      [
+        "s_54",
+        "s_64"
+      ],
+      [
+        "s_54",
+        "s_65"
+      ],
+      [
+        "s_54",
+        "s_69"
+      ],
+      [
+        "s_54",
+        "s_70"
+      ],
+      [
+        "s_55",
+        "s_56"
+      ],
+      [
+        "s_55",
+        "s_57"
+      ],
+      [
+        "s_55",
+        "s_59"
+      ],
+      [
+        "s_55",
+        "s_60"
+      ],
+      [
+        "s_55",
+        "s_61"
+      ],
+      [
+        "s_55",
+        "s_62"
+      ],
+      [
+        "s_55",
+        "s_63"
+      ],
+      [
+        "s_55",
+        "s_64"
+      ],
+      [
+        "s_55",
+        "s_65"
+      ],
+      [
+        "s_55",
+        "s_66"
+      ],
+      [
+        "s_55",
+        "s_68"
+      ],
+      [
+        "s_55",
+        "s_69"
+      ],
+      [
+        "s_56",
+        "s_57"
+      ],
+      [
+        "s_56",
+        "s_60"
+      ],
+      [
+        "s_56",
+        "s_61"
+      ],
+      [
+        "s_56",
+        "s_62"
+      ],
+      [
+        "s_56",
+        "s_63"
+      ],
+      [
+        "s_56",
+        "s_64"
+      ],
+      [
+        "s_56",
+        "s_65"
+      ],
+      [
+        "s_56",
+        "s_70"
+      ],
+      [
+        "s_57",
+        "s_61"
+      ],
+      [
+        "s_57",
+        "s_62"
+      ],
+      [
+        "s_57",
+        "s_63"
+      ],
+      [
+        "s_57",
+        "s_64"
+      ],
+      [
+        "s_57",
+        "s_70"
+      ],
+      [
+        "s_58",
+        "s_59"
+      ],
+      [
+        "s_58",
+        "s_60"
+      ],
+      [
+        "s_58",
+        "s_61"
+      ],
+      [
+        "s_58",
+        "s_62"
+      ],
+      [
+        "s_58",
+        "s_63"
+      ],
+      [
+        "s_58",
+        "s_64"
+      ],
+      [
+        "s_58",
+        "s_65"
+      ],
+      [
+        "s_59",
+        "s_60"
+      ],
+      [
+        "s_59",
+        "s_61"
+      ],
+      [
+        "s_59",
+        "s_62"
+      ],
+      [
+        "s_59",
+        "s_63"
+      ],
+      [
+        "s_59",
+        "s_64"
+      ],
+      [
+        "s_59",
+        "s_65"
+      ],
+      [
+        "s_59",
+        "s_66"
+      ],
+      [
+        "s_60",
+        "s_61"
+      ],
+      [
+        "s_60",
+        "s_62"
+      ],
+      [
+        "s_60",
+        "s_63"
+      ],
+      [
+        "s_60",
+        "s_64"
+      ],
+      [
+        "s_60",
+        "s_65"
+      ],
+      [
+        "s_60",
+        "s_66"
+      ],
+      [
+        "s_60",
+        "s_67"
+      ],
+      [
+        "s_60",
+        "s_69"
+      ],
+      [
+        "s_61",
+        "s_62"
+      ],
+      [
+        "s_61",
+        "s_63"
+      ],
+      [
+        "s_61",
+        "s_64"
+      ],
+      [
+        "s_61",
+        "s_65"
+      ],
+      [
+        "s_61",
+        "s_66"
+      ],
+      [
+        "s_61",
+        "s_67"
+      ],
+      [
+        "s_61",
+        "s_68"
+      ],
+      [
+        "s_61",
+        "s_69"
+      ],
+      [
+        "s_62",
+        "s_63"
+      ],
+      [
+        "s_62",
+        "s_64"
+      ],
+      [
+        "s_62",
+        "s_65"
+      ],
+      [
+        "s_62",
+        "s_66"
+      ],
+      [
+        "s_62",
+        "s_67"
+      ],
+      [
+        "s_62",
+        "s_68"
+      ],
+      [
+        "s_62",
+        "s_69"
+      ],
+      [
+        "s_63",
+        "s_64"
+      ],
+      [
+        "s_63",
+        "s_65"
+      ],
+      [
+        "s_63",
+        "s_66"
+      ],
+      [
+        "s_63",
+        "s_67"
+      ],
+      [
+        "s_63",
+        "s_68"
+      ],
+      [
+        "s_63",
+        "s_69"
+      ],
+      [
+        "s_64",
+        "s_65"
+      ],
+      [
+        "s_64",
+        "s_66"
+      ],
+      [
+        "s_64",
+        "s_67"
+      ],
+      [
+        "s_64",
+        "s_68"
+      ],
+      [
+        "s_64",
+        "s_69"
+      ],
+      [
+        "s_65",
+        "s_66"
+      ],
+      [
+        "s_65",
+        "s_67"
+      ],
+      [
+        "s_65",
+        "s_68"
+      ],
+      [
+        "s_65",
+        "s_69"
+      ],
+      [
+        "s_66",
+        "s_67"
+      ],
+      [
+        "s_66",
+        "s_68"
+      ],
+      [
+        "s_66",
+        "s_69"
+      ],
+      [
+        "s_67",
+        "s_68"
+      ],
+      [
+        "s_67",
+        "s_69"
+      ],
+      [
+        "s_68",
+        "s_69"
+      ]
+    ]
+  },
+  "suggestedFixes": []
+}

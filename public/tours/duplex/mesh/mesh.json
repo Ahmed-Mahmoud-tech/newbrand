@@ -1,0 +1,96 @@
+{
+  "tier": "A",
+  "surface": "poisson",
+  "lods": [
+    {
+      "lod": 3,
+      "chunks": [
+        "model.glb"
+      ],
+      "tris": 595653,
+      "bytes": 31176680,
+      "textured": true,
+      "atlasSize": 4096,
+      "atlasCount": 4,
+      "regions": [
+        {
+          "region": 0,
+          "triangles": 144375,
+          "surfaceAreaM2": 88.79417919134946,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 2.300553304929657,
+          "seamStepAcrossSources": 24.38,
+          "seamStepWithinSource": 0.926,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 10368462,
+          "observedTexels": 10294626,
+          "unseenTexels": 73836,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 2325748,
+          "sweepsInReach": 37
+        },
+        {
+          "region": 1,
+          "triangles": 141963,
+          "surfaceAreaM2": 88.79262676130759,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 2.300533194018635,
+          "seamStepAcrossSources": 12.493,
+          "seamStepWithinSource": 0.981,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 11660352,
+          "observedTexels": 11587533,
+          "unseenTexels": 72819,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 2471118,
+          "sweepsInReach": 37
+        },
+        {
+          "region": 2,
+          "triangles": 151620,
+          "surfaceAreaM2": 88.79214457761614,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 2.3005269475478736,
+          "seamStepAcrossSources": 30.834,
+          "seamStepWithinSource": 1.246,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 11045572,
+          "observedTexels": 10963311,
+          "unseenTexels": 82261,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 2161265,
+          "sweepsInReach": 37
+        },
+        {
+          "region": 3,
+          "triangles": 157695,
+          "surfaceAreaM2": 88.79407823807836,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 2.3005519971387094,
+          "seamStepAcrossSources": 36.096,
+          "seamStepWithinSource": 0.755,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 11075634,
+          "observedTexels": 10897587,
+          "unseenTexels": 178047,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 3807436,
+          "sweepsInReach": 37
+        }
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      27.05169105529785,
+      -0.03973960876464844,
+      -24.261577606201172
+    ],
+    "max": [
+      39.80889892578125,
+      5.505751132965088,
+      -12.25886058807373
+    ]
+  },
+  "voxel": 0.05
+}

@@ -1,0 +1,454 @@
+{
+  "source": "model",
+  "sweeps": [
+    {
+      "index": 0,
+      "sweep_id": "s_00",
+      "file": "Camera.001.webp",
+      "status": "registered",
+      "position": [
+        0.1,
+        1.4,
+        3.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 1,
+      "sweep_id": "s_01",
+      "file": "Camera.002.webp",
+      "status": "registered",
+      "position": [
+        1.4,
+        1.4,
+        3.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 2,
+      "sweep_id": "s_02",
+      "file": "Camera.003.webp",
+      "status": "registered",
+      "position": [
+        1.0,
+        1.4,
+        1.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 3,
+      "sweep_id": "s_03",
+      "file": "Camera.004.webp",
+      "status": "registered",
+      "position": [
+        -0.2,
+        1.4,
+        0.2
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 4,
+      "sweep_id": "s_04",
+      "file": "Camera.005.webp",
+      "status": "registered",
+      "position": [
+        -1.3,
+        1.4,
+        0.8
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 5,
+      "sweep_id": "s_05",
+      "file": "Camera.006.webp",
+      "status": "registered",
+      "position": [
+        -0.5,
+        1.4,
+        1.8
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 6,
+      "sweep_id": "s_06",
+      "file": "Camera.007.webp",
+      "status": "registered",
+      "position": [
+        -1.4,
+        1.4,
+        3.0
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0022
+    },
+    {
+      "index": 7,
+      "sweep_id": "s_07",
+      "file": "Camera.008.webp",
+      "status": "registered",
+      "position": [
+        -1.3,
+        1.4,
+        -0.8
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 8,
+      "sweep_id": "s_08",
+      "file": "Camera.009.webp",
+      "status": "registered",
+      "position": [
+        0.0,
+        1.4,
+        -1.6
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 9,
+      "sweep_id": "s_09",
+      "file": "Camera.010.webp",
+      "status": "registered",
+      "position": [
+        1.3,
+        1.4,
+        -1.1
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    },
+    {
+      "index": 10,
+      "sweep_id": "s_10",
+      "file": "Camera.011.webp",
+      "status": "registered",
+      "position": [
+        1.4,
+        1.4,
+        -2.8
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0117
+    },
+    {
+      "index": 11,
+      "sweep_id": "s_11",
+      "file": "Camera.012.webp",
+      "status": "registered",
+      "position": [
+        -1.5,
+        1.4117,
+        -2.5
+      ],
+      "yaw_offset": 0.0,
+      "confidence": 1.0,
+      "floor": 0,
+      "floor_y": 0.0115
+    }
+  ],
+  "graph": {
+    "edges": [
+      [
+        "s_00",
+        "s_01"
+      ],
+      [
+        "s_00",
+        "s_02"
+      ],
+      [
+        "s_00",
+        "s_03"
+      ],
+      [
+        "s_00",
+        "s_04"
+      ],
+      [
+        "s_00",
+        "s_05"
+      ],
+      [
+        "s_00",
+        "s_06"
+      ],
+      [
+        "s_00",
+        "s_07"
+      ],
+      [
+        "s_00",
+        "s_08"
+      ],
+      [
+        "s_00",
+        "s_09"
+      ],
+      [
+        "s_00",
+        "s_10"
+      ],
+      [
+        "s_00",
+        "s_11"
+      ],
+      [
+        "s_01",
+        "s_02"
+      ],
+      [
+        "s_01",
+        "s_03"
+      ],
+      [
+        "s_01",
+        "s_04"
+      ],
+      [
+        "s_01",
+        "s_05"
+      ],
+      [
+        "s_01",
+        "s_06"
+      ],
+      [
+        "s_01",
+        "s_07"
+      ],
+      [
+        "s_01",
+        "s_08"
+      ],
+      [
+        "s_01",
+        "s_09"
+      ],
+      [
+        "s_01",
+        "s_10"
+      ],
+      [
+        "s_01",
+        "s_11"
+      ],
+      [
+        "s_02",
+        "s_03"
+      ],
+      [
+        "s_02",
+        "s_04"
+      ],
+      [
+        "s_02",
+        "s_05"
+      ],
+      [
+        "s_02",
+        "s_06"
+      ],
+      [
+        "s_02",
+        "s_07"
+      ],
+      [
+        "s_02",
+        "s_08"
+      ],
+      [
+        "s_02",
+        "s_09"
+      ],
+      [
+        "s_02",
+        "s_10"
+      ],
+      [
+        "s_02",
+        "s_11"
+      ],
+      [
+        "s_03",
+        "s_04"
+      ],
+      [
+        "s_03",
+        "s_05"
+      ],
+      [
+        "s_03",
+        "s_06"
+      ],
+      [
+        "s_03",
+        "s_07"
+      ],
+      [
+        "s_03",
+        "s_08"
+      ],
+      [
+        "s_03",
+        "s_09"
+      ],
+      [
+        "s_03",
+        "s_10"
+      ],
+      [
+        "s_03",
+        "s_11"
+      ],
+      [
+        "s_04",
+        "s_05"
+      ],
+      [
+        "s_04",
+        "s_06"
+      ],
+      [
+        "s_04",
+        "s_07"
+      ],
+      [
+        "s_04",
+        "s_08"
+      ],
+      [
+        "s_04",
+        "s_09"
+      ],
+      [
+        "s_04",
+        "s_10"
+      ],
+      [
+        "s_04",
+        "s_11"
+      ],
+      [
+        "s_05",
+        "s_06"
+      ],
+      [
+        "s_05",
+        "s_07"
+      ],
+      [
+        "s_05",
+        "s_08"
+      ],
+      [
+        "s_05",
+        "s_09"
+      ],
+      [
+        "s_05",
+        "s_10"
+      ],
+      [
+        "s_05",
+        "s_11"
+      ],
+      [
+        "s_06",
+        "s_07"
+      ],
+      [
+        "s_06",
+        "s_08"
+      ],
+      [
+        "s_06",
+        "s_09"
+      ],
+      [
+        "s_06",
+        "s_10"
+      ],
+      [
+        "s_06",
+        "s_11"
+      ],
+      [
+        "s_07",
+        "s_08"
+      ],
+      [
+        "s_07",
+        "s_09"
+      ],
+      [
+        "s_07",
+        "s_10"
+      ],
+      [
+        "s_07",
+        "s_11"
+      ],
+      [
+        "s_08",
+        "s_09"
+      ],
+      [
+        "s_08",
+        "s_10"
+      ],
+      [
+        "s_08",
+        "s_11"
+      ],
+      [
+        "s_09",
+        "s_10"
+      ],
+      [
+        "s_09",
+        "s_11"
+      ],
+      [
+        "s_10",
+        "s_11"
+      ]
+    ]
+  },
+  "suggestedFixes": []
+}

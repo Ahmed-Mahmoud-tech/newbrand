@@ -16,9 +16,9 @@
     {
       "id": "s_01",
       "position": [
-        0.0,
+        0,
         1.4151544794822382,
-        0.0
+        0
       ],
       "yawOffset": -0.3316125578789224,
       "floor": 0,
@@ -35,11 +35,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_01/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "0",
       "registrationConfidence": 0.921832884097035,
       "depth": {
         "cubemap": "sweeps/s_01/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.01,
+      "label": "0"
     },
     {
       "id": "s_02",
@@ -63,11 +64,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_02/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "1",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_02/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.02,
+      "label": "1"
     },
     {
       "id": "s_03",
@@ -91,11 +93,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_03/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "2",
       "registrationConfidence": 0.37870619946091644,
       "depth": {
         "cubemap": "sweeps/s_03/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.008,
+      "label": "2"
     },
     {
       "id": "s_06",
@@ -119,11 +122,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_06/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "5",
       "registrationConfidence": 0.6765498652291105,
       "depth": {
         "cubemap": "sweeps/s_06/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.014,
+      "label": "5"
     },
     {
       "id": "s_07",
@@ -147,11 +151,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_07/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "6",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_07/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.006,
+      "label": "6"
     },
     {
       "id": "s_08",
@@ -175,11 +180,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_08/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "7",
       "registrationConfidence": 0.5768194070080862,
       "depth": {
         "cubemap": "sweeps/s_08/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.003,
+      "label": "7"
     },
     {
       "id": "s_09",
@@ -203,11 +209,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_09/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "8",
       "registrationConfidence": 0.4029649595687331,
       "depth": {
         "cubemap": "sweeps/s_09/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.074,
+      "label": "8"
     },
     {
       "id": "s_10",
@@ -231,11 +238,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_10/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "9",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_10/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.107,
+      "label": "9"
     },
     {
       "id": "s_11",
@@ -259,11 +267,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_11/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "10",
       "registrationConfidence": 0.6401617250673854,
       "depth": {
         "cubemap": "sweeps/s_11/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.086,
+      "label": "10"
     },
     {
       "id": "s_12",
@@ -287,11 +296,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_12/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "11",
       "registrationConfidence": 0.31266846361185985,
       "depth": {
         "cubemap": "sweeps/s_12/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.066,
+      "label": "11"
     },
     {
       "id": "s_13",
@@ -315,11 +325,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_13/{level}_face{f}_{x}_{y}.jpg"
       },
-      "label": "12",
       "registrationConfidence": 0.5889487870619946,
       "depth": {
         "cubemap": "sweeps/s_13/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.125,
+      "label": "12"
     }
   ],
   "graph": {
@@ -435,7 +446,7 @@
           "mesh/model.glb.gz"
         ],
         "tris": 580542,
-        "bytes": 30435195,
+        "bytes": 30447564,
         "textured": true
       },
       {
@@ -446,7 +457,7 @@
         "tris": 87077,
         "textured": true,
         "preview": true,
-        "bytes": 2789179
+        "bytes": 2790897
       }
     ],
     "bounds": {
@@ -484,10 +495,98 @@
   ],
   "customization": {
     "nadirLink": "https://www.gateverse.net",
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/",
+    "northYaw": 0.8893031602107051,
     "music": {
       "url": "custom/a01c0fda842c4774.mp3",
       "volume": 0.5,
       "loop": true
     }
+  },
+  "floorPlan": {
+    "floors": [
+      {
+        "floor": 0,
+        "y": 0.02,
+        "rings": [
+          [
+            [
+              -3.055,
+              1.894
+            ],
+            [
+              -0.701,
+              -1.013
+            ],
+            [
+              2.639,
+              1.665
+            ],
+            [
+              0.776,
+              3.989
+            ],
+            [
+              0.87,
+              4.064
+            ],
+            [
+              2.721,
+              1.754
+            ],
+            [
+              4.312,
+              3.03
+            ],
+            [
+              4.099,
+              3.296
+            ],
+            [
+              4.879,
+              3.922
+            ],
+            [
+              4.53,
+              4.357
+            ],
+            [
+              4.344,
+              4.208
+            ],
+            [
+              2.317,
+              6.736
+            ],
+            [
+              2.803,
+              7.125
+            ],
+            [
+              2.277,
+              7.781
+            ],
+            [
+              -0.519,
+              5.539
+            ],
+            [
+              0.494,
+              4.276
+            ],
+            [
+              0.338,
+              4.151
+            ],
+            [
+              0.113,
+              4.432
+            ]
+          ]
+        ],
+        "edited": true
+      }
+    ]
   }
 }

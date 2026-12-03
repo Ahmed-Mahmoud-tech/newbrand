@@ -1,0 +1,563 @@
+{
+  "pipelineVersion": "2026.09.30-inverse-warp-visibility-exposure",
+  "textureSettings": {
+    "bakeWidth": 8192,
+    "atlasSize": 4096,
+    "atlasJpegQuality": 95,
+    "material": "KHR_materials_unlit"
+  },
+  "exposureCompensation": {
+    "heldOutMedianDisagreementBefore": 0.15585225820541382,
+    "heldOutMedianDisagreementAfter": 0.15181698951615985,
+    "gainsBGR": [
+      [
+        1.0845,
+        1.0772,
+        1.0552
+      ],
+      [
+        1.0828,
+        1.0756,
+        1.0544
+      ],
+      [
+        1.0044,
+        1.0071,
+        0.9965
+      ],
+      [
+        1.0391,
+        1.0304,
+        1.0073
+      ],
+      [
+        1.061,
+        1.0544,
+        1.0275
+      ],
+      [
+        1.2291,
+        1.1841,
+        1.1567
+      ],
+      [
+        1.1937,
+        1.158,
+        1.1348
+      ],
+      [
+        1.1403,
+        1.1227,
+        1.107
+      ],
+      [
+        1.0506,
+        1.0461,
+        1.0376
+      ],
+      [
+        0.9648,
+        0.97,
+        0.9689
+      ],
+      [
+        0.9701,
+        0.9745,
+        0.9729
+      ],
+      [
+        0.9579,
+        0.9632,
+        0.9605
+      ],
+      [
+        0.9561,
+        0.9633,
+        0.9623
+      ],
+      [
+        0.9568,
+        0.9629,
+        0.9631
+      ],
+      [
+        0.9587,
+        0.9639,
+        0.9631
+      ],
+      [
+        0.9471,
+        0.9525,
+        0.9511
+      ],
+      [
+        0.943,
+        0.9499,
+        0.9498
+      ],
+      [
+        0.9344,
+        0.9407,
+        0.9408
+      ],
+      [
+        0.9322,
+        0.9394,
+        0.9406
+      ],
+      [
+        0.9395,
+        0.945,
+        0.9452
+      ],
+      [
+        0.9718,
+        0.9746,
+        0.9719
+      ],
+      [
+        0.9543,
+        0.9594,
+        0.9583
+      ],
+      [
+        0.9931,
+        0.9922,
+        0.989
+      ],
+      [
+        1.0068,
+        1.0088,
+        1.0038
+      ],
+      [
+        1.0068,
+        1.0014,
+        0.9953
+      ],
+      [
+        0.9882,
+        0.985,
+        0.9988
+      ],
+      [
+        0.9978,
+        0.9907,
+        1.0051
+      ],
+      [
+        0.9633,
+        0.9637,
+        0.9753
+      ],
+      [
+        0.9681,
+        0.9684,
+        0.9781
+      ],
+      [
+        0.9997,
+        0.9962,
+        1.0073
+      ],
+      [
+        0.9972,
+        0.9957,
+        1.0065
+      ],
+      [
+        0.9867,
+        0.9874,
+        0.9966
+      ],
+      [
+        1.0078,
+        1.0055,
+        1.0163
+      ],
+      [
+        0.9922,
+        0.9924,
+        1.0044
+      ],
+      [
+        0.9863,
+        0.9826,
+        0.995
+      ],
+      [
+        0.987,
+        0.9817,
+        0.9993
+      ],
+      [
+        1.0838,
+        1.0858,
+        1.0902
+      ],
+      [
+        1.1142,
+        1.1069,
+        1.1105
+      ],
+      [
+        1.0315,
+        1.0313,
+        1.0354
+      ],
+      [
+        0.992,
+        0.9903,
+        0.9926
+      ],
+      [
+        0.9787,
+        0.9789,
+        0.9837
+      ],
+      [
+        0.9851,
+        0.9911,
+        0.9977
+      ],
+      [
+        1.0494,
+        1.0567,
+        1.0757
+      ],
+      [
+        1.0462,
+        1.0575,
+        1.0742
+      ],
+      [
+        1.0625,
+        1.0696,
+        1.0955
+      ],
+      [
+        1.0604,
+        1.0529,
+        1.0833
+      ],
+      [
+        1.0679,
+        1.0665,
+        1.0713
+      ],
+      [
+        1.0906,
+        1.0913,
+        1.0962
+      ],
+      [
+        1.0453,
+        1.0396,
+        1.0285
+      ],
+      [
+        1.0184,
+        1.0151,
+        1.005
+      ],
+      [
+        1.0088,
+        1.0089,
+        1.0014
+      ],
+      [
+        0.9922,
+        0.9928,
+        0.9889
+      ],
+      [
+        0.9902,
+        0.9889,
+        0.9845
+      ],
+      [
+        1.0038,
+        1.0039,
+        0.9981
+      ],
+      [
+        0.9687,
+        0.9731,
+        0.9706
+      ],
+      [
+        0.9553,
+        0.9582,
+        0.9563
+      ],
+      [
+        0.9864,
+        0.9877,
+        0.9851
+      ],
+      [
+        1.0202,
+        1.0196,
+        1.0105
+      ],
+      [
+        0.9076,
+        0.9158,
+        0.9266
+      ],
+      [
+        0.9441,
+        0.9453,
+        0.9504
+      ],
+      [
+        0.9353,
+        0.9395,
+        0.944
+      ],
+      [
+        0.93,
+        0.9334,
+        0.9351
+      ],
+      [
+        0.9468,
+        0.9468,
+        0.9465
+      ],
+      [
+        0.9487,
+        0.9503,
+        0.948
+      ],
+      [
+        0.9356,
+        0.9392,
+        0.9385
+      ],
+      [
+        0.9663,
+        0.9675,
+        0.9635
+      ],
+      [
+        0.9672,
+        0.9713,
+        0.9696
+      ],
+      [
+        0.9764,
+        0.9842,
+        0.9817
+      ],
+      [
+        0.9687,
+        0.9758,
+        0.9737
+      ],
+      [
+        0.9652,
+        0.9738,
+        0.9701
+      ],
+      [
+        1.0238,
+        1.0216,
+        1.0105
+      ]
+    ]
+  },
+  "exportSettings": {
+    "lods": [
+      3
+    ],
+    "maxAtlasRegions": 8,
+    "regionAreaM2": 220.0,
+    "regionTriangleBudget": 180000,
+    "projection": "symmetric-depth-support-with-chart-coherence"
+  },
+  "sweeps": 71,
+  "surface": "poisson",
+  "depthSource": "exr",
+  "depthCacheKey": "a8698ac5c1e5c733f03f6d67380cb52e7009976e9e9379a2f9f71c1eb203ab17",
+  "depthModel": "depth-anything/Depth-Anything-V2-Small-hf",
+  "depthSize": [
+    2048,
+    1024
+  ],
+  "voxel": 0.05,
+  "truncation": 0.12,
+  "agreement": {
+    "pairs": 80,
+    "samples": 9578126,
+    "withinTruncation": 0.9051193312762852,
+    "medianAbsError": 0.0021192956907654104,
+    "p90AbsError": 0.17079336032761683,
+    "bias": -0.00031367647295754697,
+    "truncation": 0.25
+  },
+  "surfaceFilter": {
+    "points": 8728477,
+    "floating": 2569,
+    "redundant": 1485668,
+    "unsupported": 38568
+  },
+  "poissonDepth": 9,
+  "poissonCellM": 0.0587,
+  "lods": [
+    {
+      "lod": 3,
+      "chunks": [
+        "model.glb"
+      ],
+      "tris": 543151,
+      "bytes": 58867408,
+      "textured": true,
+      "atlasSize": 4096,
+      "atlasCount": 8,
+      "regions": [
+        {
+          "region": 0,
+          "triangles": 65549,
+          "surfaceAreaM2": 167.82170396405323,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.1627445439646493,
+          "seamStepAcrossSources": 34.554,
+          "seamStepWithinSource": 2.391,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 10989178,
+          "observedTexels": 10373781,
+          "unseenTexels": 615397,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 699686,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 1,
+          "triangles": 41341,
+          "surfaceAreaM2": 167.8531451841468,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.163040798524916,
+          "seamStepAcrossSources": 39.869,
+          "seamStepWithinSource": 2.286,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 12314215,
+          "observedTexels": 12260541,
+          "unseenTexels": 53674,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 1488814,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 2,
+          "triangles": 101356,
+          "surfaceAreaM2": 167.85590906523615,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.163066839838145,
+          "seamStepAcrossSources": 30.618,
+          "seamStepWithinSource": 3.247,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 8924072,
+          "observedTexels": 8375244,
+          "unseenTexels": 548828,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 125543,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 3,
+          "triangles": 64575,
+          "surfaceAreaM2": 167.820448087672,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.1627327099065092,
+          "seamStepAcrossSources": 32.202,
+          "seamStepWithinSource": 2.893,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 10808706,
+          "observedTexels": 9997022,
+          "unseenTexels": 811684,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 888311,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 4,
+          "triangles": 70841,
+          "surfaceAreaM2": 167.82630868151864,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.162787933600192,
+          "seamStepAcrossSources": 26.686,
+          "seamStepWithinSource": 2.639,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 10117465,
+          "observedTexels": 9419198,
+          "unseenTexels": 698267,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 883335,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 5,
+          "triangles": 75292,
+          "surfaceAreaM2": 167.8503076196033,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.16301406274245,
+          "seamStepAcrossSources": 30.14,
+          "seamStepWithinSource": 2.322,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 10084440,
+          "observedTexels": 9789630,
+          "unseenTexels": 294810,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 897852,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 6,
+          "triangles": 61874,
+          "surfaceAreaM2": 167.82568056530067,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.1627820149803125,
+          "seamStepAcrossSources": 35.732,
+          "seamStepWithinSource": 2.563,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 11129828,
+          "observedTexels": 10240431,
+          "unseenTexels": 889397,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 714439,
+          "sweepsInReach": 71
+        },
+        {
+          "region": 7,
+          "triangles": 62323,
+          "surfaceAreaM2": 167.8474985088151,
+          "atlasSize": 4096,
+          "idealMmPerTexel": 3.162987594831164,
+          "seamStepAcrossSources": 35.979,
+          "seamStepWithinSource": 1.205,
+          "projection": "symmetric-depth-chart-coherent",
+          "rasterizedTexels": 12076546,
+          "observedTexels": 11880937,
+          "unseenTexels": 195609,
+          "fabricatedTexels": 0,
+          "coherentSourceTexels": 2151944,
+          "sweepsInReach": 71
+        }
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -12.494199752807617,
+      -0.5332784652709961,
+      -9.523575782775879
+    ],
+    "max": [
+      14.177274703979492,
+      5.521076202392578,
+      14.206741333007812
+    ]
+  },
+  "seconds": 2383.8
+}

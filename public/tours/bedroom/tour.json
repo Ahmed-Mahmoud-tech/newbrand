@@ -1,0 +1,604 @@
+{
+  "version": 3,
+  "tour": {
+    "id": "master-black-white-bedroom",
+    "name": "Master Bedroom",
+    "startSweep": "s_11",
+    "startRotation": [
+      0,
+      -0.0030762958098460302,
+      0
+    ],
+    "watermark": false
+  },
+  "assetBase": "./",
+  "sweeps": [
+    {
+      "id": "s_00",
+      "position": [
+        -6.9,
+        1.4,
+        1.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_00/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_00/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "1"
+    },
+    {
+      "id": "s_02",
+      "position": [
+        -7.4,
+        1.4,
+        -0.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_02/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_02/depth_{f}.raw.gz"
+      },
+      "floorY": -0.002,
+      "label": "3"
+    },
+    {
+      "id": "s_03",
+      "position": [
+        -6.4,
+        1.4,
+        -0.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_03/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_03/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "4"
+    },
+    {
+      "id": "s_05",
+      "position": [
+        -8.8,
+        1.4,
+        -1.6
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_05/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_05/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "6"
+    },
+    {
+      "id": "s_07",
+      "position": [
+        -9.8,
+        1.4,
+        0.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_07/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_07/depth_{f}.raw.gz"
+      },
+      "floorY": 0.002,
+      "label": "8"
+    },
+    {
+      "id": "s_11",
+      "position": [
+        -11,
+        1.4,
+        2.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_11/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_11/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "12"
+    },
+    {
+      "id": "s_13",
+      "position": [
+        -11.5,
+        1.4,
+        0.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_13/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_13/depth_{f}.raw.gz"
+      },
+      "floorY": 0.002,
+      "label": "14"
+    },
+    {
+      "id": "s_15",
+      "position": [
+        -12.6,
+        1.4,
+        -1.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_15/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_15/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "16"
+    },
+    {
+      "id": "s_17",
+      "position": [
+        -12.9,
+        1.4,
+        2.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_17/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_17/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "18"
+    },
+    {
+      "id": "s_18",
+      "position": [
+        -8.3,
+        1.4,
+        2.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.4001579284667969,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_18/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_18/depth_{f}.raw.gz"
+      },
+      "floorY": -0.001,
+      "label": "19"
+    }
+  ],
+  "graph": {
+    "edges": [
+      [
+        "s_00",
+        "s_17"
+      ],
+      [
+        "s_00",
+        "s_18"
+      ],
+      [
+        "s_00",
+        "s_15"
+      ],
+      [
+        "s_00",
+        "s_13"
+      ],
+      [
+        "s_00",
+        "s_11"
+      ],
+      [
+        "s_00",
+        "s_07"
+      ],
+      [
+        "s_00",
+        "s_05"
+      ],
+      [
+        "s_00",
+        "s_03"
+      ],
+      [
+        "s_00",
+        "s_02"
+      ],
+      [
+        "s_02",
+        "s_18"
+      ],
+      [
+        "s_02",
+        "s_17"
+      ],
+      [
+        "s_02",
+        "s_15"
+      ],
+      [
+        "s_02",
+        "s_13"
+      ],
+      [
+        "s_02",
+        "s_11"
+      ],
+      [
+        "s_02",
+        "s_07"
+      ],
+      [
+        "s_02",
+        "s_05"
+      ],
+      [
+        "s_02",
+        "s_03"
+      ],
+      [
+        "s_03",
+        "s_18"
+      ],
+      [
+        "s_03",
+        "s_17"
+      ],
+      [
+        "s_03",
+        "s_15"
+      ],
+      [
+        "s_03",
+        "s_13"
+      ],
+      [
+        "s_03",
+        "s_11"
+      ],
+      [
+        "s_03",
+        "s_07"
+      ],
+      [
+        "s_03",
+        "s_05"
+      ],
+      [
+        "s_05",
+        "s_18"
+      ],
+      [
+        "s_05",
+        "s_17"
+      ],
+      [
+        "s_05",
+        "s_15"
+      ],
+      [
+        "s_05",
+        "s_13"
+      ],
+      [
+        "s_05",
+        "s_11"
+      ],
+      [
+        "s_05",
+        "s_07"
+      ],
+      [
+        "s_07",
+        "s_18"
+      ],
+      [
+        "s_07",
+        "s_17"
+      ],
+      [
+        "s_07",
+        "s_15"
+      ],
+      [
+        "s_07",
+        "s_13"
+      ],
+      [
+        "s_07",
+        "s_11"
+      ],
+      [
+        "s_11",
+        "s_18"
+      ],
+      [
+        "s_11",
+        "s_17"
+      ],
+      [
+        "s_11",
+        "s_15"
+      ],
+      [
+        "s_11",
+        "s_13"
+      ],
+      [
+        "s_13",
+        "s_18"
+      ],
+      [
+        "s_13",
+        "s_17"
+      ],
+      [
+        "s_13",
+        "s_15"
+      ],
+      [
+        "s_15",
+        "s_18"
+      ],
+      [
+        "s_15",
+        "s_17"
+      ],
+      [
+        "s_17",
+        "s_18"
+      ]
+    ]
+  },
+  "rooms": [],
+  "tags": [],
+  "reel": [],
+  "mesh": {
+    "tier": "A",
+    "surface": "poisson",
+    "lods": [
+      {
+        "lod": 3,
+        "chunks": [
+          "mesh/model.glb.gz"
+        ],
+        "tris": 585464,
+        "bytes": 24076916,
+        "textured": true
+      },
+      {
+        "lod": 0,
+        "chunks": [
+          "mesh/model-preview.glb.gz"
+        ],
+        "tris": 87814,
+        "textured": true,
+        "preview": true,
+        "bytes": 2306973
+      }
+    ],
+    "bounds": {
+      "min": [
+        -13.8968505859375,
+        -0.01453542709350586,
+        -2.9045586585998535
+      ],
+      "max": [
+        -5.909670829772949,
+        3.164438009262085,
+        2.898216724395752
+      ]
+    }
+  },
+  "floorPlan": {
+    "floors": [
+      {
+        "floor": 0,
+        "y": 0,
+        "rings": [
+          [
+            [
+              -13.506,
+              -2.802
+            ],
+            [
+              -7.786,
+              -2.801
+            ],
+            [
+              -7.786,
+              -0.881
+            ],
+            [
+              -7.586,
+              -0.841
+            ],
+            [
+              -6.026,
+              -0.841
+            ],
+            [
+              -6.026,
+              1.699
+            ],
+            [
+              -7.706,
+              1.699
+            ],
+            [
+              -7.786,
+              1.759
+            ],
+            [
+              -7.786,
+              2.799
+            ],
+            [
+              -13.499,
+              2.806
+            ]
+          ]
+        ],
+        "edited": true
+      }
+    ]
+  },
+  "hotspots": [
+    {
+      "id": "img_mx6ktur3",
+      "anchor": [
+        -10.501613449279388,
+        1.6570225643987055,
+        2.8834523699627703
+      ],
+      "normal": [
+        0.00007619472335828702,
+        0,
+        -0.9999999970971821
+      ],
+      "imageUrl": "custom/db8649a392c4300e.webp",
+      "widthM": 0.6,
+      "name": "Popup 1",
+      "title": "You can add any type of content",
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Content Placeholder</title>\n  <style>\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n\n    html, body {\n      width: 100%;\n      height: 100%;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Inter, sans-serif;\n      background-color: #121316;\n      color: #e4e4e7;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      padding: 16px;\n      overflow: hidden;\n    }\n\n    .placeholder-box {\n      width: 100%;\n      height: 100%;\n      border: 2px dashed rgba(201, 161, 91, 0.45);\n      border-radius: 12px;\n      background: radial-gradient(circle at center, rgba(201, 161, 91, 0.06) 0%, rgba(18, 19, 22, 0.9) 100%);\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      text-align: center;\n      padding: 24px;\n      transition: all 0.25s ease;\n    }\n\n    .placeholder-box:hover {\n      border-color: #c9a15b;\n      background: radial-gradient(circle at center, rgba(201, 161, 91, 0.12) 0%, rgba(18, 19, 22, 0.95) 100%);\n    }\n\n    .icon-wrapper {\n      width: 56px;\n      height: 56px;\n      border-radius: 50%;\n      background-color: rgba(201, 161, 91, 0.12);\n      border: 1px solid rgba(201, 161, 91, 0.35);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      margin-bottom: 16px;\n      color: #c9a15b;\n    }\n\n    h2 {\n      font-size: 1.15rem;\n      font-weight: 600;\n      letter-spacing: 0.3px;\n      margin-bottom: 8px;\n      color: #fafafa;\n    }\n\n    p {\n      font-size: 0.875rem;\n      color: #a1a1aa;\n      max-width: 340px;\n      line-height: 1.5;\n      margin-bottom: 18px;\n    }\n\n    .badges {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 8px;\n      justify-content: center;\n    }\n\n    .badge {\n      font-size: 0.72rem;\n      font-weight: 500;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background-color: rgba(255, 255, 255, 0.05);\n      border: 1px solid rgba(255, 255, 255, 0.1);\n      color: #d4d4d8;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"placeholder-box\">\n    <div class=\"icon-wrapper\">\n      <svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"></rect>\n        <line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"16\"></line>\n        <line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"></line>\n      </svg>\n    </div>\n    <h2>Dynamic Content Area</h2>\n    <p>This space is ready to display any embedded media, interactive widget, web page, or custom content.</p>\n    <div class=\"badges\">\n      <span class=\"badge\">Webpages</span>\n      <span class=\"badge\">Video &amp; Media</span>\n      <span class=\"badge\">Forms</span>\n      <span class=\"badge\">3D / Maps</span>\n    </div>\n  </div>\n</body>\n</html>"
+    }
+  ],
+  "customization": {
+    "nadirLink": "https://gateverse.net/",
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/",
+    "music": {
+      "url": "custom/5772780946e27b90.mp3",
+      "volume": 0.5,
+      "loop": true
+    }
+  }
+}

@@ -17,12 +17,12 @@
       "id": "s_01",
       "position": [
         0,
-        1.4999999999999987,
+        1.2247402878549012,
         0
       ],
       "yawOffset": -0.15707963267948966,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -35,22 +35,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_01/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "2",
       "registrationConfidence": 0.36457842675459257,
       "depth": {
         "cubemap": "sweeps/s_01/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.183,
+      "label": "2"
     },
     {
       "id": "s_03",
       "position": [
-        0.9350000880435808,
-        1.4999999999999987,
-        1.191418501307653
+        0.7634215179832361,
+        1.2247402878549012,
+        0.9727854921647943
       ],
       "yawOffset": 0.4735065286861584,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -63,22 +64,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_03/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "4",
       "registrationConfidence": 0.16580310880829016,
       "depth": {
         "cubemap": "sweeps/s_03/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.154,
+      "label": "4"
     },
     {
       "id": "s_04",
       "position": [
-        1.9677627006301213,
-        1.4999999999999987,
-        2.0679820279980463
+        1.6066655042665832,
+        1.2247402878549012,
+        1.6884939361660614
       ],
       "yawOffset": 0.48585256217266615,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -91,22 +93,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_04/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "5",
       "registrationConfidence": 0.1365991521431936,
       "depth": {
         "cubemap": "sweeps/s_04/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.322,
+      "label": "5"
     },
     {
       "id": "s_05",
       "position": [
-        2.0453170167972705,
-        1.4999999999999987,
-        3.165255767102535
+        1.6699881012712128,
+        1.2247402878549012,
+        2.5844108395570324
       ],
       "yawOffset": -0.7597867595552952,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -119,22 +122,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_05/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "6",
       "registrationConfidence": 0.5817239755063589,
       "depth": {
         "cubemap": "sweeps/s_05/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.435,
+      "label": "6"
     },
     {
       "id": "s_06",
       "position": [
-        2.8602858326196756,
-        1.4999999999999987,
-        2.4725592545734494
+        2.335404862659947,
+        1.2247402878549012,
+        2.0188286221230594
       ],
       "yawOffset": 0.3974375956096421,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -147,22 +151,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_06/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "7",
       "registrationConfidence": 0.40885539331135184,
       "depth": {
         "cubemap": "sweeps/s_06/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.424,
+      "label": "7"
     },
     {
       "id": "s_07",
       "position": [
-        2.522738483984243,
-        1.4999999999999987,
-        3.274200325200935
+        2.0597996380383345,
+        1.2247402878549012,
+        2.6733633658541387
       ],
       "yawOffset": 0.4113339872992725,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -175,22 +180,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_07/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "8",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_07/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.434,
+      "label": "8"
     },
     {
       "id": "s_09",
       "position": [
-        -0.6531544060474433,
-        1.4999999999999987,
-        1.0078196098593404
+        -0.5332963435174957,
+        1.2247402878549012,
+        0.8228781860566293
       ],
       "yawOffset": 0.881101841228709,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -203,22 +209,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_09/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "10",
       "registrationConfidence": 0.4107395195478097,
       "depth": {
         "cubemap": "sweeps/s_09/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.201,
+      "label": "10"
     },
     {
       "id": "s_10",
       "position": [
-        -1.0889870055422122,
-        1.4999999999999987,
-        2.7655109072761337
+        -0.8891508390920114,
+        1.2247402878549012,
+        2.258021749762163
       ],
       "yawOffset": 1.1717485110662684,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -231,22 +238,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_10/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "11",
       "registrationConfidence": 0.24399434762129063,
       "depth": {
         "cubemap": "sweeps/s_10/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.152,
+      "label": "11"
     },
     {
       "id": "s_11",
       "position": [
-        -1.6903751543660535,
-        1.4999999999999987,
-        4.410566538931221
+        -1.3801803687607035,
+        1.2247402878549012,
+        3.601199021662549
       ],
       "yawOffset": 0.947751238440361,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -259,22 +267,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_11/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "12",
       "registrationConfidence": 0.209609043805935,
       "depth": {
         "cubemap": "sweeps/s_11/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.1,
+      "label": "12"
     },
     {
       "id": "s_13",
       "position": [
-        -2.2544931309517326,
-        1.4999999999999987,
-        0.21306188109328164
+        -1.8407790441124834,
+        1.2247402878549012,
+        0.17396364638739514
       ],
       "yawOffset": 0.0026488368183215094,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -287,22 +296,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_13/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "14",
       "registrationConfidence": 0.5831370701837023,
       "depth": {
         "cubemap": "sweeps/s_13/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.221,
+      "label": "14"
     },
     {
       "id": "s_14",
       "position": [
-        -3.3602437125690217,
-        1.4999999999999987,
-        0.24456163767853928
+        -2.7436172345296064,
+        1.2247402878549012,
+        0.199682993685787
       ],
       "yawOffset": -0.6419451951759427,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -315,22 +325,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_14/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "15",
       "registrationConfidence": 0.6316533207724918,
       "depth": {
         "cubemap": "sweeps/s_14/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.272,
+      "label": "15"
     },
     {
       "id": "s_15",
       "position": [
-        -4.466725911481199,
-        1.4999999999999987,
-        2.0074889822517563
+        -3.6470527857309567,
+        1.2247402878549012,
+        1.639101755992374
       ],
       "yawOffset": -0.7508780989886317,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -343,22 +354,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_15/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "16",
       "registrationConfidence": 0.886481394253415,
       "depth": {
         "cubemap": "sweeps/s_15/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.558,
+      "label": "16"
     },
     {
       "id": "s_16",
       "position": [
-        -5.265574099686089,
-        1.4999999999999987,
-        3.4608061826186125
+        -4.299307159047239,
+        1.2247402878549012,
+        2.8257258402068968
       ],
       "yawOffset": -0.8608237192401087,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -371,22 +383,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_16/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "17",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_16/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.59,
+      "label": "17"
     },
     {
       "id": "s_17",
       "position": [
-        -7.098936007423559,
-        1.4999999999999987,
-        2.823393995423323
+        -5.796235286130307,
+        1.2247402878549012,
+        2.3052829164550426
       ],
       "yawOffset": -0.9174379702358619,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -399,22 +412,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_17/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "18",
       "registrationConfidence": 0.8770607630711258,
       "depth": {
         "cubemap": "sweeps/s_17/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.521,
+      "label": "18"
     },
     {
       "id": "s_18",
       "position": [
-        -6.252721336631581,
-        1.4999999999999987,
-        5.078781685083013
+        -5.105306486468434,
+        1.2247402878549012,
+        4.146792361960517
       ],
       "yawOffset": 0.5803416999640487,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -427,22 +441,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_18/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "19",
       "registrationConfidence": 0.9726801695713613,
       "depth": {
         "cubemap": "sweeps/s_18/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.578,
+      "label": "19"
     },
     {
       "id": "s_19",
       "position": [
-        -7.106816958115758,
-        1.4999999999999987,
-        5.587532031907404
+        -5.8026700313431965,
+        1.2247402878549012,
+        4.562183726104508
       ],
       "yawOffset": -0.24739092864389622,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -455,22 +470,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_19/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "20",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_19/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.464,
+      "label": "20"
     },
     {
       "id": "s_21",
       "position": [
-        -2.308236421152964,
-        1.4999999999999987,
-        6.041353948303743
+        -1.8846600925867005,
+        1.2247402878549012,
+        4.932726382452585
       ],
       "yawOffset": 1.7356137222457884,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -483,22 +499,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_21/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "22",
       "registrationConfidence": 0.7121997173810646,
       "depth": {
         "cubemap": "sweeps/s_21/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.169,
+      "label": "22"
     },
     {
       "id": "s_23",
       "position": [
-        2.844797798096704,
-        1.4999999999999987,
-        3.93033562709966
+        2.3227589827533,
+        1.2247402878549012,
+        3.2090935915336107
       ],
       "yawOffset": 1.989168071604949,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -511,22 +528,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_23/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "24",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_23/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.396,
+      "label": "24"
     },
     {
       "id": "s_24",
       "position": [
-        3.147836628679297,
-        1.4999999999999987,
-        0.17304142309195059
+        2.5701882258192583,
+        1.2247402878549012,
+        0.141287201552305
       ],
       "yawOffset": -1.3783735475802832,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -539,22 +557,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_24/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "25",
       "registrationConfidence": 0.32406971267074897,
       "depth": {
         "cubemap": "sweeps/s_24/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.138,
+      "label": "25"
     },
     {
       "id": "s_25",
       "position": [
-        4.719838564321273,
-        1.4999999999999987,
-        0.6908525383995047
+        3.8537176279303362,
+        1.2247402878549012,
+        0.5640766244964662
       ],
       "yawOffset": -0.20750819325855918,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -567,22 +586,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_25/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "26",
       "registrationConfidence": 0.4955252001884126,
       "depth": {
         "cubemap": "sweeps/s_25/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.175,
+      "label": "26"
     },
     {
       "id": "s_26",
       "position": [
-        5.983465262336392,
-        1.4999999999999987,
-        1.395495183944962
+        4.8854606451757885,
+        1.2247402878549012,
+        1.1394127821899218
       ],
       "yawOffset": 0.9337779333507772,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -595,22 +615,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_26/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "27",
       "registrationConfidence": 0.29674988224211024,
       "depth": {
         "cubemap": "sweeps/s_26/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.168,
+      "label": "27"
     },
     {
       "id": "s_27",
       "position": [
-        5.190500274405935,
-        1.4999999999999987,
-        -0.5598402666385495
+        4.23800986679125,
+        1.2247402878549012,
+        -0.45710595287710826
       ],
       "yawOffset": -2.2270036639364346,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -623,22 +644,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_27/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "28",
       "registrationConfidence": 0.49788035798398494,
       "depth": {
         "cubemap": "sweeps/s_27/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.199,
+      "label": "28"
     },
     {
       "id": "s_28",
       "position": [
-        6.666174625488588,
-        1.4999999999999987,
-        -0.11253303510857413
+        5.442888419807959,
+        1.2247402878549012,
+        -0.09188249454137394
       ],
       "yawOffset": -2.2772475392207423,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -651,22 +673,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_28/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "29",
       "registrationConfidence": 0.12152614225153086,
       "depth": {
         "cubemap": "sweeps/s_28/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.198,
+      "label": "29"
     },
     {
       "id": "s_30",
       "position": [
-        -5.518740641433824,
-        1.4999999999999987,
-        -0.6287563198888527
+        -4.506016001190806,
+        1.2247402878549012,
+        -0.5133754641408417
       ],
       "yawOffset": 0.8940431978754511,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -679,22 +702,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_30/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "31",
       "registrationConfidence": 0.15496938294865756,
       "depth": {
         "cubemap": "sweeps/s_30/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.473,
+      "label": "31"
     },
     {
       "id": "s_31",
       "position": [
-        -8.103962061505579,
-        1.4999999999999987,
-        -1.4949367012796726
+        -6.616832551982367,
+        1.2247402878549012,
+        -1.2206061372334163
       ],
       "yawOffset": 0.8494629631364368,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -707,78 +731,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_31/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "32",
       "registrationConfidence": 0.13848327837965144,
       "depth": {
         "cubemap": "sweeps/s_31/depth_{f}.raw.gz"
-      }
-    },
-    {
-      "id": "s_32",
-      "position": [
-        -8.754880346540157,
-        1.4999999999999987,
-        -3.2826978403063976
-      ],
-      "yawOffset": 0.9982207422893845,
-      "floor": 0,
-      "captureHeight": 1.5,
-      "pano": {
-        "type": "cubemap-tiles",
-        "levels": [
-          512,
-          1024,
-          2048,
-          3072
-        ],
-        "tileSize": 512,
-        "singleTileMaxLevel": 1024,
-        "urlTemplate": "sweeps/s_32/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "33",
-      "registrationConfidence": 0.11210551106924165,
-      "depth": {
-        "cubemap": "sweeps/s_32/depth_{f}.raw.gz"
-      }
-    },
-    {
-      "id": "s_33",
-      "position": [
-        -8.162806860359945,
-        1.4999999999999987,
-        -5.607039403700251
-      ],
-      "yawOffset": -0.67047265970966,
-      "floor": 0,
-      "captureHeight": 1.5,
-      "pano": {
-        "type": "cubemap-tiles",
-        "levels": [
-          512,
-          1024,
-          2048,
-          3072
-        ],
-        "tileSize": 512,
-        "singleTileMaxLevel": 1024,
-        "urlTemplate": "sweeps/s_33/{level}_face{f}_{x}_{y}.webp"
-      },
-      "label": "34",
-      "registrationConfidence": 0.05181347150259067,
-      "depth": {
-        "cubemap": "sweeps/s_33/depth_{f}.raw.gz"
-      }
+      "floorY": -0.255,
+      "label": "32"
     },
     {
       "id": "s_34",
       "position": [
-        -8.707554625989516,
-        1.4999999999999987,
-        -0.3227378783218096
+        -7.109661972764457,
+        1.2247402878549012,
+        -0.2635133879983557
       ],
       "yawOffset": 2.2630320807180535,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -791,22 +760,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_34/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "35",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_34/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.024,
+      "label": "35"
     },
     {
       "id": "s_35",
       "position": [
-        -9.298155550193668,
-        1.4999999999999987,
-        0.7784747826931339
+        -7.5918838033759,
+        1.2247402878549012,
+        0.6356196196289142
       ],
       "yawOffset": 2.4242674948337744,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -819,22 +789,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_35/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "36",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_35/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.017,
+      "label": "36"
     },
     {
       "id": "s_36",
       "position": [
-        -10.37346329533301,
-        1.4999999999999987,
-        0.18825193598073067
+        -8.469865614918943,
+        1.2247402878549012,
+        0.15370648684152183
       ],
       "yawOffset": 0.8041144133025524,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -847,22 +818,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_36/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "37",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_36/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": 0.014,
+      "label": "37"
     },
     {
       "id": "s_37",
       "position": [
-        -9.625795979400133,
-        1.4999999999999987,
-        1.8342518756447377
+        -7.85940009242872,
+        1.2247402878549012,
+        1.4976547801170204
       ],
       "yawOffset": 1.1824189694232379,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -875,22 +847,23 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_37/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "38",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_37/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.108,
+      "label": "38"
     },
     {
       "id": "s_38",
       "position": [
-        -9.7125026738746,
-        1.4999999999999987,
-        3.4797564256462765
+        -7.930195547061791,
+        1.2247402878549012,
+        2.8411985909406448
       ],
       "yawOffset": 0.8738829938423365,
       "floor": 0,
-      "captureHeight": 1.5,
+      "captureHeight": 1.395,
       "pano": {
         "type": "cubemap-tiles",
         "levels": [
@@ -903,11 +876,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_38/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "39",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_38/depth_{f}.raw.gz"
-      }
+      },
+      "floorY": -0.274,
+      "label": "39"
     }
   ],
   "graph": {
@@ -1169,14 +1143,6 @@
         "s_34"
       ],
       [
-        "s_31",
-        "s_32"
-      ],
-      [
-        "s_32",
-        "s_33"
-      ],
-      [
         "s_34",
         "s_37"
       ],
@@ -1219,7 +1185,7 @@
           "mesh/model.glb.gz"
         ],
         "tris": 552446,
-        "bytes": 51521424,
+        "bytes": 51528136,
         "textured": true
       },
       {
@@ -1227,33 +1193,224 @@
         "chunks": [
           "mesh/model-preview.glb.gz"
         ],
-        "tris": 107837,
+        "tris": 90128,
         "textured": true,
         "preview": true,
-        "bytes": 4454960
+        "bytes": 4157307
       }
     ],
     "bounds": {
       "min": [
-        -14.939757347106934,
-        -1.60198974609375,
-        -8.39200496673584
+        -12.198215142518759,
+        -1.3080142551809741,
+        -6.852017719093215
       ],
       "max": [
-        8.235791206359863,
-        6.843884468078613,
-        8.562752723693848
+        6.724470195193368,
+        5.587987355653531,
+        6.991432157098101
       ]
     }
   },
   "hotspots": [],
   "customization": {
     "nadirLink": "https://www.gateverse.net",
-    "northYaw": 0.24027421169904883,
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/",
+    "northYaw": 1.2260267295577785,
     "music": {
       "url": "custom/4b1d231ee8f4e4b5.mp3",
       "volume": 0.5,
       "loop": true
     }
+  },
+  "floorPlan": {
+    "floors": [
+      {
+        "floor": 0,
+        "y": -0.17,
+        "rings": [
+          [
+            [
+              -9.73,
+              1.762
+            ],
+            [
+              -8.629,
+              -1.35
+            ],
+            [
+              -7.008,
+              -0.776
+            ],
+            [
+              -6.915,
+              -1.039
+            ],
+            [
+              -8.533,
+              -1.611
+            ],
+            [
+              -7.504,
+              -4.518
+            ],
+            [
+              -6.222,
+              -4.064
+            ],
+            [
+              -7.01,
+              -1.836
+            ],
+            [
+              -5.468,
+              -1.29
+            ],
+            [
+              -2.745,
+              -0.173
+            ],
+            [
+              -2.233,
+              -1.619
+            ],
+            [
+              0.124,
+              -0.785
+            ],
+            [
+              2.047,
+              -0.104
+            ],
+            [
+              2.164,
+              -0.434
+            ],
+            [
+              1.184,
+              -0.781
+            ],
+            [
+              1.724,
+              -2.306
+            ],
+            [
+              6.362,
+              -0.665
+            ],
+            [
+              5.292,
+              1.61
+            ],
+            [
+              4.684,
+              1.796
+            ],
+            [
+              1.58,
+              0.782
+            ],
+            [
+              1.4,
+              1.29
+            ],
+            [
+              2.969,
+              1.846
+            ],
+            [
+              2.795,
+              2.336
+            ],
+            [
+              2.408,
+              2.691
+            ],
+            [
+              1.878,
+              2.992
+            ],
+            [
+              1.388,
+              3.1
+            ],
+            [
+              1.011,
+              3.062
+            ],
+            [
+              1.459,
+              1.736
+            ],
+            [
+              1.24,
+              1.659
+            ],
+            [
+              -0.543,
+              6.378
+            ],
+            [
+              -3.492,
+              5.292
+            ],
+            [
+              -2.202,
+              1.649
+            ],
+            [
+              -1.928,
+              0.876
+            ],
+            [
+              -2.287,
+              0.749
+            ],
+            [
+              -3.882,
+              5.255
+            ],
+            [
+              -5.428,
+              4.707
+            ],
+            [
+              -7.675,
+              3.912
+            ],
+            [
+              -6.034,
+              -0.388
+            ],
+            [
+              -3.045,
+              0.67
+            ],
+            [
+              -2.986,
+              0.503
+            ],
+            [
+              -6.166,
+              -0.622
+            ],
+            [
+              -7.875,
+              3.841
+            ],
+            [
+              -8.745,
+              3.533
+            ],
+            [
+              -8.298,
+              2.269
+            ]
+          ]
+        ],
+        "edited": true
+      }
+    ]
   }
 }

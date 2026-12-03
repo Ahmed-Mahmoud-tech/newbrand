@@ -2,7 +2,7 @@
   "version": 3,
   "tour": {
     "id": "apartment-model-2",
-    "name": "Apartment Model",
+    "name": "Apartment",
     "startSweep": "s_03",
     "startRotation": [
       0,
@@ -34,12 +34,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_00/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_00/depth_{f}.raw.gz"
       },
-      "floorY": -0.002
+      "floorY": -0.002,
+      "label": "0"
     },
     {
       "id": "s_01",
@@ -62,12 +62,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_01/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.001",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_01/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "1"
     },
     {
       "id": "s_02",
@@ -90,12 +90,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_02/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.002",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_02/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "2"
     },
     {
       "id": "s_03",
@@ -118,12 +118,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_03/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.003",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_03/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "3"
     },
     {
       "id": "s_04",
@@ -146,12 +146,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_04/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.004",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_04/depth_{f}.raw.gz"
       },
-      "floorY": 0
+      "floorY": 0,
+      "label": "4"
     },
     {
       "id": "s_05",
@@ -174,12 +174,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_05/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.005",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_05/depth_{f}.raw.gz"
       },
-      "floorY": 0.007
+      "floorY": 0.007,
+      "label": "5"
     },
     {
       "id": "s_06",
@@ -202,12 +202,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_06/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.006",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_06/depth_{f}.raw.gz"
       },
-      "floorY": 0.008
+      "floorY": 0.008,
+      "label": "6"
     },
     {
       "id": "s_07",
@@ -230,12 +230,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_07/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.007",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_07/depth_{f}.raw.gz"
       },
-      "floorY": 0.001
+      "floorY": 0.001,
+      "label": "7"
     },
     {
       "id": "s_08",
@@ -258,12 +258,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_08/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.008",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_08/depth_{f}.raw.gz"
       },
-      "floorY": 0.001
+      "floorY": 0.001,
+      "label": "8"
     },
     {
       "id": "s_09",
@@ -286,12 +286,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_09/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.009",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_09/depth_{f}.raw.gz"
       },
-      "floorY": -0.002
+      "floorY": -0.002,
+      "label": "9"
     },
     {
       "id": "s_10",
@@ -314,12 +314,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_10/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.010",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_10/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "10"
     },
     {
       "id": "s_11",
@@ -342,12 +342,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_11/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.011",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_11/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "11"
     },
     {
       "id": "s_12",
@@ -370,12 +370,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_12/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.012",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_12/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "12"
     },
     {
       "id": "s_13",
@@ -398,12 +398,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_13/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.013",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_13/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "13"
     },
     {
       "id": "s_14",
@@ -426,12 +426,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_14/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.014",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_14/depth_{f}.raw.gz"
       },
-      "floorY": 0
+      "floorY": 0,
+      "label": "14"
     },
     {
       "id": "s_15",
@@ -454,12 +454,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_15/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.015",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_15/depth_{f}.raw.gz"
       },
-      "floorY": 0.008
+      "floorY": 0.008,
+      "label": "15"
     },
     {
       "id": "s_16",
@@ -482,12 +482,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_16/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.016",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_16/depth_{f}.raw.gz"
       },
-      "floorY": 0.004
+      "floorY": 0.004,
+      "label": "16"
     },
     {
       "id": "s_17",
@@ -510,12 +510,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_17/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.017",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_17/depth_{f}.raw.gz"
       },
-      "floorY": 0.008
+      "floorY": 0.008,
+      "label": "17"
     },
     {
       "id": "s_18",
@@ -538,12 +538,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_18/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.018",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_18/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "18"
     },
     {
       "id": "s_19",
@@ -566,12 +566,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_19/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.019",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_19/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "19"
     },
     {
       "id": "s_20",
@@ -594,12 +594,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_20/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.020",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_20/depth_{f}.raw.gz"
       },
-      "floorY": 0.002
+      "floorY": 0.002,
+      "label": "20"
     },
     {
       "id": "s_21",
@@ -622,12 +622,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_21/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.021",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_21/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "21"
     },
     {
       "id": "s_22",
@@ -650,12 +650,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_22/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.022",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_22/depth_{f}.raw.gz"
       },
-      "floorY": 0.009
+      "floorY": 0.009,
+      "label": "22"
     },
     {
       "id": "s_23",
@@ -678,12 +678,12 @@
         "singleTileMaxLevel": 1024,
         "urlTemplate": "sweeps/s_23/{level}_face{f}_{x}_{y}.webp"
       },
-      "label": "Camera.023",
       "registrationConfidence": 1,
       "depth": {
         "cubemap": "sweeps/s_23/depth_{f}.raw.gz"
       },
-      "floorY": -0.001
+      "floorY": -0.001,
+      "label": "23"
     }
   ],
   "graph": {
@@ -1394,7 +1394,7 @@
         0,
         -0.01676423447742742
       ],
-      "imageUrl": "custom/b27553eec2224343.png",
+      "imageUrl": "custom/db8649a392c4300e.webp",
       "widthM": 0.6,
       "name": "Popup 1",
       "title": "You can add any type of content ",
@@ -1402,8 +1402,10 @@
     }
   ],
   "customization": {
-    "nadirUrl": "custom/dfa434f4efddcd56.png",
+    "nadirUrl": "custom/4b9854ae0d0adbad.webp",
     "nadirLink": "https://gateverse.net/",
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/",
     "music": {
       "url": "custom/6502f94c565d42b0.mp3",
       "volume": 0.5,

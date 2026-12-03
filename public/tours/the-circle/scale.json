@@ -2,11 +2,11 @@
   "captureHeight": 1.395,
   "factor": 0.943436,
   "lensToFloorBefore": 1.4786,
-  "measuredSweeps": 11,
+  "measuredSweeps": 13,
   "lensToFloorP10P90": [
-    1.3794,
+    1.3834,
     1.497
   ],
   "originalCaptureHeight": 1.5,
-  "at": "2026-11-04T20:40:24"
+  "at": "2026-11-04T20:39:48"
 }

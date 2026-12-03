@@ -1,0 +1,2182 @@
+{
+  "version": 3,
+  "tour": {
+    "id": "duplex",
+    "name": "Duplex",
+    "startSweep": "s_34",
+    "startRotation": [
+      0,
+      -2.320488848450055,
+      0
+    ],
+    "watermark": false
+  },
+  "assetBase": "./",
+  "sweeps": [
+    {
+      "id": "s_01",
+      "position": [
+        30.6,
+        1.39,
+        -13.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_01/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_01/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "2"
+    },
+    {
+      "id": "s_02",
+      "position": [
+        30.5,
+        1.39,
+        -14.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_02/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_02/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "3"
+    },
+    {
+      "id": "s_05",
+      "position": [
+        27.9,
+        1.39,
+        -15.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_05/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_05/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "6"
+    },
+    {
+      "id": "s_06",
+      "position": [
+        27.6,
+        1.39,
+        -14.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_06/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_06/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "7"
+    },
+    {
+      "id": "s_07",
+      "position": [
+        29.5,
+        1.39,
+        -13.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_07/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_07/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "8"
+    },
+    {
+      "id": "s_09",
+      "position": [
+        30.2,
+        1.39,
+        -17.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_09/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_09/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "10"
+    },
+    {
+      "id": "s_11",
+      "position": [
+        27.7,
+        1.39,
+        -17
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_11/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_11/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "12"
+    },
+    {
+      "id": "s_12",
+      "position": [
+        31.9,
+        1.39,
+        -16.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_12/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_12/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "13"
+    },
+    {
+      "id": "s_14",
+      "position": [
+        31.7,
+        1.39,
+        -15
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_14/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_14/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "15"
+    },
+    {
+      "id": "s_15",
+      "position": [
+        33.3,
+        1.39,
+        -14.7
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_15/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_15/depth_{f}.raw.gz"
+      },
+      "floorY": -0.008,
+      "label": "16"
+    },
+    {
+      "id": "s_17",
+      "position": [
+        34.5,
+        1.3922,
+        -13.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_17/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_17/depth_{f}.raw.gz"
+      },
+      "floorY": -0.006,
+      "label": "18"
+    },
+    {
+      "id": "s_18",
+      "position": [
+        32.5,
+        1.39,
+        -13.4
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_18/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_18/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "19"
+    },
+    {
+      "id": "s_19",
+      "position": [
+        32.3,
+        4.27,
+        -13.1
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_19/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_19/depth_{f}.raw.gz"
+      },
+      "floorY": 2.871,
+      "label": "20"
+    },
+    {
+      "id": "s_20",
+      "position": [
+        31.4,
+        4.27,
+        -13.5
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_20/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_20/depth_{f}.raw.gz"
+      },
+      "floorY": 2.871,
+      "label": "21"
+    },
+    {
+      "id": "s_21",
+      "position": [
+        30.6,
+        4.2722,
+        -13.6
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_21/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_21/depth_{f}.raw.gz"
+      },
+      "floorY": 2.871,
+      "label": "22"
+    },
+    {
+      "id": "s_22",
+      "position": [
+        32.2,
+        4.27,
+        -14.7
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_22/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_22/depth_{f}.raw.gz"
+      },
+      "floorY": 2.872,
+      "label": "23"
+    },
+    {
+      "id": "s_23",
+      "position": [
+        33.6,
+        4.27,
+        -14.8
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_23/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_23/depth_{f}.raw.gz"
+      },
+      "floorY": 2.872,
+      "label": "24"
+    },
+    {
+      "id": "s_24",
+      "position": [
+        34.3,
+        3.9122,
+        -14.85
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_24/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_24/depth_{f}.raw.gz"
+      },
+      "floorY": 2.514,
+      "label": "25"
+    },
+    {
+      "id": "s_25",
+      "position": [
+        35.18,
+        3.3722,
+        -15
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_25/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_25/depth_{f}.raw.gz"
+      },
+      "floorY": 1.974,
+      "label": "26"
+    },
+    {
+      "id": "s_26",
+      "position": [
+        35.18,
+        2.8322,
+        -16.16
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_26/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_26/depth_{f}.raw.gz"
+      },
+      "floorY": 1.434,
+      "label": "27"
+    },
+    {
+      "id": "s_27",
+      "position": [
+        35.18,
+        2.1122,
+        -17.28
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_27/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_27/depth_{f}.raw.gz"
+      },
+      "floorY": 0.714,
+      "label": "28"
+    },
+    {
+      "id": "s_28",
+      "position": [
+        35.18,
+        1.5722,
+        -18.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_28/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_28/depth_{f}.raw.gz"
+      },
+      "floorY": 0.174,
+      "label": "29"
+    },
+    {
+      "id": "s_31",
+      "position": [
+        33.6,
+        1.39,
+        -17.2
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_31/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_31/depth_{f}.raw.gz"
+      },
+      "floorY": -0.008,
+      "label": "32"
+    },
+    {
+      "id": "s_34",
+      "position": [
+        31.9,
+        1.39,
+        -18.3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_34/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_34/depth_{f}.raw.gz"
+      },
+      "floorY": -0.009,
+      "label": "35"
+    },
+    {
+      "id": "s_36",
+      "position": [
+        33.3,
+        4.27,
+        -13.5
+      ],
+      "yawOffset": 0,
+      "floor": 1,
+      "captureHeight": 1.3979111909866333,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_36/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_36/depth_{f}.raw.gz"
+      },
+      "floorY": 2.872,
+      "label": "37"
+    }
+  ],
+  "graph": {
+    "edges": [
+      [
+        "s_01",
+        "s_34"
+      ],
+      [
+        "s_01",
+        "s_31"
+      ],
+      [
+        "s_01",
+        "s_36"
+      ],
+      [
+        "s_01",
+        "s_28"
+      ],
+      [
+        "s_01",
+        "s_27"
+      ],
+      [
+        "s_01",
+        "s_26"
+      ],
+      [
+        "s_01",
+        "s_25"
+      ],
+      [
+        "s_01",
+        "s_24"
+      ],
+      [
+        "s_01",
+        "s_23"
+      ],
+      [
+        "s_01",
+        "s_22"
+      ],
+      [
+        "s_01",
+        "s_20"
+      ],
+      [
+        "s_01",
+        "s_19"
+      ],
+      [
+        "s_01",
+        "s_18"
+      ],
+      [
+        "s_01",
+        "s_15"
+      ],
+      [
+        "s_01",
+        "s_14"
+      ],
+      [
+        "s_01",
+        "s_17"
+      ],
+      [
+        "s_01",
+        "s_12"
+      ],
+      [
+        "s_01",
+        "s_11"
+      ],
+      [
+        "s_01",
+        "s_07"
+      ],
+      [
+        "s_01",
+        "s_06"
+      ],
+      [
+        "s_01",
+        "s_05"
+      ],
+      [
+        "s_01",
+        "s_09"
+      ],
+      [
+        "s_01",
+        "s_02"
+      ],
+      [
+        "s_02",
+        "s_34"
+      ],
+      [
+        "s_02",
+        "s_31"
+      ],
+      [
+        "s_02",
+        "s_36"
+      ],
+      [
+        "s_02",
+        "s_28"
+      ],
+      [
+        "s_02",
+        "s_27"
+      ],
+      [
+        "s_02",
+        "s_26"
+      ],
+      [
+        "s_02",
+        "s_25"
+      ],
+      [
+        "s_02",
+        "s_24"
+      ],
+      [
+        "s_02",
+        "s_23"
+      ],
+      [
+        "s_02",
+        "s_22"
+      ],
+      [
+        "s_02",
+        "s_20"
+      ],
+      [
+        "s_02",
+        "s_19"
+      ],
+      [
+        "s_02",
+        "s_18"
+      ],
+      [
+        "s_02",
+        "s_15"
+      ],
+      [
+        "s_02",
+        "s_14"
+      ],
+      [
+        "s_02",
+        "s_17"
+      ],
+      [
+        "s_02",
+        "s_12"
+      ],
+      [
+        "s_02",
+        "s_11"
+      ],
+      [
+        "s_02",
+        "s_07"
+      ],
+      [
+        "s_02",
+        "s_06"
+      ],
+      [
+        "s_02",
+        "s_05"
+      ],
+      [
+        "s_02",
+        "s_09"
+      ],
+      [
+        "s_05",
+        "s_18"
+      ],
+      [
+        "s_05",
+        "s_17"
+      ],
+      [
+        "s_05",
+        "s_34"
+      ],
+      [
+        "s_05",
+        "s_31"
+      ],
+      [
+        "s_05",
+        "s_36"
+      ],
+      [
+        "s_05",
+        "s_28"
+      ],
+      [
+        "s_05",
+        "s_27"
+      ],
+      [
+        "s_05",
+        "s_26"
+      ],
+      [
+        "s_05",
+        "s_25"
+      ],
+      [
+        "s_05",
+        "s_24"
+      ],
+      [
+        "s_05",
+        "s_23"
+      ],
+      [
+        "s_05",
+        "s_22"
+      ],
+      [
+        "s_05",
+        "s_20"
+      ],
+      [
+        "s_05",
+        "s_19"
+      ],
+      [
+        "s_05",
+        "s_15"
+      ],
+      [
+        "s_05",
+        "s_14"
+      ],
+      [
+        "s_05",
+        "s_12"
+      ],
+      [
+        "s_05",
+        "s_07"
+      ],
+      [
+        "s_05",
+        "s_06"
+      ],
+      [
+        "s_05",
+        "s_11"
+      ],
+      [
+        "s_05",
+        "s_09"
+      ],
+      [
+        "s_06",
+        "s_34"
+      ],
+      [
+        "s_06",
+        "s_31"
+      ],
+      [
+        "s_06",
+        "s_36"
+      ],
+      [
+        "s_06",
+        "s_28"
+      ],
+      [
+        "s_06",
+        "s_27"
+      ],
+      [
+        "s_06",
+        "s_26"
+      ],
+      [
+        "s_06",
+        "s_25"
+      ],
+      [
+        "s_06",
+        "s_24"
+      ],
+      [
+        "s_06",
+        "s_23"
+      ],
+      [
+        "s_06",
+        "s_22"
+      ],
+      [
+        "s_06",
+        "s_20"
+      ],
+      [
+        "s_06",
+        "s_19"
+      ],
+      [
+        "s_06",
+        "s_18"
+      ],
+      [
+        "s_06",
+        "s_15"
+      ],
+      [
+        "s_06",
+        "s_14"
+      ],
+      [
+        "s_06",
+        "s_17"
+      ],
+      [
+        "s_06",
+        "s_12"
+      ],
+      [
+        "s_06",
+        "s_11"
+      ],
+      [
+        "s_06",
+        "s_07"
+      ],
+      [
+        "s_06",
+        "s_09"
+      ],
+      [
+        "s_07",
+        "s_34"
+      ],
+      [
+        "s_07",
+        "s_31"
+      ],
+      [
+        "s_07",
+        "s_36"
+      ],
+      [
+        "s_07",
+        "s_28"
+      ],
+      [
+        "s_07",
+        "s_27"
+      ],
+      [
+        "s_07",
+        "s_26"
+      ],
+      [
+        "s_07",
+        "s_25"
+      ],
+      [
+        "s_07",
+        "s_24"
+      ],
+      [
+        "s_07",
+        "s_23"
+      ],
+      [
+        "s_07",
+        "s_22"
+      ],
+      [
+        "s_07",
+        "s_20"
+      ],
+      [
+        "s_07",
+        "s_19"
+      ],
+      [
+        "s_07",
+        "s_18"
+      ],
+      [
+        "s_07",
+        "s_15"
+      ],
+      [
+        "s_07",
+        "s_14"
+      ],
+      [
+        "s_07",
+        "s_17"
+      ],
+      [
+        "s_07",
+        "s_12"
+      ],
+      [
+        "s_07",
+        "s_11"
+      ],
+      [
+        "s_07",
+        "s_09"
+      ],
+      [
+        "s_09",
+        "s_11"
+      ],
+      [
+        "s_09",
+        "s_18"
+      ],
+      [
+        "s_09",
+        "s_17"
+      ],
+      [
+        "s_09",
+        "s_34"
+      ],
+      [
+        "s_09",
+        "s_31"
+      ],
+      [
+        "s_09",
+        "s_36"
+      ],
+      [
+        "s_09",
+        "s_28"
+      ],
+      [
+        "s_09",
+        "s_27"
+      ],
+      [
+        "s_09",
+        "s_26"
+      ],
+      [
+        "s_09",
+        "s_25"
+      ],
+      [
+        "s_09",
+        "s_24"
+      ],
+      [
+        "s_09",
+        "s_23"
+      ],
+      [
+        "s_09",
+        "s_22"
+      ],
+      [
+        "s_09",
+        "s_20"
+      ],
+      [
+        "s_09",
+        "s_19"
+      ],
+      [
+        "s_09",
+        "s_15"
+      ],
+      [
+        "s_09",
+        "s_14"
+      ],
+      [
+        "s_09",
+        "s_12"
+      ],
+      [
+        "s_11",
+        "s_18"
+      ],
+      [
+        "s_11",
+        "s_17"
+      ],
+      [
+        "s_11",
+        "s_34"
+      ],
+      [
+        "s_11",
+        "s_31"
+      ],
+      [
+        "s_11",
+        "s_36"
+      ],
+      [
+        "s_11",
+        "s_28"
+      ],
+      [
+        "s_11",
+        "s_27"
+      ],
+      [
+        "s_11",
+        "s_26"
+      ],
+      [
+        "s_11",
+        "s_25"
+      ],
+      [
+        "s_11",
+        "s_24"
+      ],
+      [
+        "s_11",
+        "s_23"
+      ],
+      [
+        "s_11",
+        "s_22"
+      ],
+      [
+        "s_11",
+        "s_20"
+      ],
+      [
+        "s_11",
+        "s_19"
+      ],
+      [
+        "s_11",
+        "s_15"
+      ],
+      [
+        "s_11",
+        "s_14"
+      ],
+      [
+        "s_11",
+        "s_12"
+      ],
+      [
+        "s_12",
+        "s_34"
+      ],
+      [
+        "s_12",
+        "s_31"
+      ],
+      [
+        "s_12",
+        "s_36"
+      ],
+      [
+        "s_12",
+        "s_28"
+      ],
+      [
+        "s_12",
+        "s_27"
+      ],
+      [
+        "s_12",
+        "s_26"
+      ],
+      [
+        "s_12",
+        "s_25"
+      ],
+      [
+        "s_12",
+        "s_24"
+      ],
+      [
+        "s_12",
+        "s_23"
+      ],
+      [
+        "s_12",
+        "s_22"
+      ],
+      [
+        "s_12",
+        "s_20"
+      ],
+      [
+        "s_12",
+        "s_19"
+      ],
+      [
+        "s_12",
+        "s_18"
+      ],
+      [
+        "s_12",
+        "s_15"
+      ],
+      [
+        "s_12",
+        "s_14"
+      ],
+      [
+        "s_12",
+        "s_17"
+      ],
+      [
+        "s_14",
+        "s_34"
+      ],
+      [
+        "s_14",
+        "s_31"
+      ],
+      [
+        "s_14",
+        "s_36"
+      ],
+      [
+        "s_14",
+        "s_28"
+      ],
+      [
+        "s_14",
+        "s_27"
+      ],
+      [
+        "s_14",
+        "s_26"
+      ],
+      [
+        "s_14",
+        "s_25"
+      ],
+      [
+        "s_14",
+        "s_24"
+      ],
+      [
+        "s_14",
+        "s_23"
+      ],
+      [
+        "s_14",
+        "s_22"
+      ],
+      [
+        "s_14",
+        "s_20"
+      ],
+      [
+        "s_14",
+        "s_19"
+      ],
+      [
+        "s_14",
+        "s_18"
+      ],
+      [
+        "s_14",
+        "s_15"
+      ],
+      [
+        "s_14",
+        "s_17"
+      ],
+      [
+        "s_15",
+        "s_34"
+      ],
+      [
+        "s_15",
+        "s_31"
+      ],
+      [
+        "s_15",
+        "s_36"
+      ],
+      [
+        "s_15",
+        "s_28"
+      ],
+      [
+        "s_15",
+        "s_27"
+      ],
+      [
+        "s_15",
+        "s_26"
+      ],
+      [
+        "s_15",
+        "s_25"
+      ],
+      [
+        "s_15",
+        "s_24"
+      ],
+      [
+        "s_15",
+        "s_23"
+      ],
+      [
+        "s_15",
+        "s_22"
+      ],
+      [
+        "s_15",
+        "s_20"
+      ],
+      [
+        "s_15",
+        "s_19"
+      ],
+      [
+        "s_15",
+        "s_18"
+      ],
+      [
+        "s_15",
+        "s_17"
+      ],
+      [
+        "s_17",
+        "s_18"
+      ],
+      [
+        "s_17",
+        "s_34"
+      ],
+      [
+        "s_17",
+        "s_31"
+      ],
+      [
+        "s_17",
+        "s_36"
+      ],
+      [
+        "s_17",
+        "s_28"
+      ],
+      [
+        "s_17",
+        "s_27"
+      ],
+      [
+        "s_17",
+        "s_26"
+      ],
+      [
+        "s_17",
+        "s_25"
+      ],
+      [
+        "s_17",
+        "s_24"
+      ],
+      [
+        "s_17",
+        "s_23"
+      ],
+      [
+        "s_17",
+        "s_22"
+      ],
+      [
+        "s_17",
+        "s_20"
+      ],
+      [
+        "s_17",
+        "s_19"
+      ],
+      [
+        "s_18",
+        "s_34"
+      ],
+      [
+        "s_18",
+        "s_31"
+      ],
+      [
+        "s_18",
+        "s_36"
+      ],
+      [
+        "s_18",
+        "s_28"
+      ],
+      [
+        "s_18",
+        "s_27"
+      ],
+      [
+        "s_18",
+        "s_26"
+      ],
+      [
+        "s_18",
+        "s_25"
+      ],
+      [
+        "s_18",
+        "s_24"
+      ],
+      [
+        "s_18",
+        "s_23"
+      ],
+      [
+        "s_18",
+        "s_22"
+      ],
+      [
+        "s_18",
+        "s_20"
+      ],
+      [
+        "s_18",
+        "s_19"
+      ],
+      [
+        "s_19",
+        "s_36"
+      ],
+      [
+        "s_19",
+        "s_34"
+      ],
+      [
+        "s_19",
+        "s_31"
+      ],
+      [
+        "s_19",
+        "s_28"
+      ],
+      [
+        "s_19",
+        "s_27"
+      ],
+      [
+        "s_19",
+        "s_26"
+      ],
+      [
+        "s_19",
+        "s_25"
+      ],
+      [
+        "s_19",
+        "s_24"
+      ],
+      [
+        "s_19",
+        "s_23"
+      ],
+      [
+        "s_19",
+        "s_22"
+      ],
+      [
+        "s_19",
+        "s_20"
+      ],
+      [
+        "s_19",
+        "s_21"
+      ],
+      [
+        "s_20",
+        "s_36"
+      ],
+      [
+        "s_20",
+        "s_34"
+      ],
+      [
+        "s_20",
+        "s_31"
+      ],
+      [
+        "s_20",
+        "s_28"
+      ],
+      [
+        "s_20",
+        "s_27"
+      ],
+      [
+        "s_20",
+        "s_26"
+      ],
+      [
+        "s_20",
+        "s_25"
+      ],
+      [
+        "s_20",
+        "s_24"
+      ],
+      [
+        "s_20",
+        "s_23"
+      ],
+      [
+        "s_20",
+        "s_22"
+      ],
+      [
+        "s_20",
+        "s_21"
+      ],
+      [
+        "s_21",
+        "s_36"
+      ],
+      [
+        "s_21",
+        "s_27"
+      ],
+      [
+        "s_21",
+        "s_26"
+      ],
+      [
+        "s_21",
+        "s_25"
+      ],
+      [
+        "s_21",
+        "s_24"
+      ],
+      [
+        "s_21",
+        "s_23"
+      ],
+      [
+        "s_21",
+        "s_22"
+      ],
+      [
+        "s_22",
+        "s_36"
+      ],
+      [
+        "s_22",
+        "s_34"
+      ],
+      [
+        "s_22",
+        "s_31"
+      ],
+      [
+        "s_22",
+        "s_28"
+      ],
+      [
+        "s_22",
+        "s_27"
+      ],
+      [
+        "s_22",
+        "s_26"
+      ],
+      [
+        "s_22",
+        "s_25"
+      ],
+      [
+        "s_22",
+        "s_24"
+      ],
+      [
+        "s_22",
+        "s_23"
+      ],
+      [
+        "s_23",
+        "s_36"
+      ],
+      [
+        "s_23",
+        "s_34"
+      ],
+      [
+        "s_23",
+        "s_31"
+      ],
+      [
+        "s_23",
+        "s_28"
+      ],
+      [
+        "s_23",
+        "s_27"
+      ],
+      [
+        "s_23",
+        "s_26"
+      ],
+      [
+        "s_23",
+        "s_25"
+      ],
+      [
+        "s_23",
+        "s_24"
+      ],
+      [
+        "s_24",
+        "s_36"
+      ],
+      [
+        "s_24",
+        "s_34"
+      ],
+      [
+        "s_24",
+        "s_31"
+      ],
+      [
+        "s_24",
+        "s_28"
+      ],
+      [
+        "s_24",
+        "s_27"
+      ],
+      [
+        "s_24",
+        "s_26"
+      ],
+      [
+        "s_24",
+        "s_25"
+      ],
+      [
+        "s_25",
+        "s_34"
+      ],
+      [
+        "s_25",
+        "s_31"
+      ],
+      [
+        "s_25",
+        "s_36"
+      ],
+      [
+        "s_25",
+        "s_28"
+      ],
+      [
+        "s_25",
+        "s_27"
+      ],
+      [
+        "s_25",
+        "s_26"
+      ],
+      [
+        "s_26",
+        "s_36"
+      ],
+      [
+        "s_26",
+        "s_34"
+      ],
+      [
+        "s_26",
+        "s_31"
+      ],
+      [
+        "s_26",
+        "s_28"
+      ],
+      [
+        "s_26",
+        "s_27"
+      ],
+      [
+        "s_27",
+        "s_36"
+      ],
+      [
+        "s_27",
+        "s_34"
+      ],
+      [
+        "s_27",
+        "s_31"
+      ],
+      [
+        "s_27",
+        "s_28"
+      ],
+      [
+        "s_28",
+        "s_36"
+      ],
+      [
+        "s_28",
+        "s_34"
+      ],
+      [
+        "s_28",
+        "s_31"
+      ],
+      [
+        "s_31",
+        "s_34"
+      ],
+      [
+        "s_31",
+        "s_36"
+      ],
+      [
+        "s_34",
+        "s_36"
+      ]
+    ]
+  },
+  "rooms": [],
+  "tags": [],
+  "reel": [],
+  "mesh": {
+    "tier": "A",
+    "surface": "poisson",
+    "lods": [
+      {
+        "lod": 3,
+        "chunks": [
+          "mesh/model.glb.gz"
+        ],
+        "tris": 595653,
+        "bytes": 19832677,
+        "textured": true
+      },
+      {
+        "lod": 0,
+        "chunks": [
+          "mesh/model-preview.glb.gz"
+        ],
+        "tris": 89345,
+        "textured": true,
+        "preview": true,
+        "bytes": 2022706
+      }
+    ],
+    "bounds": {
+      "min": [
+        27.05169105529785,
+        -0.03973960876464844,
+        -24.261577606201172
+      ],
+      "max": [
+        39.80889892578125,
+        5.505751132965088,
+        -12.25886058807373
+      ]
+    }
+  },
+  "floorPlan": {
+    "floors": [
+      {
+        "floor": 0,
+        "y": -0.008,
+        "rings": [
+          [
+            [
+              29.42,
+              -19.049
+            ],
+            [
+              29.421,
+              -17.997
+            ],
+            [
+              30.381,
+              -17.998
+            ],
+            [
+              30.421,
+              -18.158
+            ],
+            [
+              31.221,
+              -18.158
+            ],
+            [
+              31.381,
+              -18.138
+            ],
+            [
+              31.382,
+              -15.378
+            ],
+            [
+              31.302,
+              -15.298
+            ],
+            [
+              30.902,
+              -15.298
+            ],
+            [
+              30.822,
+              -15.378
+            ],
+            [
+              30.821,
+              -17.098
+            ],
+            [
+              30.621,
+              -17.178
+            ],
+            [
+              30.621,
+              -17.698
+            ],
+            [
+              30.421,
+              -17.698
+            ],
+            [
+              30.341,
+              -17.818
+            ],
+            [
+              29.581,
+              -17.817
+            ],
+            [
+              27.18,
+              -17.815
+            ],
+            [
+              27.181,
+              -16.856
+            ],
+            [
+              27.221,
+              -16.616
+            ],
+            [
+              27.223,
+              -13.656
+            ],
+            [
+              28.223,
+              -13.657
+            ],
+            [
+              28.303,
+              -13.577
+            ],
+            [
+              28.303,
+              -13.177
+            ],
+            [
+              30.423,
+              -13.178
+            ],
+            [
+              30.503,
+              -13.098
+            ],
+            [
+              30.504,
+              -12.418
+            ],
+            [
+              31.944,
+              -12.419
+            ],
+            [
+              31.943,
+              -12.699
+            ],
+            [
+              32.023,
+              -12.779
+            ],
+            [
+              35.183,
+              -12.78
+            ],
+            [
+              35.183,
+              -14.06
+            ],
+            [
+              33.823,
+              -14.06
+            ],
+            [
+              33.743,
+              -14.14
+            ],
+            [
+              33.742,
+              -15.46
+            ],
+            [
+              33.822,
+              -15.54
+            ],
+            [
+              34.642,
+              -15.54
+            ],
+            [
+              34.641,
+              -16.1
+            ],
+            [
+              35.542,
+              -16.101
+            ],
+            [
+              35.541,
+              -16.901
+            ],
+            [
+              35.539,
+              -19.055
+            ]
+          ]
+        ],
+        "edited": true
+      },
+      {
+        "floor": 1,
+        "y": 2.872,
+        "rings": [
+          [
+            [
+              35.65,
+              -18.688
+            ],
+            [
+              31.314,
+              -18.685
+            ],
+            [
+              31.317,
+              -14.165
+            ],
+            [
+              31.233,
+              -14.125
+            ],
+            [
+              29.913,
+              -14.125
+            ],
+            [
+              29.713,
+              -14.005
+            ],
+            [
+              29.713,
+              -13.405
+            ],
+            [
+              29.873,
+              -13.325
+            ],
+            [
+              29.873,
+              -13.165
+            ],
+            [
+              30.393,
+              -13.165
+            ],
+            [
+              30.493,
+              -13.085
+            ],
+            [
+              30.494,
+              -12.365
+            ],
+            [
+              33.794,
+              -12.367
+            ],
+            [
+              33.793,
+              -12.967
+            ],
+            [
+              33.913,
+              -13.047
+            ],
+            [
+              33.913,
+              -13.767
+            ],
+            [
+              33.793,
+              -13.847
+            ],
+            [
+              33.793,
+              -14.247
+            ],
+            [
+              33.873,
+              -14.327
+            ],
+            [
+              35.533,
+              -14.328
+            ],
+            [
+              35.531,
+              -16.888
+            ],
+            [
+              35.651,
+              -16.928
+            ]
+          ]
+        ],
+        "edited": true
+      }
+    ]
+  },
+  "hotspots": [],
+  "customization": {
+    "nadirLink": "https://gateverse.net/",
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/",
+    "music": {
+      "url": "custom/eeb54efc93ebc06a.mp3",
+      "volume": 0.5,
+      "loop": true
+    }
+  }
+}

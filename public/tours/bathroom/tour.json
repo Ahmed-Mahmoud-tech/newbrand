@@ -1,0 +1,703 @@
+{
+  "version": 3,
+  "tour": {
+    "id": "bathroom",
+    "name": "bathroom",
+    "startSweep": "s_00",
+    "startRotation": [
+      0,
+      0,
+      0
+    ],
+    "watermark": false
+  },
+  "assetBase": "./",
+  "sweeps": [
+    {
+      "id": "s_00",
+      "position": [
+        0.1,
+        1.4,
+        3.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_00/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_00/depth_{f}.raw.gz"
+      },
+      "floorY": 0.005,
+      "label": "1"
+    },
+    {
+      "id": "s_01",
+      "position": [
+        1.4,
+        1.4,
+        3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_01/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_01/depth_{f}.raw.gz"
+      },
+      "floorY": 0.011,
+      "label": "2"
+    },
+    {
+      "id": "s_02",
+      "position": [
+        1,
+        1.4,
+        1.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_02/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_02/depth_{f}.raw.gz"
+      },
+      "floorY": 0.01,
+      "label": "3"
+    },
+    {
+      "id": "s_03",
+      "position": [
+        -0.2,
+        1.4,
+        0.2
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_03/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_03/depth_{f}.raw.gz"
+      },
+      "floorY": 0.01,
+      "label": "4"
+    },
+    {
+      "id": "s_04",
+      "position": [
+        -1.3,
+        1.4,
+        0.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_04/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_04/depth_{f}.raw.gz"
+      },
+      "floorY": 0.011,
+      "label": "5"
+    },
+    {
+      "id": "s_05",
+      "position": [
+        -0.5,
+        1.4,
+        1.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_05/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_05/depth_{f}.raw.gz"
+      },
+      "floorY": 0.003,
+      "label": "6"
+    },
+    {
+      "id": "s_06",
+      "position": [
+        -1.4,
+        1.4,
+        3
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_06/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_06/depth_{f}.raw.gz"
+      },
+      "floorY": 0.001,
+      "label": "7"
+    },
+    {
+      "id": "s_07",
+      "position": [
+        -1.3,
+        1.4,
+        -0.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_07/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_07/depth_{f}.raw.gz"
+      },
+      "floorY": 0.011,
+      "label": "8"
+    },
+    {
+      "id": "s_08",
+      "position": [
+        0,
+        1.4,
+        -1.6
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_08/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_08/depth_{f}.raw.gz"
+      },
+      "floorY": 0.011,
+      "label": "9"
+    },
+    {
+      "id": "s_09",
+      "position": [
+        1.3,
+        1.4,
+        -1.1
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_09/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_09/depth_{f}.raw.gz"
+      },
+      "floorY": 0.01,
+      "label": "10"
+    },
+    {
+      "id": "s_10",
+      "position": [
+        1.4,
+        1.4,
+        -2.8
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_10/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_10/depth_{f}.raw.gz"
+      },
+      "floorY": 0.012,
+      "label": "11"
+    },
+    {
+      "id": "s_11",
+      "position": [
+        -1.5,
+        1.4117,
+        -2.5
+      ],
+      "yawOffset": 0,
+      "floor": 0,
+      "captureHeight": 1.388491690158844,
+      "pano": {
+        "type": "cubemap-tiles",
+        "levels": [
+          512,
+          1024,
+          2048
+        ],
+        "tileSize": 512,
+        "singleTileMaxLevel": 1024,
+        "urlTemplate": "sweeps/s_11/{level}_face{f}_{x}_{y}.webp"
+      },
+      "registrationConfidence": 1,
+      "depth": {
+        "cubemap": "sweeps/s_11/depth_{f}.raw.gz"
+      },
+      "floorY": 0.01,
+      "label": "12"
+    }
+  ],
+  "graph": {
+    "edges": [
+      [
+        "s_00",
+        "s_01"
+      ],
+      [
+        "s_00",
+        "s_02"
+      ],
+      [
+        "s_00",
+        "s_03"
+      ],
+      [
+        "s_00",
+        "s_04"
+      ],
+      [
+        "s_00",
+        "s_05"
+      ],
+      [
+        "s_00",
+        "s_06"
+      ],
+      [
+        "s_00",
+        "s_07"
+      ],
+      [
+        "s_00",
+        "s_08"
+      ],
+      [
+        "s_00",
+        "s_09"
+      ],
+      [
+        "s_00",
+        "s_10"
+      ],
+      [
+        "s_00",
+        "s_11"
+      ],
+      [
+        "s_01",
+        "s_02"
+      ],
+      [
+        "s_01",
+        "s_03"
+      ],
+      [
+        "s_01",
+        "s_04"
+      ],
+      [
+        "s_01",
+        "s_05"
+      ],
+      [
+        "s_01",
+        "s_06"
+      ],
+      [
+        "s_01",
+        "s_07"
+      ],
+      [
+        "s_01",
+        "s_08"
+      ],
+      [
+        "s_01",
+        "s_09"
+      ],
+      [
+        "s_01",
+        "s_10"
+      ],
+      [
+        "s_01",
+        "s_11"
+      ],
+      [
+        "s_02",
+        "s_03"
+      ],
+      [
+        "s_02",
+        "s_04"
+      ],
+      [
+        "s_02",
+        "s_05"
+      ],
+      [
+        "s_02",
+        "s_06"
+      ],
+      [
+        "s_02",
+        "s_07"
+      ],
+      [
+        "s_02",
+        "s_08"
+      ],
+      [
+        "s_02",
+        "s_09"
+      ],
+      [
+        "s_02",
+        "s_10"
+      ],
+      [
+        "s_02",
+        "s_11"
+      ],
+      [
+        "s_03",
+        "s_04"
+      ],
+      [
+        "s_03",
+        "s_05"
+      ],
+      [
+        "s_03",
+        "s_06"
+      ],
+      [
+        "s_03",
+        "s_07"
+      ],
+      [
+        "s_03",
+        "s_08"
+      ],
+      [
+        "s_03",
+        "s_09"
+      ],
+      [
+        "s_03",
+        "s_10"
+      ],
+      [
+        "s_03",
+        "s_11"
+      ],
+      [
+        "s_04",
+        "s_05"
+      ],
+      [
+        "s_04",
+        "s_06"
+      ],
+      [
+        "s_04",
+        "s_07"
+      ],
+      [
+        "s_04",
+        "s_08"
+      ],
+      [
+        "s_04",
+        "s_09"
+      ],
+      [
+        "s_04",
+        "s_10"
+      ],
+      [
+        "s_04",
+        "s_11"
+      ],
+      [
+        "s_05",
+        "s_06"
+      ],
+      [
+        "s_05",
+        "s_07"
+      ],
+      [
+        "s_05",
+        "s_08"
+      ],
+      [
+        "s_05",
+        "s_09"
+      ],
+      [
+        "s_05",
+        "s_10"
+      ],
+      [
+        "s_05",
+        "s_11"
+      ],
+      [
+        "s_06",
+        "s_07"
+      ],
+      [
+        "s_06",
+        "s_08"
+      ],
+      [
+        "s_06",
+        "s_09"
+      ],
+      [
+        "s_06",
+        "s_10"
+      ],
+      [
+        "s_06",
+        "s_11"
+      ],
+      [
+        "s_07",
+        "s_08"
+      ],
+      [
+        "s_07",
+        "s_09"
+      ],
+      [
+        "s_07",
+        "s_10"
+      ],
+      [
+        "s_07",
+        "s_11"
+      ],
+      [
+        "s_08",
+        "s_09"
+      ],
+      [
+        "s_08",
+        "s_10"
+      ],
+      [
+        "s_08",
+        "s_11"
+      ],
+      [
+        "s_09",
+        "s_10"
+      ],
+      [
+        "s_09",
+        "s_11"
+      ],
+      [
+        "s_10",
+        "s_11"
+      ]
+    ]
+  },
+  "rooms": [],
+  "tags": [],
+  "reel": [],
+  "mesh": {
+    "tier": "A",
+    "surface": "poisson",
+    "lods": [
+      {
+        "lod": 3,
+        "chunks": [
+          "mesh/model.glb.gz"
+        ],
+        "tris": 274699,
+        "bytes": 10438174,
+        "textured": true
+      },
+      {
+        "lod": 0,
+        "chunks": [
+          "mesh/model-preview.glb.gz"
+        ],
+        "tris": 41202,
+        "textured": true,
+        "preview": true,
+        "bytes": 1015766
+      }
+    ],
+    "bounds": {
+      "min": [
+        -2.094301700592041,
+        0.002812623977661133,
+        -3.7401223182678223
+      ],
+      "max": [
+        2.0754456520080566,
+        2.611250162124634,
+        3.6478309631347656
+      ]
+    }
+  },
+  "floorPlan": {
+    "floors": [
+      {
+        "floor": 0,
+        "y": 0.012,
+        "rings": [
+          [
+            [
+              1.983,
+              -3.566
+            ],
+            [
+              1.783,
+              -3.645
+            ],
+            [
+              -1.777,
+              -3.641
+            ],
+            [
+              -1.992,
+              -3.56
+            ],
+            [
+              -1.982,
+              3.56
+            ],
+            [
+              1.993,
+              3.554
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "hotspots": [],
+  "customization": {
+    "nadirLink": "https://gateverse.net/",
+    "logoUrl": "custom/663df0b2455b9f0e.webp",
+    "logoLink": "https://gateverse.net/"
+  }
+}
