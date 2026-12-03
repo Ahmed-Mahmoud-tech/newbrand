@@ -698,6 +698,11 @@
   "customization": {
     "nadirLink": "https://gateverse.net/",
     "logoUrl": "custom/663df0b2455b9f0e.webp",
-    "logoLink": "https://gateverse.net/"
+    "logoLink": "https://gateverse.net/",
+    "music": {
+      "url": "custom/1263ab5f1badfd50.mp3",
+      "volume": 0.7,
+      "loop": true
+    }
   }
 }
