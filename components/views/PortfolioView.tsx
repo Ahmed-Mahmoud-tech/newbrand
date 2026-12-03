@@ -58,8 +58,8 @@ function Cards({ tours, tag, locale }: { tours: ShowcaseTour[]; tag: string; loc
                     key={t.slug}
                     className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-250 ease-soft hover:border-bronze-light hover:shadow-[0_24px_60px_rgba(23,24,26,0.08)] motion-reduce:transition-none"
                 >
-                    <a href={`/tour/${t.slug}`} className="relative block aspect-video bg-black" target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-                        <Image src={t.img} alt="" sizes="(max-width: 860px) 100vw, 620px" className="block size-full object-cover" />
+                    <a href={`/tour/${t.slug}`} className="relative block h-[clamp(220px,31vw,420px)] w-full overflow-hidden bg-black" target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                        <Image src={t.img} alt="" fill sizes="(max-width: 860px) 100vw, 620px" className="object-cover" />
                         <span className="absolute inset-s-3.5 bottom-3.5 rounded-full bg-[rgba(10,10,10,0.72)] px-3 py-1.5 text-[13px] font-semibold text-bronze-light backdrop-blur-[6px]">
                             {tag}
                         </span>

@@ -6,9 +6,11 @@ import type { StaticImageData } from 'next/image'
 import { IMAGES } from '@/lib/images'
 import type { Locale } from '@/lib/i18n'
 import apartmentModelImg from '@/public/images/portfolio/apartment-model.webp'
-import apartmentsImg from '@/public/images/portfolio/apartments.webp'
+import bathroomImg from '@/public/images/portfolio/bathroom.png'
 import bedroomImg from '@/public/images/portfolio/bedroom.webp'
 import duplexImg from '@/public/images/portfolio/duplex.webp'
+import modernApartmentImg from '@/public/images/portfolio/modern-apartment.png'
+import officeImg from '@/public/images/portfolio/office.png'
 
 /**
  * The tours shown on /portfolio and in the home page strip. The 3D tours are demonstrations made
@@ -38,9 +40,9 @@ export const TOURS_3D: ShowcaseTour[] = [
         model: { title: 'Duplex', author: 'SrMonteiro', url: 'https://sketchfab.com/3d-models/duplex-70ab4f4164b54afbad87f174f8b285c1' },
     },
     {
-        slug: 'apartments',
-        img: apartmentsImg,
-        name: { en: 'Compact apartment', ar: 'شقة صغيرة' },
+        slug: 'modern-apartment',
+        img: modernApartmentImg,
+        name: { en: 'Apartment', ar: 'شقة' },
         model: { title: 'Apartments', author: 'SrMonteiro', url: 'https://sketchfab.com/3d-models/apartments-6b81c0e9b2b34f9f892670a673f254db' },
     },
     {
@@ -49,11 +51,22 @@ export const TOURS_3D: ShowcaseTour[] = [
         name: { en: 'Master bedroom', ar: 'غرفة نوم ماستر' },
         model: { title: 'Bedroom', author: 'Kiem Truong', url: 'https://sketchfab.com/3d-models/bedroom-9918cac4e57640f0bd149fc3f614b505' },
     },
+    {
+        slug: 'bathroom',
+        img: bathroomImg,
+        name: { en: 'Modern Bathroom', ar: 'حمام عصري' },
+    },
+    {
+        slug: 'office',
+        img: officeImg,
+        name: { en: 'Office Environment', ar: 'بيئة مكتب عصرية' },
+    },
 ]
 
 export const TOURS_360: ShowcaseTour[] = [
     { slug: 'the-circle', img: IMAGES.circleOffice, name: { en: 'The Circle, Alexandria', ar: 'ذا سيركل، إسكندرية' } },
     { slug: 'shaghof', img: IMAGES.shaghofWindow, name: { en: 'Shaghof, Alexandria', ar: 'شغوف، إسكندرية' } },
+    { slug: 'king-gym', img: IMAGES.gymFloor, name: { en: 'King Gym, Alexandria', ar: 'كينج جيم، إسكندرية' } },
 ]
 
 /** Number of viewpoints, or null when the tour is not on this site yet. */
