@@ -16,6 +16,7 @@ export const dynamic = 'force-dynamic'
 const MAX_BODY = 10_000
 const WINDOW_MS = 10 * 60_000
 const MAX_PER_WINDOW = 5
+const INQUIRY_RECIPIENT = 'contact@gateverse.net'
 
 // Per server instance; blunts a script submitting in a loop. Not persisted.
 const recent = new Map<string, { n: number; until: number }>()
@@ -61,6 +62,67 @@ function ensureTable(pool: NonNullable<ReturnType<typeof db>>) {
 }
 
 const short = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : null)
+
+function escapeHtml(value: string): string {
+    const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }
+    return value.replace(/[&<>"']/g, (char) => entities[char])
+}
+
+async function sendInquiryEmail(inquiry: NonNullable<ReturnType<typeof parse>>, ref: string, locale: string, page: string | null) {
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey || !inquiry) return false
+
+    const from = process.env.INQUIRY_FROM_EMAIL || 'Gateverse <inquiries@gateverse.net>'
+    const text = [
+        `New Gateverse inquiry`,
+        `Reference: ${ref}`,
+        `Locale: ${locale}`,
+        `Page: ${page || '-'}`,
+        '',
+        `Name: ${inquiry.name}`,
+        `Company: ${inquiry.company}`,
+        `Email: ${inquiry.email}`,
+        `Phone: ${inquiry.phone}`,
+        `Project type: ${inquiry.projectType}`,
+        `Location: ${inquiry.location}`,
+        `Status: ${inquiry.status}`,
+        `Service: ${inquiry.service}`,
+        '',
+        `Details: ${inquiry.details || '-'}`,
+    ].join('\n')
+
+    const html = text
+        .split('\n')
+        .map((line) => `<div>${escapeHtml(line) || '&nbsp;'}</div>`)
+        .join('')
+
+    try {
+        const response = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                from,
+                to: [INQUIRY_RECIPIENT],
+                reply_to: inquiry.email,
+                subject: `New project inquiry ${ref} - ${inquiry.name}`,
+                text,
+                html,
+            }),
+        })
+        if (!response.ok) {
+            const error = await response.text()
+            console.error('[inquiry-email]', response.status, error.slice(0, 500))
+            return false
+        }
+        return true
+    } catch (e) {
+        console.error('[inquiry-email]', (e as Error).message)
+        return false
+    }
+}
 
 export async function POST(req: Request) {
     // Same-site only: a form on another site must not post here.
@@ -122,7 +184,10 @@ export async function POST(req: Request) {
             ],
         )
         const ref = `GV-${rows[0].id.slice(0, 8).toUpperCase()}`
-        return NextResponse.json({ ok: true, ref }, { status: 201 })
+        const locale = body.locale === 'ar' ? 'ar' : 'en'
+        const page = short(body.page, 500)
+        const emailSent = await sendInquiryEmail(inquiry, ref, locale, page)
+        return NextResponse.json({ ok: true, ref, emailSent }, { status: 201 })
     } catch (e) {
         console.error('[inquiry]', (e as Error).message)
         return NextResponse.json({ error: 'server' }, { status: 500 })
