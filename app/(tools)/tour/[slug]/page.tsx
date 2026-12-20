@@ -6,10 +6,10 @@ import { notFound } from 'next/navigation'
 import { preloadModule } from 'react-dom'
 
 import { PORTFOLIO } from '@/lib/packages'
+import { listTour, offlineAllowed, tourName, tourSlugs } from '@/lib/tourFiles'
 
 import TourViewer from './TourViewer'
 
-const TOURS_DIR = path.join(process.cwd(), 'public', 'tours')
 const PLAYER_FILE = path.join(process.cwd(), 'public', 'tourforge', 'player.js')
 
 /**
@@ -26,26 +26,9 @@ function playerVersion(): string {
     }
 }
 
-function tourName(slug: string): string | null {
-    if (!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(slug)) return null
-    try {
-        const m = JSON.parse(fs.readFileSync(path.join(TOURS_DIR, slug, 'tour.json'), 'utf8')) as { tour?: { name?: string } }
-        return m.tour?.name || slug
-    } catch {
-        return null
-    }
-}
-
 /** One page per imported tour (public/tours/<slug>/tour.json), built at deploy time. */
 export function generateStaticParams(): { slug: string }[] {
-    try {
-        return fs
-            .readdirSync(TOURS_DIR, { withFileTypes: true })
-            .filter((d) => d.isDirectory() && !d.name.startsWith('.') && fs.existsSync(path.join(TOURS_DIR, d.name, 'tour.json')))
-            .map((d) => ({ slug: d.name }))
-    } catch {
-        return []
-    }
+    return tourSlugs().map((slug) => ({ slug }))
 }
 
 // NOT `dynamicParams = false`: the dev server caches the list above, so a tour imported at
@@ -81,6 +64,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title,
         description,
         alternates: { canonical: `/tour/${slug}` },
+        // installs as its own app that opens into the tour, also without a connection
+        // (and only when the owner allows saving it: an installed tour is an offline one)
+        ...(offlineAllowed(slug) && {
+            manifest: `/tour/${slug}/manifest.webmanifest`,
+            appleWebApp: { capable: true, title: name, statusBarStyle: 'black' as const },
+        }),
         // The share image is set explicitly: this route group's root layout is not app/, so the
         // app-root opengraph-image.png is not attached on its own.
         openGraph: { type: 'website', url: `/tour/${slug}`, siteName: 'Gateverse', locale: 'ar_EG', title, description, images: ['/opengraph-image.png'] },
@@ -97,5 +86,5 @@ export default async function TourPage({ params }: Props) {
     // dependency chain: HTML -> Next's JS -> player -> tiles). TourViewer's fetch() and import()
     // of the same URL are then served from it.
     preloadModule(version ? `/tourforge/player.js?v=${version}` : '/tourforge/player.js')
-    return <TourViewer slug={slug} name={name} playerVersion={version} />
+    return <TourViewer slug={slug} name={name} playerVersion={version} tourVersion={listTour(slug)?.version ?? ''} offline={offlineAllowed(slug)} />
 }

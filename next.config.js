@@ -69,6 +69,9 @@ const nextConfig = {
     outputFileTracingExcludes: {
         '/tour/[slug]': ['public/tours/*/sweeps/**', 'public/tours/*/mesh/**', 'public/tours/*/custom/**', 'public/videos/**'],
         '/api/admin/tours': ['public/**'],
+        // both prebuilt per tour: lib/tourFiles.ts reads the folder at build time
+        '/tour/[slug]/manifest.webmanifest': ['public/tours/*/sweeps/**', 'public/tours/*/mesh/**', 'public/tours/*/custom/**', 'public/videos/**'],
+        '/api/tour/[slug]/offline': ['public/**'],
     },
     poweredByHeader: false,
     reactStrictMode: true,
@@ -139,6 +142,8 @@ const nextConfig = {
                 source: '/tours/:path*',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
             },
+            // The offline service worker: a fix must reach phones that already saved a tour.
+            { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
             // Re-importing a tour replaces these in place, so keep them fresher.
             {
                 source: '/tours/:slug/tour.json',

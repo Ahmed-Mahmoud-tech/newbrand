@@ -14,6 +14,12 @@
     padding: 0;
 }
 
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .btn {
     display: flex;
     align-items: center;

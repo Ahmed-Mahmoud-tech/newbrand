@@ -1,10 +1,12 @@
 'use client'
 
 import { getImageProps } from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import logo from '@/public/images/logo-sm.png'
 import ContactBar from './ContactBar'
+import { checkSaved, offlineSupported, removeSaved } from './offline'
+import OfflineSave from './OfflineSave'
 import TourLoader from './TourLoader'
 import { track, trackViewOnce } from './track'
 
@@ -23,12 +25,16 @@ interface TourForgeModule {
 // Written by the tour import (lib/tourImport.ts); a plain ES module with no dependencies.
 // Loaded as `?v=<content hash>` (page.tsx), so a new player is never served from a stale cache.
 const PLAYER_SRC = '/tourforge/player.js'
+const NADIR_SRC = '/tourforge/nadir.jpg'
 
 // The player draws the card at the top left (logo, tour name, "Powered by Gateverse"). A tour
 // with a client's logo of its own (set in the TourForge editor) shows that one; every other tour
 // shows ours, linking home. Next's optimised copies at 1x/2x of the card's 28 px (phone) height:
 // a few kB of WebP instead of the 36 kB PNG.
 const { src: GATEVERSE_LOGO, srcSet: GATEVERSE_LOGO_SRCSET } = getImageProps({ src: logo, alt: 'GateVerse', height: 28 }).props
+
+/** What the page loads besides the tour's own folder and Next's files, for the offline copy. */
+const siteAssets = (playerSrc: string) => [playerSrc, NADIR_SRC, GATEVERSE_LOGO, ...(GATEVERSE_LOGO_SRCSET ?? '').split(', ').map((s) => s.split(' ')[0])].filter(Boolean)
 
 // Share of the progress bar each loading stage fills. The player has no progress hook, so
 // the mount stage creeps toward MOUNT_END, nudged by each tour asset the browser finishes.
@@ -65,7 +71,22 @@ async function fetchWithProgress(url: string, onProgress: (f: number) => void): 
     return new Blob(chunks as BlobPart[], { type: res.headers.get('content-type') ?? '' })
 }
 
-export default function TourViewer({ slug, name, playerVersion }: { slug: string; name: string; playerVersion: string }) {
+export default function TourViewer({
+    slug,
+    name,
+    playerVersion,
+    tourVersion,
+    offline,
+}: {
+    slug: string
+    name: string
+    playerVersion: string
+    tourVersion: string
+    /** the owner allows "save for offline" (editor switch) */
+    offline: boolean
+}) {
+    const playerSrc = playerVersion ? `${PLAYER_SRC}?v=${playerVersion}` : PLAYER_SRC
+    const assets = useMemo(() => siteAssets(playerSrc), [playerSrc])
     const ref = useRef<HTMLDivElement>(null)
     const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
     const [stage, setStage] = useState<Stage>('player')
@@ -90,6 +111,10 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
 
         ;(async () => {
             try {
+                // A saved copy of an older tour must not answer for this one (offline.ts).
+                // Turned off in the editor: copies visitors saved before go too.
+                if (offlineSupported()) await (offline ? checkSaved(slug, tourVersion) : removeSaved(slug)).catch(() => {})
+
                 // The manifest is a few kB: ask for it now, beside the player, rather than one
                 // round trip after it. Passed in so the player doesn't fetch it again;
                 // manifestUrl still tells it where relative assets live.
@@ -104,7 +129,6 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
                 //    HTTP cache, so the import below reuses it. Not a blob: import: the CSP's
                 //    script-src forbids blob:. page.tsx already modulepreloads it.
                 setStage('player')
-                const playerSrc = playerVersion ? `${PLAYER_SRC}?v=${playerVersion}` : PLAYER_SRC
                 await fetchWithProgress(playerSrc, (f) => bump(f * PLAYER_END)).catch(() => {})
                 // webpackIgnore: load the file from public/ at runtime instead of bundling it
                 const mod = (await import(/* webpackIgnore: true */ playerSrc)) as TourForgeModule
@@ -142,7 +166,7 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
                     // the page IS the tour: arrows walk point to point and W/A/S/D turn,
                     // without clicking into the canvas first
                     keyboard: 'page',
-                    nadir: { url: '/tourforge/nadir.jpg' },
+                    nadir: { url: NADIR_SRC },
                 })
                 if (cancelled) return p.destroy()
                 player = p
@@ -168,7 +192,7 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
             clearInterval(creep)
             player?.destroy()
         }
-    }, [slug, playerVersion])
+    }, [slug, playerSrc, tourVersion, offline])
 
     // Ease the visible bar toward the target so jumps read as smooth motion.
     useEffect(() => {
@@ -196,7 +220,14 @@ export default function TourViewer({ slug, name, playerVersion }: { slug: string
     return (
         <div style={{ position: 'fixed', inset: 0, background: '#000' }}>
             <div ref={ref} style={{ position: 'absolute', inset: 0 }} aria-label={name} />
-            {state === 'ready' && !inVR && <ContactBar slug={slug} name={name} />}
+            {state === 'ready' && (
+                // hidden in VR, not unmounted: unmounting would stop an offline download
+                <div hidden={inVR}>
+                    <ContactBar slug={slug} name={name}>
+                        {offline && <OfflineSave slug={slug} playerVersion={playerVersion} assets={assets} />}
+                    </ContactBar>
+                </div>
+            )}
             {!loaderGone && <TourLoader name={name} progress={shown} label={LABELS[stage]} error={state === 'error'} leaving={leaving} />}
         </div>
     )
