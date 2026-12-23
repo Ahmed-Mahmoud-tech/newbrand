@@ -1,55 +1,61 @@
 # Gateverse
 
-> Gateverse (جيت فيرس) makes interactive property tours for real estate developers in Egypt. It turns a developer's existing 3D model into a walkable 3D tour of units that are not built yet, and captures ready units, show apartments and sales centres as on-site 360° tours. Every tour includes VR at no extra cost, works in the browser on phones, laptops and VR headsets, and can be embedded on the developer's own website. Based in Alexandria, serving developers across Egypt.
+> Gateverse (GateVerse, جيت فيرس) makes interactive virtual tours for real estate in Egypt, in two services. 3D tours are for spaces not built yet: the client or their designer exports 360 renders from the design and Gateverse turns them into a walkable tour, delivered within 3 working days of receiving the images. 360 tours are for ready spaces: Gateverse shoots them on site in Alexandria (other governorates by agreement) and delivers within 3 working days of the shoot. Every tour runs in the browser on phones, laptops and VR headsets with no app, VR is included at no extra cost, and every tour carries the Gateverse name. Tours run on TourForge, the tour platform Gateverse built itself, which uses AI to place the 360 photos and build a 3D model and floor plan from them. Based in Alexandria, Egypt.
 
 Website: https://www.gateverse.net (English) and https://www.gateverse.net/ar (Arabic). Service in Arabic and English.
 
 ## Services
 
-- [3D walkthroughs for off-plan units](https://www.gateverse.net/solutions/3d-walkthroughs): an interactive tour made from the 3D model the developer's architects already have (SketchUp, Revit, 3ds Max and similar). Buyers walk freely through every room of a unit that is not built yet. Gateverse does not build or edit 3D models: the model must already have its materials and furniture. Delivered within 3 working days of receiving the images.
-- [360° tours of ready units](https://www.gateverse.net/solutions/360-virtual-tours): on-site 360° capture of show apartments, sales centres and delivered units, for developers and real estate brokers. Captured in Alexandria; other Egyptian cities at the same price plus travel costs.
+- [3D virtual tours from 360 renders](https://www.gateverse.net/3d-tours): for designs not built yet. The client or their designer exports 360 renders from the model and sends them; Gateverse builds the interactive tour with pop-ups, WhatsApp buttons and VR. Delivered within 3 working days of receiving the images. Gateverse does not accept the raw 3D model and does not do modeling or rendering. For interior design and architecture offices, rendering studios and real estate developers.
+- [360° virtual tours of ready spaces](https://www.gateverse.net/360-tours): Gateverse shoots the real space on site (show apartments, sales centres, delivered units and other ready spaces) in Alexandria, and in other governorates by agreement. Delivered within 3 working days of the shoot. For developers, real estate brokers and owners of ready spaces.
+
+## Which service?
+
+- The space is not built yet: a 3D tour from the 360 renders of the design.
+- The space is ready: a 360 tour shot on site.
 
 ## Inside every tour
 
-- Free walking between rooms and a list of locations
-- Dollhouse view and a measuring tool
-- Pop-ups with unit details, prices, a video or a lead form
-- WhatsApp and social media buttons that reach the sales team
-- VR headset support at no extra cost, plus phones and laptops (no app)
-- A share link, an iframe embed code for the developer's website, and a QR code
+- Walking between rooms along the tour path
+- Dollhouse view, floor plan and a measuring tool
+- Pop-ups with details, prices, a video or a lead form
+- WhatsApp buttons that reach the sales team, and visit statistics
+- VR headsets at no extra cost, plus phones and laptops (no app)
+- A share link, an iframe embed code for the client's website, and a QR code
+- Arabic and English
 
-## How a 3D tour is made
+## TourForge: Gateverse's own platform and AI
 
-1. A short online meeting with the developer's 3D person to agree the tour points.
-2. Gateverse sends a ready script; the 3D person uses it to export the images from the model.
-3. Gateverse builds the tour with pop-ups, WhatsApp buttons and the project's branding.
-4. Delivery within 3 working days; the developer reviews, then gets the final link, iframe code and QR.
+Gateverse built its own tour platform, TourForge, instead of renting tour software: the platform, the player and the tour hosting are its own. Its AI works out where each 360 photo was taken and how the points connect, estimates the depth in every photo, and builds a 3D model of the space (dollhouse) and a floor plan from them.
 
 ## Try it
 
-- [Live 3D demo: an apartment that is not built](https://www.gateverse.net/tour/apartment-model) (a demonstration made from the CC BY 4.0 model "Appartement" by SrMonteiro, not a client project)
+- [Live 3D demo: an apartment that is not built](https://www.gateverse.net/tour/apartment-model) (a demonstration made from the CC BY 4.0 model "Apartamento" by SrMonteiro, not a client project)
+- [360° tour shot on site: The Circle, Alexandria](https://www.gateverse.net/tour/the-circle)
 - [Portfolio: live 3D and 360° tours](https://www.gateverse.net/portfolio)
-- [360° example captured on site: Shaghof, Alexandria](https://www.gateverse.net/tour/shaghof)
-
-## Who it is for
-
-Real estate developers in Egypt (marketing managers, sales managers and owners of small and mid-size developers), and real estate brokers and marketing companies with ready units.
+- [About Gateverse and TourForge](https://www.gateverse.net/about)
 
 ## Pricing
 
-Prices depend on the service and the number of unit types. Gateverse sends its packages as a PDF after a short call; VR and the first year of hosting for 3D tours are included. Book a call: https://www.gateverse.net/contact
+Prices depend on the service and the number of unit types. After a short call Gateverse sends a PDF with the packages. VR is included in every tour. Book a call: https://www.gateverse.net/contact
 
 ## FAQ
 
-- Does Gateverse build the 3D model? No. It works from the developer's existing model, which must have its materials and furniture.
-- How long does a 3D tour take? 3 working days from receiving the images.
+- Which service do I need? Not built yet: a 3D tour from 360 renders. Ready: a 360 tour shot on site.
+- Do you build the 3D model or render it? No. Send 360 renders exported from your model; Gateverse does not accept the raw model.
+- How long does it take? Within 3 working days: from receiving the renders for 3D, from the shoot day for 360.
 - Does VR cost extra? No, VR is included in every tour.
 - Can the tour go on our website? Yes, with an iframe code, a link and a QR code.
-- Where do you shoot 360° tours? In Alexandria; other cities in Egypt with travel costs.
+- Where do you shoot 360 tours? In Alexandria, and other governorates by agreement.
 
 ## بالعربي
 
-Gateverse (جيت فيرس) بتعمل جولات عقارية تفاعلية للمطورين العقاريين في مصر: جولة 3D من موديل المطور الموجود للوحدات اللي لسه متبنتش، وجولة 360° على الطبيعة للوحدات الجاهزة والشقق النموذج ومراكز البيع. الـ VR داخل في السعر، والجولة تتحط في موقع المطور (iframe)، وفيها بوب أب بالأسعار و التفاصيل وزراير واتساب. إحنا مش بنعمل ولا بنعدّل موديلات 3D. التسليم خلال 3 أيام عمل. مقرنا إسكندرية ونخدم كل مصر. جرّب الجولة: https://www.gateverse.net/tour/apartment-model
+Gateverse (جيت فيرس) بتعمل جولات افتراضية تفاعلية للعقارات في مصر. جولات 3D للأماكن اللي لسه متنفذتش: العميل أو المصمم بتاعه يطلّع رندر 360 من التصميم ويبعته، وإحنا نحوّله لجولة، والتسليم خلال 3 أيام عمل من استلام الصور. مش بنستلم الموديل الخام ومش بنعمل موديلينج ولا رندر. جولات 360 للأماكن الجاهزة: بننزل نصوّر في الموقع في إسكندرية، وباقي المحافظات بالاتفاق، والتسليم خلال 3 أيام عمل من يوم التصوير. الجولة بتتفتح من الموبايل واللاب ونظارات VR من غير تطبيق، والـ VR داخل في السعر، وكل جولة عليها اسم Gateverse. الجولات شغالة على TourForge، منصة الجولات اللي بنيناها بنفسنا، وبتستخدم الذكاء الاصطناعي عشان تبني موديل 3D ومسقط أفقي من صور الـ 360.
+
+- جولات 3D: https://www.gateverse.net/ar/3d-tours
+- جولات 360: https://www.gateverse.net/ar/360-tours
+- أعمالنا: https://www.gateverse.net/ar/portfolio
+- عن Gateverse: https://www.gateverse.net/ar/about
 
 ## Contact and official profiles
 

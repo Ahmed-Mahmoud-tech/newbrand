@@ -75,7 +75,13 @@ function siteSchema(locale: Locale) {
                 },
                 address: { '@type': 'PostalAddress', addressLocality: 'Alexandria', addressCountry: 'EG' },
                 areaServed: { '@type': 'Country', name: 'Egypt' },
-                knowsAbout: ['3D walkthroughs for off-plan real estate', '360° virtual tours of ready units', 'VR property tours', 'Interactive real estate sales tools'],
+                knowsAbout: [
+                    'Virtual tours for real estate',
+                    '3D virtual tours from 360 renders',
+                    '360° virtual tours',
+                    'VR property tours',
+                    '3D reconstruction from 360 photos with AI',
+                ],
                 sameAs: SAME_AS,
             },
             {

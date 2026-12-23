@@ -37,12 +37,13 @@ export default function Tours360View({ locale }: { locale: Locale }) {
     const schema = {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: c.title,
+        name: c.metaTitle,
         serviceType: '360° virtual tours',
         description: c.metaDescription,
         url: absolute(href(locale, TOURS_360_PATH)),
         provider: { '@id': `${SITE_URL}/#organization` },
         areaServed: { '@type': 'Country', name: 'Egypt' },
+        audience: { '@type': 'BusinessAudience', audienceType: 'Real estate developers, brokers and owners of ready spaces in Egypt' },
     }
 
     return (

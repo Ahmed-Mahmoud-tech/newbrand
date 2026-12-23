@@ -40,9 +40,9 @@ export default function HomeView({ locale }: { locale: Locale }) {
         parentOrganization: { '@id': `${SITE_URL}/#organization` },
         telephone: TELEPHONE,
         email: EMAIL,
-        address: { '@type': 'PostalAddress', addressCountry: 'EG' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Alexandria', addressCountry: 'EG' },
         areaServed: [{ '@type': 'Country', name: 'Egypt' }],
-        knowsAbout: ['3D virtual tours from 360 renders', '360 virtual tours of ready spaces', 'VR tours'],
+        knowsAbout: ['Virtual tours for real estate', '3D virtual tours from 360 renders', '360° virtual tours of ready spaces', 'VR tours'],
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: t.solutionsSection.eyebrow,

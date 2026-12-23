@@ -1,10 +1,10 @@
 import { dict } from '@/lib/content'
-import type { Locale } from '@/lib/i18n'
-import { BASE_CITY, EMAIL, TELEPHONE, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
+import { absolute, href, type Locale } from '@/lib/i18n'
+import { BASE_CITY, EMAIL, SITE_URL, TELEPHONE, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
 
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/ui/Icons'
 import InquiryForm from '@/components/views/InquiryForm'
-import { PageHero } from '@/components/sections/Sections'
+import { JsonLd, PageHero } from '@/components/sections/Sections'
 import { Container, Section } from '@/components/ui/primitives'
 
 const PHONE_DISPLAY = TELEPHONE.replace(/-/g, ' ')
@@ -19,8 +19,18 @@ const ICON = 'text-bronze-deep'
 export default function ContactView({ locale }: { locale: Locale }) {
     const t = dict(locale)
     const c = t.contactPage
+    const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: c.metaTitle,
+        description: c.metaDescription,
+        url: absolute(href(locale, '/contact')),
+        inLanguage: locale,
+        about: { '@id': `${SITE_URL}/#organization` },
+    }
     return (
         <>
+            <JsonLd data={schema} />
             <PageHero locale={locale} eyebrow={c.eyebrow} title={c.title} lead={c.lead} trail={[{ name: c.eyebrow, path: '/contact' }]} />
 
             <Section tight>

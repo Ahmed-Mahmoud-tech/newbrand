@@ -6,6 +6,7 @@ import { ArrowIcon } from '@/components/ui/Icons'
 import { Container, Heading, Lead, Section } from '@/components/ui/primitives'
 import { dict } from '@/lib/content'
 import { absolute, href, type Locale } from '@/lib/i18n'
+import { SITE_URL } from '@/lib/site'
 import { liveTours, TOURS_3D, TOURS_360, type ShowcaseTour } from '@/lib/showcase'
 
 import WorkFilter from './WorkFilter'
@@ -19,8 +20,20 @@ export default function PortfolioView({ locale }: { locale: Locale }) {
     const schema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: c.title,
+        name: c.metaTitle,
+        description: c.metaDescription,
         url: absolute(href(locale, '/portfolio')),
+        inLanguage: locale,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: [...liveTours(TOURS_3D), ...liveTours(TOURS_360)].map((tour, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: tour.name[locale],
+                url: absolute(`/tour/${tour.slug}`),
+            })),
+        },
     }
     return (
         <>

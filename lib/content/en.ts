@@ -7,9 +7,8 @@
 
 const en = {
     meta: {
-        homeTitle: 'Gateverse | 3D Tours for Designs Not Built Yet and 360 Tours for Ready Spaces',
-        homeDescription:
-            'Gateverse makes interactive tours that open on any phone: 3D tours from the 360 renders of your design, delivered within 3 working days, and 360 tours we shoot on site for ready spaces in Alexandria.',
+        homeTitle: 'Gateverse | 3D and 360 Virtual Tours for Real Estate in Egypt',
+        homeDescription: 'Virtual tours that open on any phone: 3D tours from your 360 renders in 3 working days, and 360 tours we shoot on site in Alexandria. VR included.',
     },
 
     common: {
@@ -446,9 +445,8 @@ const en = {
 
     /** /3d-tours: 3D tours from 360 renders, for designs not built yet (was the home page until Dec 2026). */
     tours3d: {
-        metaTitle: 'Interactive 3D Tours from 360 Renders, Delivered in 3 Working Days',
-        metaDescription:
-            'Send 360 renders exported from your model and Gateverse turns them into an interactive tour that opens on any phone, delivered within 3 working days. For interior design and architecture offices, rendering studios and developers.',
+        metaTitle: '3D Virtual Tours from Your 360 Renders',
+        metaDescription: 'Send the 360 renders exported from your model and get an interactive virtual tour that opens on any phone, delivered within 3 working days. VR included.',
         hero: {
             eyebrow: 'For interior design and architecture offices, rendering studios and developers',
             title: 'Let your client walk through the design before it is built',
@@ -536,9 +534,8 @@ const en = {
 
     /** /360-tours: on-site 360° tours of ready spaces (moved from the home page, Dec 2026). */
     tours360: {
-        metaTitle: '360 Tours for Ready Spaces in Alexandria',
-        metaDescription:
-            'Gateverse photographs your ready space on site in Alexandria, and other governorates by agreement, so clients can explore it on their phone before they visit.',
+        metaTitle: '360 Virtual Tours of Ready Spaces in Alexandria',
+        metaDescription: 'We shoot your ready space on site in Alexandria, and other governorates by agreement, and deliver a 360 virtual tour within 3 working days. VR included.',
         eyebrow: '360° tours',
         title: '360 tours for ready spaces',
         lead: 'We photograph your space on site, so clients can explore it on their phone before they visit.',
@@ -612,7 +609,7 @@ const en = {
     },
 
     portfolioPage: {
-        metaTitle: 'Our Work: Live 3D and 360° Tours',
+        metaTitle: 'Our Work: Live 3D and 360 Virtual Tours',
         metaDescription: 'Open live GateVerse tours on your phone, laptop or VR headset: 3D tours made from 360 renders, and 360° tours shot on site in Alexandria.',
         filterLabel: 'Show tours',
         filter3d: '3D',
@@ -632,9 +629,9 @@ const en = {
     },
 
     aboutPage: {
-        metaTitle: 'About Gateverse: the team behind TourForge',
+        metaTitle: 'About Gateverse: the Team Behind TourForge',
         metaDescription:
-            'Gateverse is a team in Alexandria, Egypt that built its own tour platform, TourForge, with AI that turns 360 photos into a 3D model and floor plan. 3D and 360 tours delivered within 3 working days.',
+            'Gateverse is an Alexandria team that built TourForge, its own tour platform with AI that turns 360 photos into a 3D model. Tours delivered in 3 working days.',
         eyebrow: 'About GateVerse',
         title: 'A team that builds its own tour technology.',
         lead: 'We are a team from Alexandria that shoots spaces, builds tours and writes the software that runs them. That is why we deliver fast, and why every tour carries our name.',
@@ -672,6 +669,8 @@ const en = {
         aiEyebrow: 'Our own AI',
         aiTitle: 'We built TourForge ourselves.',
         aiLead: 'TourForge is our tour platform. Its AI reads the 360 photos of a space and builds the tour from them automatically.',
+        /** TourForge described for search engines and AI assistants (structured data). */
+        aiSchemaDescription: 'The tour platform Gateverse built itself. Its AI places the 360 photos of a space and builds a 3D model and floor plan from them.',
         aiSteps: [
             {
                 title: 'Places every photo',
@@ -691,7 +690,7 @@ const en = {
     },
 
     contactPage: {
-        metaTitle: 'Book a Free Demo',
+        metaTitle: 'Book a Free Virtual Tour Demo',
         metaDescription: 'Book a free demo of a 3D tour from your 360 renders or a 360° tour of your ready space. Tell Gateverse about your project, or message us on WhatsApp.',
         eyebrow: 'Contact',
         title: 'Tell us about your project.',

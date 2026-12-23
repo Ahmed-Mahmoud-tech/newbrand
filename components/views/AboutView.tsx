@@ -2,16 +2,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import ModelStage from '@/components/media/ModelStage'
-import { Breadcrumb } from '@/components/sections/Sections'
+import { Breadcrumb, JsonLd } from '@/components/sections/Sections'
 import Ticker from '@/components/sections/Ticker'
 import { button } from '@/components/ui/button'
 import { ArrowIcon, WhatsAppIcon } from '@/components/ui/Icons'
 import { Container, Eyebrow, Heading, Lead, Section } from '@/components/ui/primitives'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import { dict } from '@/lib/content'
-import { href, type Locale } from '@/lib/i18n'
+import { absolute, href, type Locale } from '@/lib/i18n'
 import { IMAGES } from '@/lib/images'
-import { WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
+import { SITE_URL, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
 
 /* ── /about ──
  * In the home page's dark look: a photo hero, what we built as a moving line, and TourForge (our own
@@ -44,9 +44,28 @@ export function AboutView({ locale }: { locale: Locale }) {
             </Link>
         </>
     )
+    /** The page is about the organization; TourForge is named as the software it built. */
+    const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: a.metaTitle,
+        description: a.metaDescription,
+        url: absolute(href(locale, '/about')),
+        inLanguage: locale,
+        about: { '@id': `${SITE_URL}/#organization` },
+        mentions: {
+            '@type': 'SoftwareApplication',
+            name: 'TourForge',
+            applicationCategory: 'MultimediaApplication',
+            operatingSystem: 'Web browser',
+            description: a.aiSchemaDescription,
+            creator: { '@id': `${SITE_URL}/#organization` },
+        },
+    }
     return (
         <div className="bg-char-950 text-on-dark tone-cine">
             <ScrollReveal />
+            <JsonLd data={schema} />
 
             {/* ── Hero: a still from a tour we shot, full width ── */}
             <section
