@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next'
 
-import { SOLUTION_SLUGS } from '@/lib/content'
+import { TOURS_360_PATH, TOURS_3D_PATH } from '@/lib/content'
 import { absolute, href } from '@/lib/i18n'
 import { listTours } from '@/lib/tourImport'
 
 /** Marketing pages in both languages (with hreflang alternates), then one page per live tour. */
 const PAGES: { path: string; priority: number; changeFrequency: 'monthly' | 'yearly' }[] = [
     { path: '/', priority: 1, changeFrequency: 'monthly' },
-    ...SOLUTION_SLUGS.map((s) => ({ path: `/solutions/${s}`, priority: 0.9, changeFrequency: 'monthly' as const })),
+    { path: TOURS_3D_PATH, priority: 0.9, changeFrequency: 'monthly' },
+    { path: TOURS_360_PATH, priority: 0.9, changeFrequency: 'monthly' },
     { path: '/portfolio', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/contact', priority: 0.8, changeFrequency: 'yearly' },
     { path: '/about', priority: 0.6, changeFrequency: 'yearly' },

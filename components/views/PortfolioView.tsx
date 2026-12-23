@@ -8,7 +8,12 @@ import { dict } from '@/lib/content'
 import { absolute, href, type Locale } from '@/lib/i18n'
 import { liveTours, TOURS_3D, TOURS_360, type ShowcaseTour } from '@/lib/showcase'
 
-/** /portfolio: every tour that is live on this site, 3D demonstrations first. */
+import WorkFilter from './WorkFilter'
+
+/**
+ * /portfolio: every tour that is live on this site, behind a 3D / 360 filter (3D by default;
+ * /portfolio?type=360 opens on 360). Both lists are rendered, so every tour link is in the HTML.
+ */
 export default function PortfolioView({ locale }: { locale: Locale }) {
     const c = dict(locale).portfolioPage
     const schema = {
@@ -29,20 +34,29 @@ export default function PortfolioView({ locale }: { locale: Locale }) {
                 </Container>
             </section>
 
-            <Section aria-labelledby="p3d-heading">
-                <Container>
-                    <SectionHead title={c.t3d} lead={c.t3dText} id="p3d-heading" />
-                    <Cards tours={TOURS_3D} tag={c.tag3d} locale={locale} />
-                    <p className="mt-10 border-s-3 border-bronze bg-[rgba(176,141,87,0.08)] px-4.5 py-3.5">{c.honesty}</p>
-                </Container>
-            </Section>
-
-            <Section tone="paper2" aria-labelledby="p360-heading">
-                <Container>
-                    <SectionHead title={c.t360} lead={c.t360Text} id="p360-heading" />
-                    <Cards tours={TOURS_360} tag={c.tag360} locale={locale} />
-                </Container>
-            </Section>
+            <WorkFilter
+                label={c.filterLabel}
+                labels={{ '3d': c.filter3d, '360': c.filter360 }}
+                panels={{
+                    '3d': (
+                        <Section aria-labelledby="p3d-heading">
+                            <Container>
+                                <SectionHead title={c.t3d} lead={c.t3dText} id="p3d-heading" />
+                                <Cards tours={TOURS_3D} tag={c.tag3d} locale={locale} />
+                                <p className="mt-10 border-s-3 border-bronze bg-[rgba(176,141,87,0.08)] px-4.5 py-3.5">{c.honesty}</p>
+                            </Container>
+                        </Section>
+                    ),
+                    '360': (
+                        <Section aria-labelledby="p360-heading">
+                            <Container>
+                                <SectionHead title={c.t360} lead={c.t360Text} id="p360-heading" />
+                                <Cards tours={TOURS_360} tag={c.tag360} locale={locale} />
+                            </Container>
+                        </Section>
+                    ),
+                }}
+            />
 
             <CtaBand locale={locale} />
         </>
@@ -58,7 +72,14 @@ function Cards({ tours, tag, locale }: { tours: ShowcaseTour[]; tag: string; loc
                     key={t.slug}
                     className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-250 ease-soft hover:border-bronze-light hover:shadow-[0_24px_60px_rgba(23,24,26,0.08)] motion-reduce:transition-none"
                 >
-                    <a href={`/tour/${t.slug}`} className="relative block h-[clamp(220px,31vw,420px)] w-full overflow-hidden bg-black" target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                    <a
+                        href={`/tour/${t.slug}`}
+                        className="relative block h-[clamp(220px,31vw,420px)] w-full overflow-hidden bg-black"
+                        target="_blank"
+                        rel="noopener"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                    >
                         <Image src={t.img} alt="" fill sizes="(max-width: 860px) 100vw, 620px" className="object-cover" />
                         <span className="absolute inset-s-3.5 bottom-3.5 rounded-full bg-[rgba(10,10,10,0.72)] px-3 py-1.5 text-[13px] font-semibold text-bronze-light backdrop-blur-[6px]">
                             {tag}
@@ -89,12 +110,16 @@ function Cards({ tours, tag, locale }: { tours: ShowcaseTour[]; tag: string; loc
 }
 
 /**
- * Home page strip: every tour that is live on this site, 3D first, as one horizontal row that
- * scrolls sideways. Same data and the same "only if imported" rule as the portfolio page.
+ * A strip of live tours as one horizontal row that scrolls sideways: both kinds, 3D first (home
+ * page), the 3D tours (/3d-tours) or the 360° tours (/360-tours). Same data and the same "only if
+ * imported" rule as the portfolio page.
  */
-export function PortfolioStrip({ locale }: { locale: Locale }) {
+export function PortfolioStrip({ locale, kind }: { locale: Locale; kind: 'all' | '3d' | '360' }) {
     const c = dict(locale).portfolioPage
-    const items = [...liveTours(TOURS_3D).map((t) => ({ ...t, tag: c.tag3d })), ...liveTours(TOURS_360).map((t) => ({ ...t, tag: c.tag360 }))]
+    const items = [
+        ...(kind === '360' ? [] : liveTours(TOURS_3D).map((t) => ({ ...t, tag: c.tag3d }))),
+        ...(kind === '3d' ? [] : liveTours(TOURS_360).map((t) => ({ ...t, tag: c.tag360 }))),
+    ]
     return (
         <ul
             data-reveal-item

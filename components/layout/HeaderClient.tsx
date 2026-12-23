@@ -8,15 +8,10 @@ import { CloseIcon, MenuIcon } from '@/components/ui/Icons'
 import { switchLocale, type Locale } from '@/lib/i18n'
 
 /** A nav link that marks itself as the current page. */
-export function NavLink({ href, children, external, className }: { href: string; children: React.ReactNode; external?: boolean; className?: string }) {
+export function NavLink({ href, children, exact, className }: { href: string; children: React.ReactNode; exact?: boolean; className?: string }) {
     const pathname = usePathname()
-    const current = !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
-    if (external)
-        return (
-            <a href={href} target="_blank" rel="noopener" className={className}>
-                {children}
-            </a>
-        )
+    // exact: Home ("/" or "/ar") would otherwise match every page under it
+    const current = !href.includes('#') && (pathname === href || (!exact && pathname.startsWith(`${href}/`)))
     return (
         <Link href={href} aria-current={current ? 'page' : undefined} className={className}>
             {children}
@@ -50,7 +45,7 @@ export function MobileMenu({
     closeLabel,
     navLabel,
 }: {
-    items: { href: string; label: string; external?: boolean }[]
+    items: { href: string; label: string }[]
     cta: { href: string; label: string }
     openLabel: string
     closeLabel: string
@@ -91,17 +86,11 @@ export function MobileMenu({
                     className="fixed inset-x-0 top-header bottom-0 z-49 flex flex-col gap-1 overflow-y-auto bg-char-950 px-gutter pt-8 pb-10 text-on-dark"
                     aria-label={navLabel}
                 >
-                    {items.map((i) =>
-                        i.external ? (
-                            <a key={i.href} href={i.href} target="_blank" rel="noopener" onClick={() => setOpen(false)} className={MENU_LINK}>
-                                {i.label}
-                            </a>
-                        ) : (
-                            <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className={MENU_LINK}>
-                                {i.label}
-                            </Link>
-                        ),
-                    )}
+                    {items.map((i) => (
+                        <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className={MENU_LINK}>
+                            {i.label}
+                        </Link>
+                    ))}
                     <Link href={cta.href} className={button({ variant: 'primary', className: 'mt-7' })} onClick={() => setOpen(false)}>
                         {cta.label}
                     </Link>

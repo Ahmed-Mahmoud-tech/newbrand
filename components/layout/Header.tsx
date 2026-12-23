@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { button } from '@/components/ui/button'
 import { Container } from '@/components/ui/primitives'
-import { dict } from '@/lib/content'
+import { dict, TOURS_360_PATH, TOURS_3D_PATH } from '@/lib/content'
 import { href, type Locale } from '@/lib/i18n'
 import { BRAND } from '@/lib/site'
 
@@ -12,10 +12,10 @@ import Wordmark from './Wordmark'
 export function navItems(locale: Locale) {
     const t = dict(locale).nav
     return [
-        { href: '/tour/apartment-model', label: t.demo, external: true },
-        { href: href(locale, '/#solutions'), label: t.services },
+        { href: href(locale, '/'), label: t.home, exact: true },
+        { href: href(locale, TOURS_3D_PATH), label: t.tours3d },
+        { href: href(locale, TOURS_360_PATH), label: t.tours360 },
         { href: href(locale, '/portfolio'), label: t.work },
-        { href: href(locale, '/#process'), label: t.process },
         { href: href(locale, '/about'), label: t.about },
         { href: href(locale, '/contact'), label: t.contact },
     ]
@@ -35,7 +35,7 @@ export default function Header({ locale }: { locale: Locale }) {
                         <NavLink
                             key={i.href}
                             href={i.href}
-                            external={i.external}
+                            exact={i.exact}
                             className="py-2 text-[14px] font-medium text-on-dark-dim transition-colors duration-250 hover:text-on-dark aria-[current=page]:text-on-dark aria-[current=page]:shadow-[inset_0_-1px_0_var(--color-bronze)]"
                         >
                             {i.label}

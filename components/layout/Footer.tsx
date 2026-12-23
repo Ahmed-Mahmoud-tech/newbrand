@@ -4,8 +4,9 @@ import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon } f
 import { Container } from '@/components/ui/primitives'
 import { dict, solutionPath } from '@/lib/content'
 import { href, type Locale } from '@/lib/i18n'
-import { BRAND, EMAIL, SOCIAL_LINKS, TELEPHONE, WHATSAPP_MESSAGE, whatsappLink } from '@/lib/site'
+import { BRAND, EMAIL, SOCIAL_LINKS, TELEPHONE } from '@/lib/site'
 
+import WhatsAppLink from './WhatsAppLink'
 import Wordmark from './Wordmark'
 
 const SOCIAL_ICON = { instagram: InstagramIcon, facebook: FacebookIcon, linkedin: LinkedInIcon, tiktok: TikTokIcon }
@@ -72,7 +73,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                                 <Link href={href(locale, '/about')}>{t.nav.about}</Link>
                             </li>
                             <li>
-                                <Link href={href(locale, '/#process')}>{t.nav.process}</Link>
+                                <Link href={href(locale, '/3d-tours#process')}>{t.nav.process}</Link>
                             </li>
                             <li>
                                 <Link href={href(locale, '/contact')}>{t.nav.contact}</Link>
@@ -87,9 +88,9 @@ export default function Footer({ locale }: { locale: Locale }) {
                                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                             </li>
                             <li>
-                                <a href={whatsappLink(WHATSAPP_MESSAGE[locale])} target="_blank" rel="noopener noreferrer">
+                                <WhatsAppLink locale={locale}>
                                     {t.common.whatsapp}: <span className="bidi-ltr">{PHONE_DISPLAY}</span>
-                                </a>
+                                </WhatsAppLink>
                             </li>
                             <li>
                                 <a href={`tel:${TELEPHONE.replace(/-/g, '')}`}>
@@ -108,15 +109,13 @@ export default function Footer({ locale }: { locale: Locale }) {
                     <p className="max-w-[72ch]">{t.footer.credit}</p>
                 </div>
             </Container>
-            <a
-                href={whatsappLink(WHATSAPP_MESSAGE[locale])}
+            <WhatsAppLink
+                locale={locale}
                 className="fixed inset-e-5 bottom-5 z-60 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-bronze-light"
-                target="_blank"
-                rel="noopener noreferrer"
                 aria-label={t.footer.whatsappFab}
             >
                 <WhatsAppIcon className="size-7" />
-            </a>
+            </WhatsAppLink>
         </footer>
     )
 }

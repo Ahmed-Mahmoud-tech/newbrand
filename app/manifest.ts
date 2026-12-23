@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
     return {
         name: 'Gateverse | Immersive Real Estate Experiences',
         short_name: 'Gateverse',
-        description: '360° virtual tours, 3D walkthroughs and off-plan experiences for real estate developers.',
+        description: 'Interactive 3D tours from 360 renders, and 360° tours of ready spaces.',
         lang: 'en',
         dir: 'ltr',
         start_url: '/',

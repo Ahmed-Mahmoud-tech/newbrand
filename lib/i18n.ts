@@ -4,7 +4,7 @@ import { BRAND, SITE_URL } from './site'
 
 /**
  * The marketing site is English at the root and Arabic under /ar, with the same paths after the
- * prefix (/solutions/3d-walkthroughs <-> /ar/solutions/3d-walkthroughs).
+ * prefix (/3d-tours <-> /ar/3d-tours).
  */
 export const LOCALES = ['en', 'ar'] as const
 export type Locale = (typeof LOCALES)[number]

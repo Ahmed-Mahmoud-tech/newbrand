@@ -1,48 +1,32 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
-import LiveTour from '@/components/media/LiveTour'
-import PanoHero from '@/components/media/PanoHero'
-import { Checklist, Faq, faqSchema, Item, ItemGrid, JsonLd, NoteBand, SectionHead, Split } from '@/components/sections/Sections'
+import ModelStage from '@/components/media/ModelStage'
+import PhotoStage from '@/components/media/PhotoStage'
+import { Faq, faqSchema, JsonLd, NoteBand, SectionHead, Split } from '@/components/sections/Sections'
+import Ticker from '@/components/sections/Ticker'
 import { button } from '@/components/ui/button'
 import { ArrowIcon, WhatsAppIcon } from '@/components/ui/Icons'
-import { ButtonRow, Container, Heading, Lead, Section } from '@/components/ui/primitives'
+import { Container, Heading, Lead, Section } from '@/components/ui/primitives'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import { PortfolioStrip } from '@/components/views/PortfolioView'
 import { dict, solutionPath } from '@/lib/content'
 import { absolute, href, type Locale } from '@/lib/i18n'
-import { IMAGES } from '@/lib/images'
-import { BRAND, EMAIL, SAME_AS, SITE_URL, TELEPHONE, whatsappLink } from '@/lib/site'
-import apartmentModelImg from '@/public/images/portfolio/apartment-model.webp'
+import { BRAND, EMAIL, SAME_AS, SITE_URL, TELEPHONE, WHATSAPP_MESSAGE, WHATSAPP_SERVICE, whatsappLink } from '@/lib/site'
 
 /**
- * Home page for real-estate developers (Nov 2026 direction): a live 360° view behind the headline,
- * the demo tour playable on the page, the two products, live work, what is inside a tour, how it
- * works, brokers, FAQ, booking. Prices are not public: they are sent as a PDF after a call.
- * Copy: lib/content/{en,ar}.ts → home.
+ * Home page (Dec 2026): two "worlds" side by side from the first screen, each with its own 3D
+ * object built in CSS: a gold wireframe apartment for 3D tours (designs not built yet) and a ring
+ * made from a real 360° capture for 360 tours (ready spaces). Then a 3D-or-360 comparison, the
+ * shared features as a moving line, live work of both kinds, the shared FAQ and a WhatsApp close.
+ * Each service page (/3d-tours, /360-tours) holds the details. Copy: lib/content/{en,ar}.ts → home.
  */
 
-const DEMO_TOUR = '/tour/apartment-model'
-/** One viewpoint of the demo tour, shown live behind the hero headline. */
-const HERO_SWEEP = '/tours/apartment-model/sweeps/s_03'
-/** A real frame of the demo tour (public/videos/apartment-model/). */
-const DEMO_FRAME = '/videos/apartment-model/poster.webp'
-
-const step = (i: number) => String(i + 1).padStart(2, '0')
-
-/** Benefit and step titles read larger on the dark stage. */
-const ITEM_TITLE = 'text-[clamp(20px,1.8vw,26px)]/[1.35]'
-const ITEM_TEXT = 'text-[16px]/[1.7]'
-/** Step numbers in gold on a gold hairline */
-const GOLD_STEP = {
-    className: 'border-[rgba(205,176,131,0.35)]',
-    nClassName: 'mb-2.5 bg-[linear-gradient(180deg,#f6e3b8,#9a7643)] bg-clip-text text-[clamp(40px,4vw,60px)]/none font-extrabold text-transparent',
-}
+const SERVICE_WHATSAPP = ['3d', '360'] as const
 
 export default function HomeView({ locale }: { locale: Locale }) {
     const t = dict(locale)
     const c = t.home
-    const demoHref = `${href(locale, '/contact')}?service=3d-walkthroughs`
+    const or = locale === 'ar' ? 'أو' : 'or'
 
     const serviceSchema = {
         '@context': 'https://schema.org',
@@ -58,7 +42,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         email: EMAIL,
         address: { '@type': 'PostalAddress', addressCountry: 'EG' },
         areaServed: [{ '@type': 'Country', name: 'Egypt' }],
-        knowsAbout: ['Real estate virtual tours', '360 virtual tours for real estate', '3D architectural walkthroughs', 'Off-plan property experiences', 'VR property tours'],
+        knowsAbout: ['3D virtual tours from 360 renders', '360 virtual tours of ready spaces', 'VR tours'],
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: t.solutionsSection.eyebrow,
@@ -76,131 +60,119 @@ export default function HomeView({ locale }: { locale: Locale }) {
             <JsonLd data={serviceSchema} />
             <JsonLd data={faqSchema(c.faqs)} />
 
-            {/* ── Hero: a live 360° viewpoint full-bleed behind the headline (drag to look around) ── */}
+            {/* ── Hero: the two worlds ── */}
             <section
-                className="relative isolate flex min-h-[calc(100svh-var(--spacing-header))] cursor-grab touch-pan-y items-end overflow-hidden bg-black pt-[clamp(120px,16vh,200px)] pb-[clamp(56px,9vh,112px)] text-on-dark select-none active:cursor-grabbing"
+                className="relative isolate overflow-hidden pt-[clamp(40px,7vh,88px)] pb-[clamp(48px,8vh,96px)] before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(60%_50%_at_25%_40%,rgba(205,176,131,0.12),transparent_70%),radial-gradient(60%_50%_at_75%_40%,rgba(205,176,131,0.09),transparent_70%)] before:content-[''] after:absolute after:inset-0 after:-z-1 after:bg-[repeating-linear-gradient(0deg,rgba(236,232,224,0.035)_0_1px,transparent_1px_64px),repeating-linear-gradient(90deg,rgba(236,232,224,0.035)_0_1px,transparent_1px_64px)] after:mask-[radial-gradient(ellipse_at_center,black,transparent_75%)] after:content-['']"
                 aria-labelledby="hero-heading"
             >
-                <Image src={apartmentModelImg} alt="" fill priority sizes="100vw" className="-z-3 object-cover" />
-                <PanoHero sweep={HERO_SWEEP} startYaw={-1.75} hint={c.hero.hint} />
-                <div className="pointer-events-none absolute inset-0 -z-1 bg-hero-shade rtl:bg-hero-shade-rtl" aria-hidden="true" />
-                <Container className="pointer-events-none motion-safe:*:animate-rise [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&>:nth-child(2)]:[animation-delay:0.08s] [&>:nth-child(3)]:[animation-delay:0.18s] [&>:nth-child(4)]:[animation-delay:0.28s]">
-                    <p className="inline-flex items-center gap-2.5 rounded-full border border-[rgba(205,176,131,0.4)] bg-[rgba(12,13,14,0.55)] px-4 py-2 text-[14px] font-semibold text-bronze-light backdrop-blur-[10px]">
-                        <span className="size-2 rounded-full bg-[#e0b062] shadow-[0_0_0_0_rgba(224,176,98,0.6)] motion-safe:animate-live-pulse" aria-hidden="true" />
-                        {c.hero.live}
-                    </p>
-                    <Heading
-                        as="h1"
-                        id="hero-heading"
-                        size="display"
-                        bold
-                        className="mt-5.5 max-w-[14ch] text-shadow-[0_2px_30px_rgba(0,0,0,0.45)] ar:max-w-[13ch] ar:text-hero-ar ar:leading-[1.15]"
-                    >
+                <Container className="text-center motion-safe:*:animate-rise [&>:nth-child(2)]:[animation-delay:0.08s] [&>:nth-child(3)]:[animation-delay:0.18s]">
+                    <Heading as="h1" id="hero-heading" size="h2" bold className="mx-auto max-w-[22ch] ar:max-w-[24ch]">
                         {c.hero.title}
                     </Heading>
-                    <Lead className="mt-5 max-w-[54ch] text-on-dark opacity-88">{c.hero.lead}</Lead>
-                    <ButtonRow className="mt-8">
-                        <Link href={demoHref} className={button({ variant: 'gold' })}>
-                            {c.hero.primary}
-                            <ArrowIcon />
-                        </Link>
-                        <a href="#try" className={button({ variant: 'glass' })}>
-                            {c.hero.secondary}
-                        </a>
-                    </ButtonRow>
-                    <dl className="mt-[clamp(32px,5vh,56px)] flex flex-wrap gap-x-[clamp(24px,4vw,56px)] gap-y-3 border-t border-[rgba(236,232,224,0.14)] pt-6 max-860:gap-x-5.5 max-860:gap-y-3.5">
-                        {c.hero.facts.map((f) => (
-                            <div key={f.t} className="flex items-baseline gap-3">
-                                <dt className="bg-[linear-gradient(180deg,#f6e3b8,#c9a46a)] bg-clip-text text-[clamp(34px,3.6vw,52px)]/none font-extrabold text-transparent">
-                                    {f.n}
-                                </dt>
-                                <dd className="max-w-[16ch] text-[14px]/[1.4] text-on-dark-dim max-860:max-w-[12ch] max-860:text-[13px]">{f.t}</dd>
-                            </div>
+                    <Lead className="mx-auto mt-4 text-on-dark-dim">{c.hero.lead}</Lead>
+
+                    <div className="relative mt-[clamp(28px,4vw,48px)] grid grid-cols-2 gap-[clamp(16px,2.4vw,28px)] text-start max-860:grid-cols-1">
+                        {c.worlds.map((w, i) => (
+                            <article
+                                key={w.big}
+                                aria-labelledby={`world-${i}`}
+                                className="group/world relative isolate flex flex-col overflow-hidden rounded-[22px] border border-[rgba(205,176,131,0.24)] bg-[linear-gradient(180deg,rgba(23,23,25,0.9),rgba(10,10,11,0.95))] px-[clamp(20px,3vw,40px)] pt-4 pb-[clamp(24px,3vw,36px)] transition-[border-color,box-shadow] duration-500 ease-soft hover:border-[rgba(232,200,146,0.6)] hover:shadow-[0_30px_90px_rgba(176,141,87,0.16)]"
+                            >
+                                {/* the giant outlined name behind the object */}
+                                <span
+                                    className="pointer-events-none absolute -top-[0.12em] -z-1 font-latin text-[clamp(150px,19vw,280px)]/none font-extrabold text-transparent [-webkit-text-stroke:1px_rgba(205,176,131,0.22)] ltr:-left-[0.04em] rtl:-right-[0.04em]"
+                                    aria-hidden="true"
+                                    dir="ltr"
+                                >
+                                    {w.big}
+                                </span>
+                                <div role="img" aria-label={w.objectLabel} className="transition-transform duration-700 ease-soft group-hover/world:scale-[1.04]">
+                                    {i === 0 ? <ModelStage /> : <PhotoStage />}
+                                </div>
+                                <span className="mt-1 self-start rounded-full border border-[rgba(205,176,131,0.45)] px-3.5 py-1.5 text-[13px] font-semibold text-bronze-light">
+                                    <span className="font-latin">{w.big}</span> · {w.tag}
+                                </span>
+                                <Heading as="h2" id={`world-${i}`} size="tile" bold className="mt-3.5 text-white">
+                                    {w.title}
+                                </Heading>
+                                <p className="mt-3 max-w-[48ch] text-on-dark-dim">{w.text}</p>
+                                <div className="mt-6 flex flex-wrap gap-3">
+                                    <Link href={href(locale, w.page)} className={button({ variant: 'gold' })}>
+                                        {w.pageLabel}
+                                        <ArrowIcon />
+                                    </Link>
+                                    <a
+                                        href={whatsappLink(WHATSAPP_SERVICE[SERVICE_WHATSAPP[i]][locale])}
+                                        className={button({ variant: 'glass' })}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <WhatsAppIcon />
+                                        {c.whatsapp}
+                                    </a>
+                                </div>
+                                <a href={w.demo} target="_blank" rel="noopener" className="mt-4 self-start text-[15px] text-bronze-light underline underline-offset-4">
+                                    {w.demoLabel} ↗
+                                </a>
+                            </article>
                         ))}
-                    </dl>
+                        {/* "or" between the two worlds */}
+                        <span
+                            className="absolute top-[170px] left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full border border-[rgba(232,200,146,0.6)] bg-char-950 text-[15px] font-semibold text-bronze-light shadow-[0_0_30px_rgba(224,176,98,0.25)] max-860:hidden"
+                            aria-hidden="true"
+                        >
+                            {or}
+                        </span>
+                    </div>
                 </Container>
             </section>
 
-            {/* ── What is inside a tour, as a moving line ── */}
-            <div className="group/ticker overflow-hidden border-y border-[rgba(205,176,131,0.18)] bg-[#0a0a0b] mask-fade-x py-5.5" aria-label={c.insideTitle}>
-                <div className="flex w-max group-hover/ticker:[animation-play-state:paused] motion-safe:animate-ticker motion-safe:rtl:animate-ticker-rtl">
-                    {[0, 1].map((k) => (
-                        <ul key={k} className="flex shrink-0" aria-hidden={k === 1 ? true : undefined}>
-                            {c.ticker.map((item) => (
-                                <li
-                                    key={item}
-                                    className="flex items-center gap-7 pe-7 text-[clamp(16px,1.5vw,20px)] font-semibold whitespace-nowrap text-on-dark after:size-1.75 after:rotate-45 after:bg-bronze after:content-['']"
-                                >
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    ))}
-                </div>
+            {/* ── What every tour has, as a moving line ── */}
+            <div>
+                <p className="pb-3 text-center text-[13px] font-semibold tracking-[0.18em] text-bronze-light uppercase ar:text-[15px] ar:tracking-normal">{c.sharedTitle}</p>
+                <Ticker items={c.shared} label={c.sharedTitle} />
             </div>
 
-            {/* ── The live tour, playable on the page ── */}
-            <Section id="try" tone="stage" aria-labelledby="try-heading">
+            {/* ── 3D or 360: side by side ── */}
+            <Section tone="stage" aria-labelledby="compare-heading">
                 <Container data-reveal-children>
-                    <div className="mb-[clamp(28px,4vw,48px)] grid grid-cols-2 items-end gap-x-split gap-y-4 max-860:grid-cols-1">
-                        <Heading id="try-heading" size="h2" bold>
-                            {c.video.tryTitle}
-                        </Heading>
-                        <Lead>{c.video.tryText}</Lead>
-                    </div>
-                    <LiveTour src={DEMO_TOUR} poster={DEMO_FRAME} start={c.video.start} title={c.video.frame} />
-                    <p className="mt-4 text-[15px]">
-                        <a href={DEMO_TOUR} target="_blank" rel="noopener" className="text-bronze-light underline underline-offset-4">
-                            {c.video.full} ↗
-                        </a>
-                    </p>
+                    <SectionHead title={c.compareTitle} lead={c.compareLead} id="compare-heading" bold />
+                    <table className="w-full border-collapse text-start max-860:block max-860:[&_tbody]:block max-860:[&_thead]:hidden max-860:[&_tr]:grid max-860:[&_tr]:grid-cols-2 max-860:[&_tr]:gap-x-4">
+                        <thead>
+                            <tr className="border-b border-[rgba(205,176,131,0.35)]">
+                                <td className="w-[18%]" />
+                                {c.compareCols.map((col) => (
+                                    <th key={col} scope="col" className="px-4 pb-4 text-start text-[clamp(20px,1.8vw,26px)] font-bold text-white">
+                                        {col}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {c.compare.map((r) => (
+                                <tr key={r.label} className="border-b border-[rgba(236,232,224,0.1)]">
+                                    <th
+                                        scope="row"
+                                        className="py-5 pe-4 text-start align-top text-[14px] font-semibold tracking-[0.12em] text-bronze-light uppercase max-860:col-span-2 max-860:pb-1 ar:text-[15px] ar:tracking-normal"
+                                    >
+                                        {r.label}
+                                    </th>
+                                    <td className="px-4 py-5 align-top text-[16px]/[1.6] text-on-dark max-860:px-0 max-860:pt-1">
+                                        <span className="me-1.5 font-latin text-[12px] text-bronze-light 860:hidden">3D</span>
+                                        {r.d3}
+                                    </td>
+                                    <td className="px-4 py-5 align-top text-[16px]/[1.6] text-on-dark max-860:px-0 max-860:pt-1">
+                                        <span className="me-1.5 font-latin text-[12px] text-bronze-light 860:hidden">360</span>
+                                        {r.d360}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </Container>
             </Section>
 
-            {/* ── The two products: equal tiles, the photo fills each one ── */}
-            <Section id="solutions" tone="stage" aria-labelledby="products-heading">
-                <Container data-reveal-children>
-                    <SectionHead title={c.productsTitle} lead={c.productsLead} id="products-heading" bold />
-                    <div className="grid grid-cols-2 gap-[clamp(16px,2.4vw,28px)] max-860:grid-cols-1">
-                        {c.products.map((p, i) => (
-                            <article
-                                key={p.title}
-                                className="group/tile relative isolate flex min-h-[clamp(560px,62vw,760px)] flex-col justify-end overflow-hidden rounded-[18px] border border-[rgba(205,176,131,0.22)] bg-black before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(to_top,rgba(8,8,9,0.97)_0%,rgba(8,8,9,0.88)_42%,rgba(8,8,9,0.25)_75%,rgba(8,8,9,0.1)_100%)] before:content-[''] max-860:min-h-150"
-                            >
-                                <Image
-                                    src={i === 0 ? apartmentModelImg : IMAGES.circleOffice}
-                                    alt=""
-                                    fill
-                                    sizes="(max-width: 860px) 100vw, 50vw"
-                                    className="-z-2 object-cover transition-transform duration-1200 ease-soft group-hover/tile:scale-104 motion-reduce:transition-none"
-                                />
-                                <div className="flex flex-col gap-3.5 p-[clamp(24px,3vw,40px)]">
-                                    <span className="self-start rounded-full border border-[rgba(205,176,131,0.45)] px-3.5 py-1.5 text-[13px] font-semibold text-bronze-light">
-                                        {p.tag}
-                                    </span>
-                                    <Heading as="h3" size="tile" bold className="text-white">
-                                        {p.title}
-                                    </Heading>
-                                    <p className="max-w-[52ch] text-on-dark-dim">{p.text}</p>
-                                    <ul className="flex flex-wrap gap-2">
-                                        {p.points.map((pt) => (
-                                            <li key={pt} className="rounded-lg bg-[rgba(236,232,224,0.08)] px-3 py-1.5 text-[14px] text-on-dark">
-                                                {pt}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <a href={p.path} className={button({ variant: 'gold', className: 'mt-2 self-start' })} target="_blank" rel="noopener">
-                                        {p.link}
-                                        <ArrowIcon />
-                                    </a>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </Container>
-            </Section>
-
-            {/* ── Live work, sideways ── */}
+            {/* ── Live work of both kinds, sideways ── */}
             <Section tone="stageAlt" aria-labelledby="work-heading">
                 <Container data-reveal-children>
                     <div className="flex flex-wrap items-end justify-between gap-5">
@@ -211,107 +183,30 @@ export default function HomeView({ locale }: { locale: Locale }) {
                         </Link>
                     </div>
                 </Container>
-                <PortfolioStrip locale={locale} />
+                <PortfolioStrip locale={locale} kind="all" />
             </Section>
 
-            {/* ── Sales benefits ── */}
-            <Section tone="stageAlt" aria-labelledby="benefits-heading">
-                <Container data-reveal-children>
-                    <SectionHead title={c.benefitsTitle} id="benefits-heading" bold />
-                    <ItemGrid cols={4}>
-                        {c.benefits.map((b) => (
-                            <Item key={b.title} title={b.title} text={b.text} accent titleClassName={ITEM_TITLE} textClassName={ITEM_TEXT} />
-                        ))}
-                    </ItemGrid>
-                </Container>
-            </Section>
-
-            {/* ── Inside every tour: the list beside a real frame of the demo ── */}
-            <Section tone="stage" aria-labelledby="inside-heading">
-                <Container data-reveal-children className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-[clamp(32px,6vw,88px)] max-860:grid-cols-1">
-                    <div>
-                        <Heading id="inside-heading" size="h2" bold>
-                            {c.insideTitle}
-                        </Heading>
-                        <Lead className="mt-4 mb-7">{c.insideLead}</Lead>
-                        <Checklist items={c.inside} />
-                    </div>
-                    <figure>
-                        <Image
-                            src={DEMO_FRAME}
-                            alt={c.insideCaption}
-                            width={1280}
-                            height={720}
-                            sizes="(max-width: 860px) 100vw, 640px"
-                            className="block h-auto w-full rounded-[18px] border border-[rgba(205,176,131,0.3)] shadow-[0_30px_90px_rgba(176,141,87,0.1),0_30px_80px_rgba(0,0,0,0.6)]"
-                        />
-                        <figcaption className="mt-3.5 text-[14px] text-on-dark-dim">{c.insideCaption}</figcaption>
-                    </figure>
-                </Container>
-            </Section>
-
-            {/* ── How it works ── */}
-            <Section id="process" tone="stageAlt" aria-labelledby="process-heading">
-                <Container data-reveal-children>
-                    <SectionHead title={c.processTitle} id="process-heading" bold />
-                    <Heading as="h3" size="h3" bold className="mt-10 mb-2">
-                        {c.process3dTitle}
-                    </Heading>
-                    <ItemGrid cols={4} className="relative">
-                        {c.process3d.map((s, i) => (
-                            <Item key={s.title} n={step(i)} title={s.title} text={s.text} {...GOLD_STEP} titleClassName={ITEM_TITLE} textClassName={ITEM_TEXT} />
-                        ))}
-                    </ItemGrid>
-                    <Heading as="h3" size="h3" bold className="mt-10 mb-2">
-                        {c.process360Title}
-                    </Heading>
-                    <ItemGrid className="relative">
-                        {c.process360.map((s, i) => (
-                            <Item key={s.title} n={step(i)} title={s.title} text={s.text} {...GOLD_STEP} />
-                        ))}
-                    </ItemGrid>
-                </Container>
-            </Section>
-
-            {/* ── Brokers (secondary audience) ── */}
-            <Section tone="stage" aria-labelledby="brokers-heading">
-                <NoteBand
-                    reveal
-                    actions={
-                        <a href={whatsappLink(c.whatsappText)} className={button({ variant: 'gold' })} target="_blank" rel="noopener noreferrer">
-                            <WhatsAppIcon />
-                            {c.brokersCta}
-                        </a>
-                    }
-                >
-                    <Heading id="brokers-heading" size="h2" bold>
-                        {c.brokersTitle}
-                    </Heading>
-                    <Lead>{c.brokersText}</Lead>
-                </NoteBand>
-            </Section>
-
-            {/* ── FAQ ── */}
+            {/* ── Shared FAQ ── */}
             <Section id="faq" tone="stage" aria-labelledby="faq-heading">
                 <Split title={c.faqTitle} id="faq-heading" bold reveal>
                     <Faq items={c.faqs} />
                 </Split>
             </Section>
 
-            {/* ── Final booking ── */}
+            {/* ── Final: WhatsApp or a call ── */}
             <Section tone="stageAlt" aria-labelledby="final-heading">
                 <NoteBand
                     reveal
                     actions={
                         <>
-                            <Link href={demoHref} className={button({ variant: 'gold' })}>
+                            <a href={whatsappLink(WHATSAPP_MESSAGE[locale])} className={button({ variant: 'gold' })} target="_blank" rel="noopener noreferrer">
+                                <WhatsAppIcon />
                                 {c.finalPrimary}
+                            </a>
+                            <Link href={href(locale, '/contact')} className={button({ variant: 'glass' })}>
+                                {c.finalSecondary}
                                 <ArrowIcon />
                             </Link>
-                            <a href={whatsappLink(c.whatsappText)} className={button({ variant: 'glass' })} target="_blank" rel="noopener noreferrer">
-                                <WhatsAppIcon />
-                                {c.finalWhatsapp}
-                            </a>
                         </>
                     }
                 >

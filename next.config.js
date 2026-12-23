@@ -59,6 +59,8 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // NEXT_DIST_DIR lets a production build run beside `next dev` without overwriting its .next
+    distDir: process.env.NEXT_DIST_DIR || '.next',
     // a stray lockfile higher up the drive otherwise becomes the tracing root
     outputFileTracingRoot: __dirname,
     // Vercel stores every function's traced files with every deployment. The fs reads below
@@ -82,10 +84,13 @@ const nextConfig = {
     // Nov 2026: solutions reduced to two products; old pages point to the closest one.
     async redirects() {
         const moved = [
-            ['off-plan-experiences', '/solutions/3d-walkthroughs'],
-            ['interactive-showrooms', '/solutions/3d-walkthroughs'],
+            ['off-plan-experiences', '/3d-tours'],
+            ['interactive-showrooms', '/3d-tours'],
             ['interactive-masterplans', '/contact'],
             ['digital-presentations', '/contact'],
+            // Dec 2026: each service has its own page
+            ['3d-walkthroughs', '/3d-tours'],
+            ['360-virtual-tours', '/360-tours'],
         ]
         const pages = moved.flatMap(([slug, to]) => [
             { source: `/solutions/${slug}`, destination: to, permanent: true },
@@ -96,7 +101,7 @@ const nextConfig = {
         // The home page now carries the services, the demo and the developer pitch. Permanent
         // (308) so search engines drop the old URLs instead of keeping them with home content.
         const merged = [
-            ['/solutions', '/#solutions'],
+            ['/solutions', '/#services'],
             ['/developers', '/'],
         ].flatMap(([from, to]) => [
             { source: from, destination: to, permanent: true },

@@ -28,6 +28,18 @@ export const WHATSAPP_MESSAGE = {
     ar: 'مرحبًا Gateverse، أرغب في إنشاء تجربة تفاعلية غامرة لمشروعي العقاري، وأود مناقشة الحلول المتاحة.',
 } as const
 
+/** The pre-filled first WhatsApp message for each service. */
+export const WHATSAPP_SERVICE = {
+    '3d': {
+        en: 'I have a project and want a 3D tour of it',
+        ar: 'عندي مشروع وعايز أعمله جولة 3D',
+    },
+    '360': {
+        en: 'I have a ready space and want a 360 tour of it',
+        ar: 'عندي مكان جاهز وعايز أعمله جولة 360',
+    },
+} as const
+
 /** wa.me link with a pre-filled message. */
 export function whatsappLink(text: string): string {
     return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
