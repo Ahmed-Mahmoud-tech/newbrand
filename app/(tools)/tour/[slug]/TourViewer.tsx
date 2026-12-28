@@ -9,10 +9,14 @@ import { checkSaved, offlineSupported, removeSaved } from './offline'
 import OfflineSave from './OfflineSave'
 import TourLoader from './TourLoader'
 import { track, trackViewOnce } from './track'
+import { recordVisit } from './visit'
 
 /** The slice of the TourForge player API this page uses. */
 interface TourForgePlayer {
+    readonly currentSweep: string
     destroy(): void
+    on(type: 'sweepchange', cb: (e: { id: string }) => void): () => void
+    on(type: 'modechange', cb: (e: { mode: string }) => void): () => void
     on(type: 'hotspotclick', cb: (e: { id: string }) => void): () => void
     on(type: 'vrchange', cb: (e: { presenting: boolean }) => void): () => void
 }
@@ -20,6 +24,11 @@ interface TourForgeModule {
     TourForge: {
         mount(el: HTMLElement, opts: Record<string, unknown>): Promise<TourForgePlayer>
     }
+}
+
+/** The part of tour.json this page reads itself. */
+interface TourManifest {
+    customization?: { logoUrl?: string; contactLinks?: unknown; features?: { contact?: boolean } }
 }
 
 // Written by the tour import (lib/tourImport.ts); a plain ES module with no dependencies.
@@ -95,6 +104,8 @@ export default function TourViewer({
     // VR on: the page's own overlays would sit over the eye views (iPhone has no element full
     // screen, so they stay on screen there)
     const [inVR, setInVR] = useState(false)
+    // contact buttons set in the TourForge editor; null = switched off there
+    const [contact, setContact] = useState<{ links?: unknown } | null>({})
     // where the bar is heading; `shown` eases toward it every frame
     const target = useRef(0)
 
@@ -102,6 +113,7 @@ export default function TourViewer({
         const el = ref.current
         if (!el) return
         let player: TourForgePlayer | null = null
+        let endVisit: (() => void) | undefined
         let cancelled = false
         let observer: PerformanceObserver | null = null
         let creep: ReturnType<typeof setInterval> | undefined
@@ -121,7 +133,7 @@ export default function TourViewer({
                 const manifestUrl = `/tours/${slug}/tour.json`
                 const manifestP = fetch(manifestUrl).then((res) => {
                     if (!res.ok) throw new Error(`${manifestUrl}: HTTP ${res.status}`)
-                    return res.json() as Promise<{ customization?: { logoUrl?: string } }>
+                    return res.json() as Promise<TourManifest>
                 })
                 manifestP.catch(() => {}) // awaited below; not an unhandled rejection meanwhile
 
@@ -144,6 +156,8 @@ export default function TourViewer({
                 // 3. mount: panoramas, depth, mesh. Each finished tour asset closes a quarter of
                 //    the remaining gap; a slow creep keeps the bar alive between them.
                 setStage('scene')
+                const custom = manifest.customization
+                setContact(custom?.features?.contact === false ? null : { links: custom?.contactLinks })
                 const closeGap = (share: number) => bump(target.current + (MOUNT_END - target.current) * share)
                 if (typeof PerformanceObserver !== 'undefined') {
                     observer = new PerformanceObserver((list) => {
@@ -161,7 +175,9 @@ export default function TourViewer({
                     hud: {
                         logo: { url: GATEVERSE_LOGO, srcset: GATEVERSE_LOGO_SRCSET, href: '/', alt: 'GateVerse' },
                         // under our own logo it would only repeat it
-                        credit: Boolean(manifest.customization?.logoUrl),
+                        credit: Boolean(custom?.logoUrl),
+                        // ContactBar draws them, with the CRM's, and counts the taps
+                        contact: false,
                     },
                     // the page IS the tour: arrows walk point to point and W/A/S/D turn,
                     // without clicking into the canvas first
@@ -171,8 +187,10 @@ export default function TourViewer({
                 if (cancelled) return p.destroy()
                 player = p
                 // Counted for the owner's stats (gateverse.net/stats/…): the view once per
-                // session, and every popup opened. destroy() drops the listener.
+                // session, every popup opened, and the visit itself (time and points walked).
+                // destroy() drops the listeners.
                 trackViewOnce(slug)
+                endVisit = recordVisit(slug, p)
                 p.on('hotspotclick', ({ id }) => track(slug, 'popup', id))
                 p.on('vrchange', ({ presenting }) => setInVR(presenting))
                 target.current = 1
@@ -190,6 +208,7 @@ export default function TourViewer({
             cancelled = true
             observer?.disconnect()
             clearInterval(creep)
+            endVisit?.()
             player?.destroy()
         }
     }, [slug, playerSrc, tourVersion, offline])
@@ -223,7 +242,7 @@ export default function TourViewer({
             {state === 'ready' && (
                 // hidden in VR, not unmounted: unmounting would stop an offline download
                 <div hidden={inVR}>
-                    <ContactBar slug={slug} name={name}>
+                    <ContactBar slug={slug} name={name} own={contact}>
                         {offline && <OfflineSave slug={slug} playerVersion={playerVersion} assets={assets} />}
                     </ContactBar>
                 </div>

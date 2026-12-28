@@ -2,25 +2,31 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { LINK_COLOR, LINK_ICON, LINK_KINDS, LINK_LABEL, linkHref, type TourLinks } from '@/lib/tourLinks'
+import { cleanLinks, LINK_COLOR, LINK_ICON, LINK_KINDS, LINK_LABEL, linkHref, type TourLinks } from '@/lib/tourLinks'
 
 import styles from './contactBar.module.css'
 import { track } from './track'
 
-/** The column at the left: the owner's contact buttons (set per tour in the CRM, often none), then `children`. */
-export default function ContactBar({ slug, name, children }: { slug: string; name: string; children?: ReactNode }) {
+/**
+ * The column at the left: the owner's contact buttons, then `children`. `own` are the tour's, set
+ * in the TourForge editor; they win over the CRM's, which fill in the other kinds. `own` null =
+ * the editor's switch is off: no contact buttons at all.
+ */
+export default function ContactBar({ slug, name, own, children }: { slug: string; name: string; own: { links?: unknown } | null; children?: ReactNode }) {
     const [links, setLinks] = useState<TourLinks>({})
 
     useEffect(() => {
+        if (!own) return setLinks({})
         let cancelled = false
         fetch(`/api/tour/${slug}/links`)
             .then((r) => (r.ok ? r.json() : { links: {} }))
-            .then((d: { links?: TourLinks }) => !cancelled && setLinks(d.links ?? {}))
-            .catch(() => {})
+            .catch(() => ({ links: {} }))
+            // drawn once the CRM has answered (or failed): it may have switched them all off
+            .then((d: { links?: TourLinks; off?: boolean }) => !cancelled && setLinks(d.off ? {} : { ...d.links, ...cleanLinks(own.links) }))
         return () => {
             cancelled = true
         }
-    }, [slug])
+    }, [slug, own])
 
     const items = LINK_KINDS.flatMap((k) => {
         const href = links[k] ? linkHref(k, links[k]!, name) : null

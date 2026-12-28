@@ -20,6 +20,19 @@ export interface TourStat {
     popups: { id: string; title: string; count: number; count30: number }[]
     /** This tour's last 30 days, oldest first, zeros included. */
     daily: Day[]
+    /** How the last 30 days' visits went; null when there were none. */
+    visits30: Visits | null
+    /** Points a visitor can stand at; 0 when the tour's manifest can't be read. */
+    pointCount: number
+}
+
+/** Averages over visits (tour_visits: anonymous, one row per visit). */
+export interface Visits {
+    count: number
+    /** Seconds the tour was really watched. */
+    seconds: number
+    /** Different points stood at. */
+    points: number
 }
 
 export interface Day {
@@ -42,17 +55,35 @@ const DAYS = 30
  * A popup is labelled by the report name set in the TourForge editor, else its visitor-facing
  * title, else its id (same order as the CRM's lib/tour-stats.ts).
  */
-async function manifestInfo(origin: string, slug: string): Promise<{ name: string; titles: Map<string, string> }> {
+async function manifestInfo(origin: string, slug: string): Promise<{ name: string; titles: Map<string, string>; pointCount: number }> {
     try {
         const r = await fetch(`${origin}/tours/${slug}/tour.json`, { next: { revalidate: 3600 } })
         if (!r.ok) throw new Error(String(r.status))
-        const m = (await r.json()) as { tour?: { name?: string }; hotspots?: { id: string; name?: string; title?: string }[] }
+        const m = (await r.json()) as { tour?: { name?: string }; sweeps?: { hidden?: boolean }[]; hotspots?: { id: string; name?: string; title?: string }[] }
         return {
             name: m.tour?.name || slug,
             titles: new Map((m.hotspots ?? []).map((h) => [h.id, h.name?.trim() || h.title?.trim() || h.id])),
+            pointCount: (m.sweeps ?? []).filter((s) => !s.hidden).length,
         }
     } catch {
-        return { name: slug, titles: new Map() }
+        return { name: slug, titles: new Map(), pointCount: 0 }
+    }
+}
+
+async function visitsBySlug(pool: Pool, slugs: string[]): Promise<Map<string, Visits>> {
+    try {
+        const { rows } = await pool.query<Visits & { slug: string }>(
+            `SELECT slug, count(*)::int AS count, avg(seconds)::float AS seconds, avg(points)::float AS points
+             FROM tour_visits
+             WHERE slug = ANY($1) AND (started_at AT TIME ZONE 'Africa/Cairo')::date > (now() AT TIME ZONE 'Africa/Cairo')::date - $2::int
+             GROUP BY slug`,
+            [slugs, DAYS],
+        )
+        return new Map(rows.map((r) => [r.slug, r]))
+    } catch (e) {
+        // the CRM creates the table: until its migration has run, the page shows the rest
+        console.error('[stats]', (e as Error).message)
+        return new Map()
     }
 }
 
@@ -64,7 +95,7 @@ export async function statsForToken(pool: Pool, token: string, origin: string): 
     if (!client) return null
     const { rows: tours } = await pool.query<{ slug: string; active: boolean }>('SELECT slug, active FROM tours WHERE client_id = $1 ORDER BY created_at DESC', [client.id])
     const slugs = tours.map((t) => t.slug)
-    const [{ rows: sums }, { rows: daily }, infos] = await Promise.all([
+    const [{ rows: sums }, { rows: daily }, infos, visits] = await Promise.all([
         pool.query<{ slug: string; event: string; target: string; total: number; recent: number }>(
             `SELECT slug, event, target, sum(count)::int AS total,
                     sum(CASE WHEN day > (now() AT TIME ZONE 'Africa/Cairo')::date - $2::int THEN count ELSE 0 END)::int AS recent
@@ -81,6 +112,7 @@ export async function statsForToken(pool: Pool, token: string, origin: string): 
             [slugs, DAYS],
         ),
         Promise.all(slugs.map((s) => manifestInfo(origin, s))),
+        visitsBySlug(pool, slugs),
     ])
 
     // every day of the window, oldest first
@@ -113,6 +145,8 @@ export async function statsForToken(pool: Pool, token: string, origin: string): 
         byKind30: {},
         popups: [],
         daily: series(daily.filter((d) => d.slug === t.slug)),
+        visits30: visits.get(t.slug) ?? null,
+        pointCount: infos[i].pointCount,
     }))
     const bySlug = new Map(out.map((t) => [t.slug, t]))
     for (const r of sums) {

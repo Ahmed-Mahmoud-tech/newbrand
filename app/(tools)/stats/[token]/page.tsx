@@ -23,6 +23,15 @@ export const metadata: Metadata = {
 
 const n = (x: number) => x.toLocaleString('ar-EG')
 const dayLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' })
+/** Counted noun: دقيقة، دقيقتين، ٣ دقايق، ١١ دقيقة */
+const counted = (x: number, one: string, two: string, few: string) => (x === 1 ? one : x === 2 ? two : `${n(x)} ${x >= 3 && x <= 10 ? few : one}`)
+/** دقيقة و١٥ ثانية */
+const time = (seconds: number) => {
+    const s = Math.round(seconds)
+    const min = Math.floor(s / 60)
+    const parts = [min > 0 && counted(min, 'دقيقة', 'دقيقتين', 'دقايق'), (s % 60 > 0 || !min) && counted(s % 60, 'ثانية', 'ثانيتين', 'ثواني')]
+    return parts.filter(Boolean).join(' و')
+}
 const popups30 = (t: TourStat) => t.popups.reduce((a, p) => a + p.count30, 0)
 const popupsAll = (t: TourStat) => t.popups.reduce((a, p) => a + p.count, 0)
 
@@ -115,7 +124,7 @@ export default async function StatsPage({ params, searchParams }: { params: Prom
             )}
 
             <footer className={styles.foot}>
-                الأرقام بتتحدث تلقائي. بنعد المشاهدات والضغطات بس، ومش بنسجل أي بيانات عن الزوار.
+                الأرقام بتتحدث تلقائي. بنسجل وقت كل زيارة والنقط اللي اتحركت فيها والضغطات، من غير أي بيانات عن الزائر نفسه.
                 <br />
                 <a href="https://wa.me/201113232886" target="_blank" rel="noopener noreferrer">
                     GateVerse — كلمنا على واتساب
@@ -183,6 +192,25 @@ function TourDetail({ t }: { t: TourStat }) {
                 {t.views > 0 && <p className={styles.note}>من كل ١٠٠ مشاهدة، {n(Math.round((t.clicks / t.views) * 100))} كلموك من الجولة.</p>}
             </section>
 
+            {t.visits30 && (
+                <section className={styles.card}>
+                    <h2>الناس اتحركت في الجولة إزاي</h2>
+                    <div className={styles.kpis}>
+                        <div className={styles.kpi}>
+                            <span>متوسط وقت الزيارة</span>
+                            <strong>{time(t.visits30.seconds)}</strong>
+                            <small>الوقت اللي الزائر كان بيتفرج فيه فعلًا</small>
+                        </div>
+                        <div className={styles.kpi}>
+                            <span>متوسط النقط في الزيارة</span>
+                            <strong>{n(Math.round(t.visits30.points * 10) / 10)}</strong>
+                            {t.pointCount > 0 && <small>من {n(t.pointCount)} نقطة في الجولة</small>}
+                        </div>
+                    </div>
+                    <p className={styles.note}>آخر 30 يوم، من {n(t.visits30.count)} زيارة متسجلة.</p>
+                </section>
+            )}
+
             <Chart daily={t.daily} title="المشاهدات يوم بيوم" />
 
             <section className={styles.card}>
@@ -201,12 +229,11 @@ function TourDetail({ t }: { t: TourStat }) {
                                     </span>
                                     {LINK_LABEL[k]}
                                     <b>
-                                        {n(t.byKind30[k] ?? 0)} <small>/ {n(t.byKind[k] ?? 0)}</small>
+                                        {n(t.byKind30[k] ?? 0)} <small>آخر 30 يوم · {n(t.byKind[k] ?? 0)} من الأول</small>
                                     </b>
                                 </li>
                             ))}
                         </ul>
-                        <p className={styles.note}>آخر 30 يوم / من الأول</p>
                     </>
                 )}
             </section>
@@ -222,12 +249,11 @@ function TourDetail({ t }: { t: TourStat }) {
                                 <li key={p.id}>
                                     <span>{p.title}</span>
                                     <b>
-                                        {n(p.count30)} <small>/ {n(p.count)}</small>
+                                        {n(p.count30)} <small>آخر 30 يوم · {n(p.count)} من الأول</small>
                                     </b>
                                 </li>
                             ))}
                         </ul>
-                        <p className={styles.note}>آخر 30 يوم / من الأول</p>
                     </>
                 )}
             </section>

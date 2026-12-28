@@ -1,7 +1,9 @@
 /**
- * The contact buttons a tour page may show. The CRM stores them normalised
- * (clientMangment/lib/tour-links.ts: phones as 20XXXXXXXXXX, accounts as https URLs); this file
- * only turns them into links. Keep the kinds in step with TOUR_LINK_KINDS in the CRM schema.
+ * The contact buttons a tour page may show. They come from two places, both normalised (phones as
+ * digits with the country code, accounts as https URLs): the CRM (clientMangment/lib/tour-links.ts)
+ * and the tour itself (tour.json `customization.contactLinks`, set in the TourForge editor). This
+ * file only turns them into links. Keep the kinds in step with TOUR_LINK_KINDS in the CRM schema
+ * and CONTACT_KINDS in TourForge's packages/schema/src/contact.ts.
  */
 export const LINK_KINDS = ['whatsapp', 'phone', 'facebook', 'instagram', 'tiktok', 'website', 'maps', 'email'] as const
 export type LinkKind = (typeof LINK_KINDS)[number]
@@ -32,13 +34,16 @@ export const LINK_COLOR: Record<LinkKind, string> = {
 
 const isKind = (k: string): k is LinkKind => (LINK_KINDS as readonly string[]).includes(k)
 
+/** Any country: the CRM only takes Egyptian numbers, the TourForge editor also others. */
+const PHONE = /^[1-9]\d{7,14}$/
+
 /** The href of a stored value, or null when it is not something we will link to. */
 export function linkHref(kind: LinkKind, value: string, tourName: string): string | null {
     if (kind === 'whatsapp') {
-        if (!/^20\d{10}$/.test(value)) return null
+        if (!PHONE.test(value)) return null
         return `https://wa.me/${value}?text=${encodeURIComponent(`أهلاً، شفت جولة ${tourName} الافتراضية وعايز أستفسر`)}`
     }
-    if (kind === 'phone') return /^20\d{8,10}$/.test(value) ? `tel:+${value}` : null
+    if (kind === 'phone') return PHONE.test(value) ? `tel:+${value}` : null
     if (kind === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? `mailto:${value}` : null
     // Anything else must already be an https URL (the CRM forces it); never render other schemes.
     return /^https:\/\/[^\s"<>]+$/.test(value) ? value : null

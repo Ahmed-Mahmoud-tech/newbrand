@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { db, SLUG } from '@/lib/db'
+import { rateLimiter } from '@/lib/rateLimit'
 import { LINK_KINDS } from '@/lib/tourLinks'
 
 /**
@@ -10,22 +11,7 @@ import { LINK_KINDS } from '@/lib/tourLinks'
  */
 const POPUP_ID = /^[A-Za-z0-9_-]{1,64}$/
 
-// Per server instance: blunts a script hammering one counter. Not persisted anywhere.
-const recent = new Map<string, { n: number; until: number }>()
-const WINDOW_MS = 10 * 60_000
-const MAX_PER_WINDOW = 30
-
-function limited(key: string): boolean {
-    const now = Date.now()
-    const r = recent.get(key)
-    if (!r || r.until < now) {
-        if (recent.size > 5000) recent.clear()
-        recent.set(key, { n: 1, until: now + WINDOW_MS })
-        return false
-    }
-    r.n++
-    return r.n > MAX_PER_WINDOW
-}
+const limited = rateLimiter(30)
 
 function valid(body: unknown): { slug: string; event: string; target: string } | null {
     if (!body || typeof body !== 'object') return null

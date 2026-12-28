@@ -1,5 +1,8 @@
+import { noteInVisit } from './visit'
+
 /** Fire-and-forget counting (app/api/track). Never throws, never delays the page. */
 export function track(slug: string, e: 'view' | 'click' | 'popup', t = ''): void {
+    if (e !== 'view') noteInVisit(e)
     const body = JSON.stringify({ s: slug, e, t })
     try {
         // sendBeacon survives the page being left right after a tap (WhatsApp, a call…)

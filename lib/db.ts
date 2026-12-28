@@ -1,6 +1,7 @@
 /**
- * The CRM's database (clientMangment), shared for two tables: `tours` (the contact buttons the
- * CRM sets per tour) and `tour_stats` (daily counters this site writes). Without DATABASE_URL —
+ * The CRM's database (clientMangment), shared for three tables: `tours` (the contact buttons
+ * the CRM sets per tour), and `tour_stats` (daily counters) and `tour_visits` (one row per anonymous
+ * visit), which this site writes. Without DATABASE_URL —
  * local work on the site alone — tours simply show no buttons and nothing is counted.
  */
 import { Pool } from 'pg'
